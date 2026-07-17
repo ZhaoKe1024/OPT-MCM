@@ -1,0 +1,42 @@
+problem_id = "高教社杯2025A"
+
+[defaults]
+base_dir = "../.."
+startup_cwd = "."
+conda_env_name = "mathmodel"
+dotenv_path = ".env"
+max_rounds = 3
+timeout_seconds = 7200
+stop_on_unchanged_report = true
+write_raw_response = false
+add_dirs = ["."]
+
+[[branches]]
+branch_id = "branch_02_decomposition_optimization"
+branch_family = "decomposition"
+initial_prompt_path = "runs/solver_branch_prompts/高教社杯2025A/prompts/02_branch_02_decomposition_optimization.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2025A/problem_analysis.md"
+initial_rubric_path = "runs/solver_branch_prompts/高教社杯2025A/rubrics/branch_02_decomposition_optimization.json"
+solution_report_path = "runs/solver_branch_prompts/高教社杯2025A/output_branch_02_decomposition_optimization/results/solution_report.md"
+output_root = "runs/solver_branch_prompts/高教社杯2025A/output_branch_02_decomposition_optimization"
+workspace_dir = "runs/solver_branch_prompts/高教社杯2025A/output_branch_02_decomposition_optimization"
+
+[[branches]]
+branch_id = "branch_03_global_search_heuristic"
+branch_family = "heuristic_search"
+initial_prompt_path = "runs/solver_branch_prompts/高教社杯2025A/prompts/03_branch_03_global_search_heuristic.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2025A/problem_analysis.md"
+initial_rubric_path = "runs/solver_branch_prompts/高教社杯2025A/rubrics/branch_03_global_search_heuristic.json"
+solution_report_path = "runs/solver_branch_prompts/高教社杯2025A/output_branch_03_global_search_heuristic/results/solution_report.md"
+output_root = "runs/solver_branch_prompts/高教社杯2025A/output_branch_03_global_search_heuristic"
+workspace_dir = "runs/solver_branch_prompts/高教社杯2025A/output_branch_03_global_search_heuristic"
+
+[[branches]]
+branch_id = "branch_04_multiobjective_robust"
+branch_family = "robust_multiobjective"
+initial_prompt_path = "runs/solver_branch_prompts/高教社杯2025A/prompts/04_branch_04_multiobjective_robust.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2025A/problem_analysis.md"
+initial_rubric_path = "runs/solver_branch_prompts/高教社杯2025A/rubrics/branch_04_multiobjective_robust.json"
+solution_report_path = "runs/solver_branch_prompts/高教社杯2025A/output_branch_04_multiobjective_robust/results/solution_report.md"
+output_root = "runs/solver_branch_prompts/高教社杯2025A/output_branch_04_multiobjective_robust"
+workspace_dir = "runs/solver_branch_prompts/高教社杯2025A/output_branch_04_multiobjective_robust"

@@ -1,0 +1,62 @@
+problem_id = "高教社杯2022E"
+
+[defaults]
+base_dir = "../.."
+startup_cwd = "."
+conda_env_name = "mathmodel"
+dotenv_path = ".env"
+max_rounds = 3
+timeout_seconds = 7200
+stop_on_unchanged_report = true
+write_raw_response = false
+add_dirs = ["."]
+
+[[branches]]
+branch_id = "direction_01_empirical_distribution_newsvendor"
+branch_family = "经典随机库存理论"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2022E/solution_directions/prompts/01_direction_01_empirical_distribution_newsvendor.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2022E/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2022E/solution_directions/rubrics/direction_01_empirical_distribution_newsvendor.json"
+solution_report_path = "runs/results/高教社杯2022E/output_direction_01_empirical_distribution_newsvendor/results/solution_report.md"
+output_root = "runs/results/高教社杯2022E/output_direction_01_empirical_distribution_newsvendor"
+workspace_dir = "runs/results/高教社杯2022E/output_direction_01_empirical_distribution_newsvendor"
+
+[[branches]]
+branch_id = "direction_02_timeseries_decomposition_rolling_horizon"
+branch_family = "时间序列分析 + 模型预测控制"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2022E/solution_directions/prompts/02_direction_02_timeseries_decomposition_rolling_horizon.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2022E/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2022E/solution_directions/rubrics/direction_02_timeseries_decomposition_rolling_horizon.json"
+solution_report_path = "runs/results/高教社杯2022E/output_direction_02_timeseries_decomposition_rolling_horizon/results/solution_report.md"
+output_root = "runs/results/高教社杯2022E/output_direction_02_timeseries_decomposition_rolling_horizon"
+workspace_dir = "runs/results/高教社杯2022E/output_direction_02_timeseries_decomposition_rolling_horizon"
+
+[[branches]]
+branch_id = "direction_03_ml_quantile_forecast_stochastic_programming"
+branch_family = "数据驱动预测 + 随机优化"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2022E/solution_directions/prompts/03_direction_03_ml_quantile_forecast_stochastic_programming.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2022E/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2022E/solution_directions/rubrics/direction_03_ml_quantile_forecast_stochastic_programming.json"
+solution_report_path = "runs/results/高教社杯2022E/output_direction_03_ml_quantile_forecast_stochastic_programming/results/solution_report.md"
+output_root = "runs/results/高教社杯2022E/output_direction_03_ml_quantile_forecast_stochastic_programming"
+workspace_dir = "runs/results/高教社杯2022E/output_direction_03_ml_quantile_forecast_stochastic_programming"
+
+[[branches]]
+branch_id = "direction_04_sequential_dp_mdp_policy"
+branch_family = "马尔可夫决策过程 / 随机动态规划"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2022E/solution_directions/prompts/04_direction_04_sequential_dp_mdp_policy.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2022E/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2022E/solution_directions/rubrics/direction_04_sequential_dp_mdp_policy.json"
+solution_report_path = "runs/results/高教社杯2022E/output_direction_04_sequential_dp_mdp_policy/results/solution_report.md"
+output_root = "runs/results/高教社杯2022E/output_direction_04_sequential_dp_mdp_policy"
+workspace_dir = "runs/results/高教社杯2022E/output_direction_04_sequential_dp_mdp_policy"
+
+[[branches]]
+branch_id = "direction_05_robust_optimization_uncertainty_sets"
+branch_family = "鲁棒优化 / 分布鲁棒优化"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2022E/solution_directions/prompts/05_direction_05_robust_optimization_uncertainty_sets.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2022E/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2022E/solution_directions/rubrics/direction_05_robust_optimization_uncertainty_sets.json"
+solution_report_path = "runs/results/高教社杯2022E/output_direction_05_robust_optimization_uncertainty_sets/results/solution_report.md"
+output_root = "runs/results/高教社杯2022E/output_direction_05_robust_optimization_uncertainty_sets"
+workspace_dir = "runs/results/高教社杯2022E/output_direction_05_robust_optimization_uncertainty_sets"

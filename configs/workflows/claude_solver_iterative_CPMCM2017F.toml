@@ -1,0 +1,62 @@
+problem_id = "CPMCM2017F"
+
+[defaults]
+base_dir = "../.."
+startup_cwd = "."
+conda_env_name = "mathmodel"
+dotenv_path = ".env"
+max_rounds = 3
+timeout_seconds = 7200
+stop_on_unchanged_report = true
+write_raw_response = false
+add_dirs = ["."]
+
+[[branches]]
+branch_id = "direction_01_coverage_first_hierarchical"
+branch_family = "集合覆盖 + 分层选址（Set Covering + Hierarchical Facility Location）"
+initial_prompt_path = "runs/problem_analysis_prompts/CPMCM2017F/solution_directions/prompts/01_direction_01_coverage_first_hierarchical.md"
+problem_analysis_path = "runs/problem_analysis_prompts/CPMCM2017F/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/CPMCM2017F/solution_directions/rubrics/direction_01_coverage_first_hierarchical.json"
+solution_report_path = "runs/results/CPMCM2017F/output_direction_01_coverage_first_hierarchical/results/solution_report.md"
+output_root = "runs/results/CPMCM2017F/output_direction_01_coverage_first_hierarchical"
+workspace_dir = "runs/results/CPMCM2017F/output_direction_01_coverage_first_hierarchical"
+
+[[branches]]
+branch_id = "direction_02_cost_min_incremental"
+branch_family = "贪心增量 + 最小生成树变体（Incremental Greedy + Steiner Tree on Flow Network）"
+initial_prompt_path = "runs/problem_analysis_prompts/CPMCM2017F/solution_directions/prompts/02_direction_02_cost_min_incremental.md"
+problem_analysis_path = "runs/problem_analysis_prompts/CPMCM2017F/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/CPMCM2017F/solution_directions/rubrics/direction_02_cost_min_incremental.json"
+solution_report_path = "runs/results/CPMCM2017F/output_direction_02_cost_min_incremental/results/solution_report.md"
+output_root = "runs/results/CPMCM2017F/output_direction_02_cost_min_incremental"
+workspace_dir = "runs/results/CPMCM2017F/output_direction_02_cost_min_incremental"
+
+[[branches]]
+branch_id = "direction_03_joint_node_channel_codesign"
+branch_family = "混合整数规划 / 网络流-设施选址联合模型（MIP / Flow-Location Co-optimization）"
+initial_prompt_path = "runs/problem_analysis_prompts/CPMCM2017F/solution_directions/prompts/03_direction_03_joint_node_channel_codesign.md"
+problem_analysis_path = "runs/problem_analysis_prompts/CPMCM2017F/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/CPMCM2017F/solution_directions/rubrics/direction_03_joint_node_channel_codesign.json"
+solution_report_path = "runs/results/CPMCM2017F/output_direction_03_joint_node_channel_codesign/results/solution_report.md"
+output_root = "runs/results/CPMCM2017F/output_direction_03_joint_node_channel_codesign"
+workspace_dir = "runs/results/CPMCM2017F/output_direction_03_joint_node_channel_codesign"
+
+[[branches]]
+branch_id = "direction_04_robustness_centric_redundant"
+branch_family = "情景规划 + 冗余优化（Scenario-Based Robust Optimization + Network Redundancy）"
+initial_prompt_path = "runs/problem_analysis_prompts/CPMCM2017F/solution_directions/prompts/04_direction_04_robustness_centric_redundant.md"
+problem_analysis_path = "runs/problem_analysis_prompts/CPMCM2017F/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/CPMCM2017F/solution_directions/rubrics/direction_04_robustness_centric_redundant.json"
+solution_report_path = "runs/results/CPMCM2017F/output_direction_04_robustness_centric_redundant/results/solution_report.md"
+output_root = "runs/results/CPMCM2017F/output_direction_04_robustness_centric_redundant"
+workspace_dir = "runs/results/CPMCM2017F/output_direction_04_robustness_centric_redundant"
+
+[[branches]]
+branch_id = "direction_05_flow_clustering_decomposition"
+branch_family = "谱聚类 / 社区发现 + 分层分区（Spectral/Community Detection + Hierarchical Zoning）"
+initial_prompt_path = "runs/problem_analysis_prompts/CPMCM2017F/solution_directions/prompts/05_direction_05_flow_clustering_decomposition.md"
+problem_analysis_path = "runs/problem_analysis_prompts/CPMCM2017F/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/CPMCM2017F/solution_directions/rubrics/direction_05_flow_clustering_decomposition.json"
+solution_report_path = "runs/results/CPMCM2017F/output_direction_05_flow_clustering_decomposition/results/solution_report.md"
+output_root = "runs/results/CPMCM2017F/output_direction_05_flow_clustering_decomposition"
+workspace_dir = "runs/results/CPMCM2017F/output_direction_05_flow_clustering_decomposition"

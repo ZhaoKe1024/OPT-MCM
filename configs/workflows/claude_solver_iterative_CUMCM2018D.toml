@@ -1,0 +1,62 @@
+problem_id = "高教社杯2018D"
+
+[defaults]
+base_dir = "../.."
+startup_cwd = "."
+conda_env_name = "mathmodel"
+dotenv_path = ".env"
+max_rounds = 3
+timeout_seconds = 7200
+stop_on_unchanged_report = true
+write_raw_response = false
+add_dirs = ["."]
+
+[[branches]]
+branch_id = "direction_01_mip_hierarchical"
+branch_family = "Mixed Integer Programming (MIP)"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2018D/solution_directions/prompts/01_direction_01_mip_hierarchical.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2018D/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2018D/solution_directions/rubrics/direction_01_mip_hierarchical.json"
+solution_report_path = "runs/results/高教社杯2018D/output_direction_01_mip_hierarchical/results/solution_report.md"
+output_root = "runs/results/高教社杯2018D/output_direction_01_mip_hierarchical"
+workspace_dir = "runs/results/高教社杯2018D/output_direction_01_mip_hierarchical"
+
+[[branches]]
+branch_id = "direction_02_cp_global_constraints"
+branch_family = "Constraint Programming (CP)"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2018D/solution_directions/prompts/02_direction_02_cp_global_constraints.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2018D/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2018D/solution_directions/rubrics/direction_02_cp_global_constraints.json"
+solution_report_path = "runs/results/高教社杯2018D/output_direction_02_cp_global_constraints/results/solution_report.md"
+output_root = "runs/results/高教社杯2018D/output_direction_02_cp_global_constraints"
+workspace_dir = "runs/results/高教社杯2018D/output_direction_02_cp_global_constraints"
+
+[[branches]]
+branch_id = "direction_03_two_stage_decomposition"
+branch_family = "Decomposition-based Heuristic"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2018D/solution_directions/prompts/03_direction_03_two_stage_decomposition.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2018D/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2018D/solution_directions/rubrics/direction_03_two_stage_decomposition.json"
+solution_report_path = "runs/results/高教社杯2018D/output_direction_03_two_stage_decomposition/results/solution_report.md"
+output_root = "runs/results/高教社杯2018D/output_direction_03_two_stage_decomposition"
+workspace_dir = "runs/results/高教社杯2018D/output_direction_03_two_stage_decomposition"
+
+[[branches]]
+branch_id = "direction_04_simulated_annealing_permutation"
+branch_family = "Metaheuristic / Simulated Annealing"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2018D/solution_directions/prompts/04_direction_04_simulated_annealing_permutation.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2018D/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2018D/solution_directions/rubrics/direction_04_simulated_annealing_permutation.json"
+solution_report_path = "runs/results/高教社杯2018D/output_direction_04_simulated_annealing_permutation/results/solution_report.md"
+output_root = "runs/results/高教社杯2018D/output_direction_04_simulated_annealing_permutation"
+workspace_dir = "runs/results/高教社杯2018D/output_direction_04_simulated_annealing_permutation"
+
+[[branches]]
+branch_id = "direction_05_greedy_cp_lookahead"
+branch_family = "Constructive Search with Forward Checking"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2018D/solution_directions/prompts/05_direction_05_greedy_cp_lookahead.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2018D/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2018D/solution_directions/rubrics/direction_05_greedy_cp_lookahead.json"
+solution_report_path = "runs/results/高教社杯2018D/output_direction_05_greedy_cp_lookahead/results/solution_report.md"
+output_root = "runs/results/高教社杯2018D/output_direction_05_greedy_cp_lookahead"
+workspace_dir = "runs/results/高教社杯2018D/output_direction_05_greedy_cp_lookahead"

@@ -1,0 +1,72 @@
+problem_id = "高教社杯2017D"
+
+[defaults]
+base_dir = "../.."
+startup_cwd = "."
+conda_env_name = "mathmodel"
+dotenv_path = ".env"
+max_rounds = 3
+timeout_seconds = 7200
+stop_on_unchanged_report = true
+write_raw_response = false
+add_dirs = ["."]
+
+[[branches]]
+branch_id = "direction_01_vrp_with_rolling_time_windows"
+branch_family = "车辆路径规划（VRP-TW）"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2017D/solution_directions/prompts/01_direction_01_vrp_with_rolling_time_windows.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2017D/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2017D/solution_directions/rubrics/direction_01_vrp_with_rolling_time_windows.json"
+solution_report_path = "runs/results/高教社杯2017D/output_direction_01_vrp_with_rolling_time_windows/results/solution_report.md"
+output_root = "runs/results/高教社杯2017D/output_direction_01_vrp_with_rolling_time_windows"
+workspace_dir = "runs/results/高教社杯2017D/output_direction_01_vrp_with_rolling_time_windows"
+
+[[branches]]
+branch_id = "direction_02_periodic_timetable_first"
+branch_family = "周期调度与时刻表设计（Periodic Timetabling）"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2017D/solution_directions/prompts/02_direction_02_periodic_timetable_first.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2017D/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2017D/solution_directions/rubrics/direction_02_periodic_timetable_first.json"
+solution_report_path = "runs/results/高教社杯2017D/output_direction_02_periodic_timetable_first/results/solution_report.md"
+output_root = "runs/results/高教社杯2017D/output_direction_02_periodic_timetable_first"
+workspace_dir = "runs/results/高教社杯2017D/output_direction_02_periodic_timetable_first"
+
+[[branches]]
+branch_id = "direction_03_frequency_based_decomposition"
+branch_family = "分层分解（Hierarchical Decomposition）"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2017D/solution_directions/prompts/03_direction_03_frequency_based_decomposition.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2017D/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2017D/solution_directions/rubrics/direction_03_frequency_based_decomposition.json"
+solution_report_path = "runs/results/高教社杯2017D/output_direction_03_frequency_based_decomposition/results/solution_report.md"
+output_root = "runs/results/高教社杯2017D/output_direction_03_frequency_based_decomposition"
+workspace_dir = "runs/results/高教社杯2017D/output_direction_03_frequency_based_decomposition"
+
+[[branches]]
+branch_id = "direction_04_spatial_territory_partition"
+branch_family = "图分区与责任区设计（Territory Design）"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2017D/solution_directions/prompts/04_direction_04_spatial_territory_partition.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2017D/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2017D/solution_directions/rubrics/direction_04_spatial_territory_partition.json"
+solution_report_path = "runs/results/高教社杯2017D/output_direction_04_spatial_territory_partition/results/solution_report.md"
+output_root = "runs/results/高教社杯2017D/output_direction_04_spatial_territory_partition"
+workspace_dir = "runs/results/高教社杯2017D/output_direction_04_spatial_territory_partition"
+
+[[branches]]
+branch_id = "direction_05_event_driven_continuous_scheduling"
+branch_family = "事件驱动调度（Event-Driven Scheduling）"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2017D/solution_directions/prompts/05_direction_05_event_driven_continuous_scheduling.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2017D/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2017D/solution_directions/rubrics/direction_05_event_driven_continuous_scheduling.json"
+solution_report_path = "runs/results/高教社杯2017D/output_direction_05_event_driven_continuous_scheduling/results/solution_report.md"
+output_root = "runs/results/高教社杯2017D/output_direction_05_event_driven_continuous_scheduling"
+workspace_dir = "runs/results/高教社杯2017D/output_direction_05_event_driven_continuous_scheduling"
+
+[[branches]]
+branch_id = "direction_06_math_programming_with_decomposition"
+branch_family = "数学规划（MIP / Column Generation）"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2017D/solution_directions/prompts/06_direction_06_math_programming_with_decomposition.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2017D/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2017D/solution_directions/rubrics/direction_06_math_programming_with_decomposition.json"
+solution_report_path = "runs/results/高教社杯2017D/output_direction_06_math_programming_with_decomposition/results/solution_report.md"
+output_root = "runs/results/高教社杯2017D/output_direction_06_math_programming_with_decomposition"
+workspace_dir = "runs/results/高教社杯2017D/output_direction_06_math_programming_with_decomposition"

@@ -1,0 +1,62 @@
+problem_id = "高教社杯2020E"
+
+[defaults]
+base_dir = "../.."
+startup_cwd = "."
+conda_env_name = "mathmodel"
+dotenv_path = ".env"
+max_rounds = 3
+timeout_seconds = 7200
+stop_on_unchanged_report = true
+write_raw_response = false
+add_dirs = ["."]
+
+[[branches]]
+branch_id = "direction_01_statistical_time_series_profiling"
+branch_family = "时间序列分解与聚类分析"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2020E/solution_directions/prompts/01_direction_01_statistical_time_series_profiling.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2020E/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2020E/solution_directions/rubrics/direction_01_statistical_time_series_profiling.json"
+solution_report_path = "runs/results/高教社杯2020E/output_direction_01_statistical_time_series_profiling/results/solution_report.md"
+output_root = "runs/results/高教社杯2020E/output_direction_01_statistical_time_series_profiling"
+workspace_dir = "runs/results/高教社杯2020E/output_direction_01_statistical_time_series_profiling"
+
+[[branches]]
+branch_id = "direction_02_mass_balance_data_reconciliation"
+branch_family = "数据协调与粗差检测"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2020E/solution_directions/prompts/02_direction_02_mass_balance_data_reconciliation.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2020E/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2020E/solution_directions/rubrics/direction_02_mass_balance_data_reconciliation.json"
+solution_report_path = "runs/results/高教社杯2020E/output_direction_02_mass_balance_data_reconciliation/results/solution_report.md"
+output_root = "runs/results/高教社杯2020E/output_direction_02_mass_balance_data_reconciliation"
+workspace_dir = "runs/results/高教社杯2020E/output_direction_02_mass_balance_data_reconciliation"
+
+[[branches]]
+branch_id = "direction_03_signal_anomaly_leak_detection"
+branch_family = "变点检测与状态估计"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2020E/solution_directions/prompts/03_direction_03_signal_anomaly_leak_detection.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2020E/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2020E/solution_directions/rubrics/direction_03_signal_anomaly_leak_detection.json"
+solution_report_path = "runs/results/高教社杯2020E/output_direction_03_signal_anomaly_leak_detection/results/solution_report.md"
+output_root = "runs/results/高教社杯2020E/output_direction_03_signal_anomaly_leak_detection"
+workspace_dir = "runs/results/高教社杯2020E/output_direction_03_signal_anomaly_leak_detection"
+
+[[branches]]
+branch_id = "direction_04_graph_based_flow_allocation"
+branch_family = "图论与网络流分析"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2020E/solution_directions/prompts/04_direction_04_graph_based_flow_allocation.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2020E/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2020E/solution_directions/rubrics/direction_04_graph_based_flow_allocation.json"
+solution_report_path = "runs/results/高教社杯2020E/output_direction_04_graph_based_flow_allocation/results/solution_report.md"
+output_root = "runs/results/高教社杯2020E/output_direction_04_graph_based_flow_allocation"
+workspace_dir = "runs/results/高教社杯2020E/output_direction_04_graph_based_flow_allocation"
+
+[[branches]]
+branch_id = "direction_05_operations_research_maintenance"
+branch_family = "动态规划与投资回报分析"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2020E/solution_directions/prompts/05_direction_05_operations_research_maintenance.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2020E/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2020E/solution_directions/rubrics/direction_05_operations_research_maintenance.json"
+solution_report_path = "runs/results/高教社杯2020E/output_direction_05_operations_research_maintenance/results/solution_report.md"
+output_root = "runs/results/高教社杯2020E/output_direction_05_operations_research_maintenance"
+workspace_dir = "runs/results/高教社杯2020E/output_direction_05_operations_research_maintenance"

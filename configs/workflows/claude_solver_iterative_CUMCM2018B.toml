@@ -1,0 +1,62 @@
+problem_id = "高教社杯2018B"
+
+[defaults]
+base_dir = "../.."
+startup_cwd = "."
+conda_env_name = "mathmodel"
+dotenv_path = ".env"
+max_rounds = 3
+timeout_seconds = 7200
+stop_on_unchanged_report = true
+write_raw_response = false
+add_dirs = ["."]
+
+[[branches]]
+branch_id = "direction_01_heuristic_rules_des"
+branch_family = "Heuristic Dispatching Rules + Discrete-Event Simulation"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2018B/solution_directions/prompts/01_direction_01_heuristic_rules_des.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2018B/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2018B/solution_directions/rubrics/direction_01_heuristic_rules_des.json"
+solution_report_path = "runs/results/高教社杯2018B/output_direction_01_heuristic_rules_des/results/solution_report.md"
+output_root = "runs/results/高教社杯2018B/output_direction_01_heuristic_rules_des"
+workspace_dir = "runs/results/高教社杯2018B/output_direction_01_heuristic_rules_des"
+
+[[branches]]
+branch_id = "direction_02_mip_optimization"
+branch_family = "Mixed Integer Programming (MIP)"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2018B/solution_directions/prompts/02_direction_02_mip_optimization.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2018B/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2018B/solution_directions/rubrics/direction_02_mip_optimization.json"
+solution_report_path = "runs/results/高教社杯2018B/output_direction_02_mip_optimization/results/solution_report.md"
+output_root = "runs/results/高教社杯2018B/output_direction_02_mip_optimization"
+workspace_dir = "runs/results/高教社杯2018B/output_direction_02_mip_optimization"
+
+[[branches]]
+branch_id = "direction_03_mdp_dynamic_programming"
+branch_family = "Markov Decision Process / Stochastic Dynamic Programming"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2018B/solution_directions/prompts/03_direction_03_mdp_dynamic_programming.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2018B/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2018B/solution_directions/rubrics/direction_03_mdp_dynamic_programming.json"
+solution_report_path = "runs/results/高教社杯2018B/output_direction_03_mdp_dynamic_programming/results/solution_report.md"
+output_root = "runs/results/高教社杯2018B/output_direction_03_mdp_dynamic_programming"
+workspace_dir = "runs/results/高教社杯2018B/output_direction_03_mdp_dynamic_programming"
+
+[[branches]]
+branch_id = "direction_04_metaheuristic_search"
+branch_family = "Metaheuristic Search (GA / Tabu Search / Simulated Annealing)"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2018B/solution_directions/prompts/04_direction_04_metaheuristic_search.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2018B/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2018B/solution_directions/rubrics/direction_04_metaheuristic_search.json"
+solution_report_path = "runs/results/高教社杯2018B/output_direction_04_metaheuristic_search/results/solution_report.md"
+output_root = "runs/results/高教社杯2018B/output_direction_04_metaheuristic_search"
+workspace_dir = "runs/results/高教社杯2018B/output_direction_04_metaheuristic_search"
+
+[[branches]]
+branch_id = "direction_05_queueing_analytical_bounds"
+branch_family = "Queueing Network Analysis / Performance Bounds"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2018B/solution_directions/prompts/05_direction_05_queueing_analytical_bounds.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2018B/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2018B/solution_directions/rubrics/direction_05_queueing_analytical_bounds.json"
+solution_report_path = "runs/results/高教社杯2018B/output_direction_05_queueing_analytical_bounds/results/solution_report.md"
+output_root = "runs/results/高教社杯2018B/output_direction_05_queueing_analytical_bounds"
+workspace_dir = "runs/results/高教社杯2018B/output_direction_05_queueing_analytical_bounds"

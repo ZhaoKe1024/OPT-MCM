@@ -1,0 +1,72 @@
+problem_id = "高教社杯2025D"
+
+[defaults]
+base_dir = "../.."
+startup_cwd = "."
+conda_env_name = "mathmodel"
+dotenv_path = ".env"
+max_rounds = 3
+timeout_seconds = 7200
+stop_on_unchanged_report = true
+write_raw_response = false
+add_dirs = ["."]
+
+[[branches]]
+branch_id = "direction_01_discrete_event_simulation"
+branch_family = "离散事件仿真 / 时变图搜索"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2025D/solution_directions/prompts/01_direction_01_discrete_event_simulation.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2025D/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2025D/solution_directions/rubrics/direction_01_discrete_event_simulation.json"
+solution_report_path = "runs/results/高教社杯2025D/output_direction_01_discrete_event_simulation/results/solution_report.md"
+output_root = "runs/results/高教社杯2025D/output_direction_01_discrete_event_simulation"
+workspace_dir = "runs/results/高教社杯2025D/output_direction_01_discrete_event_simulation"
+
+[[branches]]
+branch_id = "direction_02_continuous_hydraulic_pde"
+branch_family = "一维浅水方程 / 最优控制"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2025D/solution_directions/prompts/02_direction_02_continuous_hydraulic_pde.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2025D/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2025D/solution_directions/rubrics/direction_02_continuous_hydraulic_pde.json"
+solution_report_path = "runs/results/高教社杯2025D/output_direction_02_continuous_hydraulic_pde/results/solution_report.md"
+output_root = "runs/results/高教社杯2025D/output_direction_02_continuous_hydraulic_pde"
+workspace_dir = "runs/results/高教社杯2025D/output_direction_02_continuous_hydraulic_pde"
+
+[[branches]]
+branch_id = "direction_03_graph_propagation_water"
+branch_family = "图算法 / 约束最短路径"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2025D/solution_directions/prompts/03_direction_03_graph_propagation_water.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2025D/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2025D/solution_directions/rubrics/direction_03_graph_propagation_water.json"
+solution_report_path = "runs/results/高教社杯2025D/output_direction_03_graph_propagation_water/results/solution_report.md"
+output_root = "runs/results/高教社杯2025D/output_direction_03_graph_propagation_water"
+workspace_dir = "runs/results/高教社杯2025D/output_direction_03_graph_propagation_water"
+
+[[branches]]
+branch_id = "direction_04_compartmental_ode_system"
+branch_family = "系统动力学ODE / 多目标优化"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2025D/solution_directions/prompts/04_direction_04_compartmental_ode_system.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2025D/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2025D/solution_directions/rubrics/direction_04_compartmental_ode_system.json"
+solution_report_path = "runs/results/高教社杯2025D/output_direction_04_compartmental_ode_system/results/solution_report.md"
+output_root = "runs/results/高教社杯2025D/output_direction_04_compartmental_ode_system"
+workspace_dir = "runs/results/高教社杯2025D/output_direction_04_compartmental_ode_system"
+
+[[branches]]
+branch_id = "direction_05_math_programming_network_flow"
+branch_family = "线性/非线性规划 / 双层优化"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2025D/solution_directions/prompts/05_direction_05_math_programming_network_flow.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2025D/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2025D/solution_directions/rubrics/direction_05_math_programming_network_flow.json"
+solution_report_path = "runs/results/高教社杯2025D/output_direction_05_math_programming_network_flow/results/solution_report.md"
+output_root = "runs/results/高教社杯2025D/output_direction_05_math_programming_network_flow"
+workspace_dir = "runs/results/高教社杯2025D/output_direction_05_math_programming_network_flow"
+
+[[branches]]
+branch_id = "direction_06_conservative_bounding_analysis"
+branch_family = "区间分析 / 鲁棒路径规划"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2025D/solution_directions/prompts/06_direction_06_conservative_bounding_analysis.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2025D/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2025D/solution_directions/rubrics/direction_06_conservative_bounding_analysis.json"
+solution_report_path = "runs/results/高教社杯2025D/output_direction_06_conservative_bounding_analysis/results/solution_report.md"
+output_root = "runs/results/高教社杯2025D/output_direction_06_conservative_bounding_analysis"
+workspace_dir = "runs/results/高教社杯2025D/output_direction_06_conservative_bounding_analysis"

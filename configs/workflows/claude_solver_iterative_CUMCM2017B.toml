@@ -1,0 +1,62 @@
+problem_id = "高教社杯2017B"
+
+[defaults]
+base_dir = "../.."
+startup_cwd = "."
+conda_env_name = "mathmodel"
+dotenv_path = ".env"
+max_rounds = 3
+timeout_seconds = 7200
+stop_on_unchanged_report = true
+write_raw_response = false
+add_dirs = ["."]
+
+[[branches]]
+branch_id = "direction_01_spatial_accessibility"
+branch_family = "空间重力模型 / 可达性分析"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2017B/solution_directions/prompts/01_direction_01_spatial_accessibility.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2017B/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2017B/solution_directions/rubrics/direction_01_spatial_accessibility.json"
+solution_report_path = "runs/results/高教社杯2017B/output_direction_01_spatial_accessibility/results/solution_report.md"
+output_root = "runs/results/高教社杯2017B/output_direction_01_spatial_accessibility"
+workspace_dir = "runs/results/高教社杯2017B/output_direction_01_spatial_accessibility"
+
+[[branches]]
+branch_id = "direction_02_discrete_choice"
+branch_family = "离散选择模型 / 随机效用最大化"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2017B/solution_directions/prompts/02_direction_02_discrete_choice.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2017B/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2017B/solution_directions/rubrics/direction_02_discrete_choice.json"
+solution_report_path = "runs/results/高教社杯2017B/output_direction_02_discrete_choice/results/solution_report.md"
+output_root = "runs/results/高教社杯2017B/output_direction_02_discrete_choice"
+workspace_dir = "runs/results/高教社杯2017B/output_direction_02_discrete_choice"
+
+[[branches]]
+branch_id = "direction_03_ml_predictive"
+branch_family = "机器学习分类 + 黑箱优化"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2017B/solution_directions/prompts/03_direction_03_ml_predictive.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2017B/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2017B/solution_directions/rubrics/direction_03_ml_predictive.json"
+solution_report_path = "runs/results/高教社杯2017B/output_direction_03_ml_predictive/results/solution_report.md"
+output_root = "runs/results/高教社杯2017B/output_direction_03_ml_predictive"
+workspace_dir = "runs/results/高教社杯2017B/output_direction_03_ml_predictive"
+
+[[branches]]
+branch_id = "direction_04_supply_demand_equilibrium"
+branch_family = "双边市场均衡 / 市场设计"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2017B/solution_directions/prompts/04_direction_04_supply_demand_equilibrium.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2017B/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2017B/solution_directions/rubrics/direction_04_supply_demand_equilibrium.json"
+solution_report_path = "runs/results/高教社杯2017B/output_direction_04_supply_demand_equilibrium/results/solution_report.md"
+output_root = "runs/results/高教社杯2017B/output_direction_04_supply_demand_equilibrium"
+workspace_dir = "runs/results/高教社杯2017B/output_direction_04_supply_demand_equilibrium"
+
+[[branches]]
+branch_id = "direction_05_spatial_clustering_regional"
+branch_family = "空间聚类 + 区域回归"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2017B/solution_directions/prompts/05_direction_05_spatial_clustering_regional.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2017B/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2017B/solution_directions/rubrics/direction_05_spatial_clustering_regional.json"
+solution_report_path = "runs/results/高教社杯2017B/output_direction_05_spatial_clustering_regional/results/solution_report.md"
+output_root = "runs/results/高教社杯2017B/output_direction_05_spatial_clustering_regional"
+workspace_dir = "runs/results/高教社杯2017B/output_direction_05_spatial_clustering_regional"

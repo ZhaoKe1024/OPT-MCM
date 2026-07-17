@@ -1,0 +1,72 @@
+problem_id = "CPMCM2017C"
+
+[defaults]
+base_dir = "../.."
+startup_cwd = "."
+conda_env_name = "mathmodel"
+dotenv_path = ".env"
+max_rounds = 3
+timeout_seconds = 7200
+stop_on_unchanged_report = true
+write_raw_response = false
+add_dirs = ["."]
+
+[[branches]]
+branch_id = "direction_01_column_generation_ip"
+branch_family = "Integer Programming / Column Generation"
+initial_prompt_path = "runs/problem_analysis_prompts/CPMCM2017C/solution_directions/prompts/01_direction_01_column_generation_ip.md"
+problem_analysis_path = "runs/problem_analysis_prompts/CPMCM2017C/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/CPMCM2017C/solution_directions/rubrics/direction_01_column_generation_ip.json"
+solution_report_path = "runs/results/CPMCM2017C/output_direction_01_column_generation_ip/results/solution_report.md"
+output_root = "runs/results/CPMCM2017C/output_direction_01_column_generation_ip"
+workspace_dir = "runs/results/CPMCM2017C/output_direction_01_column_generation_ip"
+
+[[branches]]
+branch_id = "direction_02_cp_scheduling"
+branch_family = "Constraint Programming / Interval Scheduling"
+initial_prompt_path = "runs/problem_analysis_prompts/CPMCM2017C/solution_directions/prompts/02_direction_02_cp_scheduling.md"
+problem_analysis_path = "runs/problem_analysis_prompts/CPMCM2017C/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/CPMCM2017C/solution_directions/rubrics/direction_02_cp_scheduling.json"
+solution_report_path = "runs/results/CPMCM2017C/output_direction_02_cp_scheduling/results/solution_report.md"
+output_root = "runs/results/CPMCM2017C/output_direction_02_cp_scheduling"
+workspace_dir = "runs/results/CPMCM2017C/output_direction_02_cp_scheduling"
+
+[[branches]]
+branch_id = "direction_03_heuristic_metaheuristic"
+branch_family = "Metaheuristic / Stochastic Local Search"
+initial_prompt_path = "runs/problem_analysis_prompts/CPMCM2017C/solution_directions/prompts/03_direction_03_heuristic_metaheuristic.md"
+problem_analysis_path = "runs/problem_analysis_prompts/CPMCM2017C/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/CPMCM2017C/solution_directions/rubrics/direction_03_heuristic_metaheuristic.json"
+solution_report_path = "runs/results/CPMCM2017C/output_direction_03_heuristic_metaheuristic/results/solution_report.md"
+output_root = "runs/results/CPMCM2017C/output_direction_03_heuristic_metaheuristic"
+workspace_dir = "runs/results/CPMCM2017C/output_direction_03_heuristic_metaheuristic"
+
+[[branches]]
+branch_id = "direction_04_rolling_horizon"
+branch_family = "Decomposition / Rolling Horizon"
+initial_prompt_path = "runs/problem_analysis_prompts/CPMCM2017C/solution_directions/prompts/04_direction_04_rolling_horizon.md"
+problem_analysis_path = "runs/problem_analysis_prompts/CPMCM2017C/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/CPMCM2017C/solution_directions/rubrics/direction_04_rolling_horizon.json"
+solution_report_path = "runs/results/CPMCM2017C/output_direction_04_rolling_horizon/results/solution_report.md"
+output_root = "runs/results/CPMCM2017C/output_direction_04_rolling_horizon"
+workspace_dir = "runs/results/CPMCM2017C/output_direction_04_rolling_horizon"
+
+[[branches]]
+branch_id = "direction_05_two_stage_timing_assignment"
+branch_family = "Sequential Decomposition / Bi-level Optimization"
+initial_prompt_path = "runs/problem_analysis_prompts/CPMCM2017C/solution_directions/prompts/05_direction_05_two_stage_timing_assignment.md"
+problem_analysis_path = "runs/problem_analysis_prompts/CPMCM2017C/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/CPMCM2017C/solution_directions/rubrics/direction_05_two_stage_timing_assignment.json"
+solution_report_path = "runs/results/CPMCM2017C/output_direction_05_two_stage_timing_assignment/results/solution_report.md"
+output_root = "runs/results/CPMCM2017C/output_direction_05_two_stage_timing_assignment"
+workspace_dir = "runs/results/CPMCM2017C/output_direction_05_two_stage_timing_assignment"
+
+[[branches]]
+branch_id = "direction_06_network_flow_path_formulation"
+branch_family = "Network Flow / Time-Expanded Network"
+initial_prompt_path = "runs/problem_analysis_prompts/CPMCM2017C/solution_directions/prompts/06_direction_06_network_flow_path_formulation.md"
+problem_analysis_path = "runs/problem_analysis_prompts/CPMCM2017C/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/CPMCM2017C/solution_directions/rubrics/direction_06_network_flow_path_formulation.json"
+solution_report_path = "runs/results/CPMCM2017C/output_direction_06_network_flow_path_formulation/results/solution_report.md"
+output_root = "runs/results/CPMCM2017C/output_direction_06_network_flow_path_formulation"
+workspace_dir = "runs/results/CPMCM2017C/output_direction_06_network_flow_path_formulation"

@@ -1,0 +1,62 @@
+problem_id = "高教社杯2019C"
+
+[defaults]
+base_dir = "../.."
+startup_cwd = "."
+conda_env_name = "mathmodel"
+dotenv_path = ".env"
+max_rounds = 3
+timeout_seconds = 7200
+stop_on_unchanged_report = true
+write_raw_response = false
+add_dirs = ["."]
+
+[[branches]]
+branch_id = "direction_01_queueing_mdp"
+branch_family = "排队论与马尔可夫决策过程"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2019C/solution_directions/prompts/01_direction_01_queueing_mdp.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2019C/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2019C/solution_directions/rubrics/direction_01_queueing_mdp.json"
+solution_report_path = "runs/results/高教社杯2019C/output_direction_01_queueing_mdp/results/solution_report.md"
+output_root = "runs/results/高教社杯2019C/output_direction_01_queueing_mdp"
+workspace_dir = "runs/results/高教社杯2019C/output_direction_01_queueing_mdp"
+
+[[branches]]
+branch_id = "direction_02_discrete_event_simulation"
+branch_family = "离散事件系统仿真"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2019C/solution_directions/prompts/02_direction_02_discrete_event_simulation.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2019C/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2019C/solution_directions/rubrics/direction_02_discrete_event_simulation.json"
+solution_report_path = "runs/results/高教社杯2019C/output_direction_02_discrete_event_simulation/results/solution_report.md"
+output_root = "runs/results/高教社杯2019C/output_direction_02_discrete_event_simulation"
+workspace_dir = "runs/results/高教社杯2019C/output_direction_02_discrete_event_simulation"
+
+[[branches]]
+branch_id = "direction_03_game_equilibrium"
+branch_family = "非合作博弈与平均场博弈"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2019C/solution_directions/prompts/03_direction_03_game_equilibrium.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2019C/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2019C/solution_directions/rubrics/direction_03_game_equilibrium.json"
+solution_report_path = "runs/results/高教社杯2019C/output_direction_03_game_equilibrium/results/solution_report.md"
+output_root = "runs/results/高教社杯2019C/output_direction_03_game_equilibrium"
+workspace_dir = "runs/results/高教社杯2019C/output_direction_03_game_equilibrium"
+
+[[branches]]
+branch_id = "direction_04_math_programming_optimization"
+branch_family = "运筹学数学规划"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2019C/solution_directions/prompts/04_direction_04_math_programming_optimization.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2019C/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2019C/solution_directions/rubrics/direction_04_math_programming_optimization.json"
+solution_report_path = "runs/results/高教社杯2019C/output_direction_04_math_programming_optimization/results/solution_report.md"
+output_root = "runs/results/高教社杯2019C/output_direction_04_math_programming_optimization"
+workspace_dir = "runs/results/高教社杯2019C/output_direction_04_math_programming_optimization"
+
+[[branches]]
+branch_id = "direction_05_data_statistical_empirical"
+branch_family = "统计建模与实证分析"
+initial_prompt_path = "runs/problem_analysis_prompts/高教社杯2019C/solution_directions/prompts/05_direction_05_data_statistical_empirical.md"
+problem_analysis_path = "runs/problem_analysis_prompts/高教社杯2019C/problem_analysis.md"
+initial_rubric_path = "runs/problem_analysis_prompts/高教社杯2019C/solution_directions/rubrics/direction_05_data_statistical_empirical.json"
+solution_report_path = "runs/results/高教社杯2019C/output_direction_05_data_statistical_empirical/results/solution_report.md"
+output_root = "runs/results/高教社杯2019C/output_direction_05_data_statistical_empirical"
+workspace_dir = "runs/results/高教社杯2019C/output_direction_05_data_statistical_empirical"
