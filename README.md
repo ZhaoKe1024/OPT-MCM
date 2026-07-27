@@ -1,12 +1,59 @@
 
 
-<h2 align="center">OPT-MMC: A Near Real-World Benchmark for Operations Research Agents with Rubric Evaluation</h2>
-
-
-## Project Overview
+<h2 align="center">OPT-MCM: A Near Real-World Benchmark for Operations Research Agents with Rubric Evaluation</h2>
+<p align="center">
+    <a href="https://github.com/ZhaoKe1024"><strong>Ke Zhao</strong></a><sup>1,*</sup>
+    ·
+    <a href="#"><strong>Yangde Fu</strong></a><sup>1,3,*</sup>
+    ·
+    <a href="https://github.com/HQian-AI"><strong>Hong Qian</strong></a><sup>1,2,†</sup>
+    ·
+    <a href="#"><strong>Xingyu Lu</strong></a><sup>3</sup>
+    ·
+    <a href="https://github.com/YaolinWen"><strong>Yaolin Wen</strong></a><sup>1,3</sup>
+    ·
+    <a href="#"><strong>Mengyuan Ma</strong></a><sup>1</sup>
+    ·
+    <br>
+    <a href="#"><strong>Kai Wu</strong></a><sup>1</sup>
+    ·
+    <a href="https://github.com/Hsiang-1"><strong>Xiang Shu</strong></a><sup>3</sup>
+    ·
+    <a href="#"><strong>Qitao Shi</strong></a><sup>3</sup>
+    ·
+    <a href="#"><strong>Ke Tang</strong></a><sup>4</sup>
+    ·
+    <a href="#"><strong>Aimin Zhou</strong></strong></a><sup>1,2</sup>
+    ·
+    <a href="#"><strong>Yang Yu</strong></a><sup>5</sup>
+    <br>
+    <div align='center'>
+        <sup>*</sup>Equal Contribution, <sup>†</sup>Corresponding Authors.
+    </div>
+    <p align="center">
+        <b><sup>1</sup>East China Normal University    |   <sup>2</sup>Shanghai Innovation Institute |    <sup>3</sup>AntGroup   |  <sup>4</sup>Southern University of Science and Technology   |   <sup>5</sup>Nanjing University  </b></p> 
+    <p align="center">
+        <a href="#"><img src='https://img.shields.io/badge/Paper-MiniOpt-red'></a>
+        <!-- <a href='https://huggingface.co/ant-opt/LLMOPT-Qwen2.5-14B'><img src='https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-Model-yellow'></a>
+        <!-- <a href=''><img src='https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-Dataset-yellow'></a> -->
+        <!-- <a href='https://github.com/antgroup/LLMOPT/tree/main/data/testset'><img src='https://img.shields.io/badge/Dataset-Testset-blue'></a> -->
+        <a href='https://github.com/ZhaoKe1024/OPT-MCM'><img src='https://img.shields.io/badge/GitHub-Repo-blue'></a>
+  </p>  
+</p>
+<p align="center">
+  <img src="./assets/optmcm-framework.jpg" alt="Framework" width="1000">
+</p>
 
 **OPT-MMC**, a benchmark for evaluating end-to-end optimization agents through *near real-world optimization tasks*. Built from mathematical modeling problems spanning diverse real-world decision-making scenarios, **OPT-MMC** characterizes practical optimization projects by incomplete problem specifications, multiple valid solution paradigms, non-verifiable optimal solutions, and deliverable-oriented workflows. Instead of relying on reference solutions, we adopt an rubric evaluation protocol that inherits the assessment philosophy of mathematical modeling experts while refining it into problem-specific, fine-grained, and evidence-grounded criteria suitable for automated evaluation. To construct reliable rubrics, we further propose a collaborative framework that jointly explores diverse solution strategies and iteratively refines evaluation criteria through solution--rubric co-evolution.
 
+
+# Reliability of OPT-MCM Evaluation Protocol
+
+
+# Benchmarking the Performance of Agents
+
+
+# Learning and Evaluation
 
 ## Build and Run
 
