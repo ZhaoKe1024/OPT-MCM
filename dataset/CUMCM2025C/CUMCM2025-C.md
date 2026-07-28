@@ -1,0 +1,29 @@
+```output
+# Problem C: Timing Selection of NIPT and Abnormal Fetal Determination
+
+NIPT (Non-invasive Prenatal Test) is a prenatal detection technology that collects maternal blood, detects cell-free DNA fragments of the fetus, and analyzes whether the fetal chromosomes are abnormal. The aim is to determine the health status of the fetus through early detection. According to clinical experience, abnormal fetuses mainly include Down syndrome, Edwards syndrome, and Patau syndrome, which are determined by whether the "proportion of cell-free DNA fragments" (referred to as "chromosome concentration") of chromosomes 21, 18, and 13 is abnormal. The accuracy of NIPT is mainly judged by the concentration of fetal sex chromosomes (XY for male, XX for female). Generally, the fetal sex chromosome concentration can be detected when the gestational age is between 10 and 25 weeks. If the Y chromosome concentration of a male fetus reaches or exceeds 4%, and the X chromosome concentration of a female fetus is not abnormal, the NIPT result can be considered basically accurate; otherwise, it is difficult to guarantee the accuracy requirement. At the same time, in practice, unhealthy fetuses should be detected as early as possible; otherwise, the treatment window may be shortened. Early detection (within 12 weeks) has a low risk; mid-term detection (13–27 weeks) has a high risk; late detection (after 28 weeks) has a very high risk.
+
+Practice shows that the Y chromosome concentration of a male fetus is closely related to the gestational age and the body mass index (BMI) of the pregnant woman. Usually, based on the BMI of the pregnant woman, groups are determined (e.g., [20,28), [28,32), [32,36), [36,40), and above 40) to set the NIPT timing (relative time point during pregnancy). Due to individual differences in age, BMI, and pregnancy conditions among pregnant women, using simple experience-based grouping and a unified detection time point for all pregnant women can significantly affect the accuracy. Therefore, reasonable grouping of pregnant women based on BMI and determining the optimal NIPT time point for each group can reduce the potential risk of shortening the treatment window caused by unhealthy fetuses for some pregnant women.
+
+To study the appropriate NIPT timing for different groups of pregnant women and analyze the accuracy of detection, the appendix provides NIPT data of pregnant women from a certain region (mostly high BMI). In actual detection, sequencing failures often occur (e.g., due to too early detection time points and uncertain factors). Meanwhile, to increase the reliability of detection results, some pregnant women undergo multiple blood collections or multiple tests from a single blood collection. Try to use the data provided in the appendix to establish mathematical models and study the following problems:
+
+**Problem 1** Analyze the correlation characteristics between fetal Y chromosome concentration and indicators such as gestational age and BMI of the pregnant woman, provide a corresponding relationship model, and test its significance.
+
+**Problem 2** Clinical evidence shows that the BMI of a pregnant woman carrying a male fetus is the main factor affecting the earliest time when the fetal Y chromosome concentration reaches the threshold (i.e., the earliest time when the concentration reaches or exceeds 4%). Reasonably group the BMIs of pregnant women carrying male fetuses, provide the BMI interval for each group and the optimal NIPT time point to minimize the potential risk for the pregnant women, and analyze the impact of detection errors on the results.
+
+**Problem 3** The time when the Y chromosome concentration of a male fetus reaches the threshold is affected by multiple factors (height, weight, age, etc.). Comprehensively consider these factors, detection errors, and the proportion of male fetuses whose Y chromosome concentration reaches the threshold (i.e., the proportion reaching or exceeding 4%). Based on the BMI of pregnant women carrying male fetuses, provide reasonable grouping and the optimal NIPT time point for each group to minimize the potential risk for the pregnant women, and analyze the impact of detection errors on the results.
+
+**Problem 4** Since neither the pregnant woman nor the female fetus carries the Y chromosome, the key is how to determine whether a female fetus is abnormal. Taking the trisomy of chromosomes 21, 18, and 13 (column AB) of female fetuses as the determination result, comprehensively consider the X chromosome and the Z-scores, GC content, number of reads and related proportions, BMI, and other factors for the above chromosomes, and provide a method for determining abnormalities in female fetuses.
+
+**Appendix 1: Description of columns in the attached data**
+
+The column descriptions in the original image of Appendix 1 have been converted into a structured data file `data file/Appendix column description.csv`, and no longer rely on images or HTML tables.
+
+# Appendix 2: Z-score
+
+The formula for calculating the Z-score is:
+
+$$Z = \frac {X - \mu}{\sigma}$$
+
+where \(X\) is the relative count proportion of the target chromosome in the sample to be tested, \(\mu\) is the mean of the count proportion of that chromosome in the normal control population, and \(\sigma\) is the standard deviation of that proportion in the normal population. In NIPT, for common chromosome aneuploidy detection, the Z-score analysis method is usually used for statistical judgment. It is known that chromosome aneuploidy is usually defined as the presence of one or three copies of that chromosome, with two copies being normal, and the number of reads collected for each chromosome is proportional to the length of that chromosome.
+```

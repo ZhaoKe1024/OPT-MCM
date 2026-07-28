@@ -1,0 +1,17 @@
+﻿arrival_type,arrival_terminal,departure_type,departure_terminal,min_process_minutes,tram_rides
+D,T,D,T,15,0
+D,T,D,S,20,1
+D,T,I,T,35,0
+D,T,I,S,40,1
+D,S,D,T,20,1
+D,S,D,S,15,0
+D,S,I,T,40,1
+D,S,I,S,35,0
+I,T,D,T,35,0
+I,T,D,S,40,1
+I,T,I,T,20,0
+I,T,I,S,30,1
+I,S,D,T,40,1
+I,S,D,S,45,2
+I,S,I,T,30,1
+I,S,I,S,20,0

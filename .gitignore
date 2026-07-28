@@ -1,4 +1,6 @@
 # Byte-compiled / optimized / DLL files
+/dataset_zh/
+# /rubrics_private/
 __pycache__/
 *.py[cod]
 *$py.class

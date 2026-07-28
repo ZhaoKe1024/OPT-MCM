@@ -1,0 +1,32 @@
+{
+  "problem_id": "高教社杯2024B",
+  "source_md": "B题.md",
+  "converted_tables": [
+    {
+      "table_name": "表1 企业在生产中遇到的情况 (问题2)",
+      "output_file": "数据文件/table1_problem2_cases.csv",
+      "format": "csv",
+      "notes": "原表为规则二维表，已按单行单情况展开。"
+    },
+    {
+      "table_name": "表2 企业在生产中遇到的情况 (问题3) - 零配件部分",
+      "output_file": "数据文件/table2_problem3_components.csv",
+      "format": "csv",
+      "notes": "原表左半部分为8个零配件参数。"
+    },
+    {
+      "table_name": "表2 企业在生产中遇到的情况 (问题3) - 半成品与成品部分",
+      "output_file": "数据文件/table2_problem3_stages.csv",
+      "format": "csv",
+      "notes": "原表右半部分含合并单元格，已规范化为阶段表。"
+    }
+  ],
+  "converted_figures": [
+    {
+      "figure_name": "图1 两道工序、8个零配件的组装情况",
+      "output_file": "数据文件/figure1_problem3_assembly_structure.md",
+      "format": "markdown",
+      "notes": "原图已转换为LLM更易理解的分层文字结构。"
+    }
+  ]
+}

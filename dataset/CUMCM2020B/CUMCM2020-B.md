@@ -1,0 +1,29 @@
+Problem B: Crossing the Desert
+
+The images and tables in the appendix have been standardized separately and can be viewed directly in [`data_files/normalized/Attachment_Standardized.md`](./data_files/normalized/Attachment_Standardized.md).
+
+Consider the following mini-game: A player, equipped with a map, uses initial funds to purchase a certain amount of water and food (including food and other daily necessities), starts from the starting point, and walks in the desert. Along the way, the player encounters different weather conditions and can replenish funds or resources at mines or villages. The goal is to reach the end point within a specified time limit while retaining as much funds as possible.
+
+The basic rules of the game are as follows:
+
+(1) The basic unit of time is one day. The game starts at day 0, and the player is at the starting point. The player must reach the end point on or before the deadline. Once the player reaches the end point, the game ends for that player.  
+(2) Crossing the desert requires two types of resources: water and food. The smallest unit of measurement for both is a box. The total weight of water and food the player carries each day must not exceed the maximum load capacity. If the player fails to reach the end point and either water or food runs out, the game is considered a failure.  
+(3) The weather each day is one of three conditions: "Sunny," "Hot," or "Sandstorm." All regions in the desert experience the same weather on a given day.  
+(4) Each day, the player can move from one region on the map to an adjacent region or stay in place. On sandstorm days, the player must stay in place.  
+(5) The amount of resources consumed when staying in place for one day is called the base consumption. The amount consumed when walking for one day is twice the base consumption.  
+(6) On day 0, the player can purchase water and food at the starting point using the initial funds at the base price. The player can stay at the starting point or return to it, but cannot purchase resources at the starting point multiple times. Upon reaching the end point, the player can refund any remaining water and food at half the base price per box.  
+(7) When staying at a mine, the player can obtain funds by mining. The amount of funds obtained from mining for one day is called the base income. If the player mines, the amount of resources consumed is three times the base consumption; if not mining, the amount consumed is the base consumption. Mining is not allowed on the day the player arrives at the mine. Mining is allowed on sandstorm days.  
+(8) When passing through or staying at a village, the player can purchase water and food at any time using remaining initial funds or funds obtained from mining, at a price twice the base price per box.
+
+Based on different settings of the game, establish mathematical models to solve the following problems.
+
+1. Assume there is only one player, and the weather conditions for each day throughout the entire game period are known in advance. Provide the player's optimal strategy under general conditions. Solve "Level 1" and "Level 2" in the appendix, and fill the corresponding results into Result.xlsx.  
+2. Assume there is only one player, and the player only knows the weather condition of the current day, based on which the player decides the action plan for that day. Provide the player's optimal strategy under general conditions, and specifically discuss "Level 3" and "Level 4" in the appendix.  
+3. There are now \( n \) players, all with the same initial funds and starting from the starting point at the same time. If on a certain day, any \( k \) (\(2 \leq k \leq n\)) of the players walk from region A to region B (B ≠ A), then the amount of resources consumed by each of them is \( 2k \) times the base consumption. If on a certain day, any \( k \) (\(2 \leq k \leq n\)) of the players mine at the same mine, then the amount of resources consumed by each of them is 3 times the base consumption, and the funds each player can obtain from mining in one day is \( \frac{1}{k} \) of the base income. If on a certain day, any \( k \) (\(2 \leq k \leq n\)) of the players purchase resources at the same village, the price per box is 4 times the base price. In other cases, the resource consumption and resource prices are the same as in the single-player game.
+
+(1) Assume that the weather conditions for each day throughout the entire game period are known in advance, and each player's action plan must be determined on day 0 and cannot be changed thereafter. Provide the strategy that players should adopt under general conditions, and specifically discuss "Level 5" in the appendix.  
+(2) Assume that all players only know the weather condition of the current day. Starting from day 1, each player knows the other players' action plans and remaining resource quantities for the current day after the day's actions are completed, and then determines their own action plan for the next day. Provide the strategy that players should adopt under general conditions, and specifically discuss "Level 6" in the appendix.
+
+Note 1: In the map provided in the appendix, two regions sharing a common boundary are considered adjacent. Two regions that share only a common vertex but not a common boundary are not considered adjacent.
+
+Note 2: In Result.xlsx, the remaining funds (remaining water, remaining food) refer to the funds (water, food) after all resources required for that day have been fully consumed. If there is any purchase on that day, it refers to the funds (water, food) after the purchase is completed.
