@@ -1,19 +1,17 @@
-<output>
-## Problem C: Management of a Pig Farm
+## C 题 生猪养殖场的经营管理
 
-A pig farm can raise up to 10,000 pigs. The farm uses its own breeding stock for reproduction. The general process of pig farming is as follows: after mating, sows are pregnant for about 114 days and give birth to piglets. After the lactation period, the piglets become weaners. Some of the weaners will be selected as breeding pigs (the ratio of boars to sows varies depending on the mating method) and will later undertake the reproduction tasks of the farm. Sometimes, some weaners are sold as piglets to control the scale of farming. Most of the weaners, after castration, are raised as fattening pigs for slaughter (see Figure 1). The reproductive lifespan of sows is generally 3 to 5 years. Boars and sows that have lost their reproductive ability will be disposed of harmlessly. Both breeding pigs and fattening pigs consume feed daily, but the feed cost for breeding pigs is higher. The farm optimizes its management strategies, such as determining the number of retained breeding stock, mating timing, and herd size, based on market conditions to improve profitability. Please collect relevant data and establish mathematical models to answer the following questions:
+某养猪场最多能养 10000 头猪，该养猪场利用自己的种猪进行繁育。养猪的一般过程是：母猪配种后怀孕约 114 天产下乳猪，经过哺乳期后乳猪成为小猪。小猪的一部分将被选为种猪（其中公猪母猪的比例因配种方式而异），长大以后承担养猪场的繁殖任务；有时也会将一部分小猪作为猪苗出售以控制养殖规模；而大部分小猪经阉割后养成肉猪出栏（见图 1）。母猪的生育期一般为 3～5 年，失去生育能力的公猪和母猪将被无害化处理掉。种猪和肉猪每天都要消耗饲料，但种猪的饲料成本更高一些。养殖场根据市场情况通过决定留种数量、配种时间、存栏规模等优化经营策略以提高盈利水平。请收集相关数据，建立数学模型回答以下问题：
 
-Figure 1, "Reproduction Process of Pigs," has been transcribed into text description and no longer relies on an image file. The corresponding description can be found in [figure1_breeding_process.md](./figure1_breeding_process.md).
+图 1“猪的繁殖过程”已转写为文字说明，不再依赖图片文件。对应说明见 [figure1_breeding_process.md](./figure1_breeding_process.md)。
 
-1. Assuming that the breeding cost and the price of pigs remain constant, and that no piglets are sold, with all piglets becoming either breeding pigs or fattening pigs, what should the average number of piglets produced per sow per year be to reach or exceed the break-even point?
+1. 假设生猪养殖成本及生猪价格保持不变，且不出售猪苗，小猪全部转为种猪与肉猪，要达到或超过盈亏平衡点，每头母猪每年平均产仔量要达到多少？
 
-2. Breeding sows produce about 2 litters per year, with about 9 surviving piglets per litter. Determine the proportion of weaners selected as breeding pigs and the number of sows in the herd when the farm reaches its maximum breeding capacity. Provide specific results based on the data collected.
+2. 生育期母猪每头年产 2胎左右，每胎成活 9 头左右。求使得该养殖场养殖规模达到饱和时，小猪选为种猪的比例和母猪的存栏数，并结合所收集到的数据给出具体的结果。
 
-3. It is known that it takes about 9 months from the time a sow is mated to the time the resulting piglets are raised to slaughter weight. Assume that the pig farm estimates the price forecast for the next three years starting 9 months from now, as shown in the predicted curve in Figure 2. Based on this price forecast, determine the optimal management strategy for the pig farm, calculate the average annual profit over the three years, and provide the curves of the sow and fattening pig herd sizes under this strategy.
+3. 已知从母猪配种到所产的猪仔长成肉猪出栏需要约 9 个月时间。假设该养猪场估计 9 个月后三年内生猪价格变化的预测曲线如图 2 所示，请根据此价格预测确定该养猪场的最佳经营策略，计算这三年内的平均年利润，并给出在此策略下的母猪及肉猪存栏数曲线。
 
-Pig Price (yuan/kg)
+生猪价格（元/公斤）
 
-Figure 2, "Three-Year Price Forecast Curve," has been transcribed into coordinate descriptions and no longer relies on an image file. The corresponding description can be found in [figure2_price_forecast_note.md](./figure2_price_forecast_note.md).
+图 2“三年价格预测曲线”已转写为坐标描述，不再依赖图片文件。对应说明见 [figure2_price_forecast_note.md](./figure2_price_forecast_note.md)。
 
-Horizontal axis description: The forecast starts at Year 1, with D2 representing the second year, and so on.
-</output>
+横坐标说明：以开始预测时为第一年，D2 表示第二年，依次类推。

@@ -1,46 +1,47 @@
-# Problem D: Configuration of Automobile Assembly Line
+# D题 汽车总装线的配置问题
 
-## I. Problem Background
+# 一. 问题背景
 
-An automobile company produces multiple models of cars, each defined by five attributes: brand, configuration, power type, drive type, and color. There are two brands: A1 and A2; six configurations: B1, B2, B3, B4, B5, and B6; two power types: gasoline and diesel; two drive types: two-wheel drive and four-wheel drive; and nine colors: black, white, blue, yellow, red, silver, brown, gray, and gold.
+某汽车公司生产多种型号的汽车，每种型号由品牌、配置、动力、驱动、颜色5种属性确定。品牌分为A1和A2两种，配置分为B1、B2、B3、B4、B5和B6六种，动力分为汽油和柴油2种，驱动分为两驱和四驱2种，颜色分为黑、白、蓝、黄、红、银、棕、灰、金9种。
 
-The company assembles 460 cars per day, with 230 cars per shift (day shift and night shift, each lasting 12 hours). The specific number of each model produced daily is determined by market demand and sales conditions. The attachment provides the production plan for the week from September 17 to September 23, 2018.
+公司每天可装配各种型号的汽车460辆，其中白班、晚班（每班12小时）各230辆。每天生产各种型号车辆的具体数量根据市场需求和销售情况确定。附件给出了该企业2018年9月17日至9月23日一周的生产计划。
 
-The assembly process was originally illustrated in a figure but has now been rewritten as text and no longer relies on the original image. The vehicles to be assembled are arranged in a sequence and first pass through the main assembly line at a constant speed for assembly work. They are then divided into lines C1 and C2 for painting. The corresponding description is provided in [assembly_process.md](assembly_process.md).
+公司的装配流程原由图片给出，现已改写为文字说明，不再依赖原始图片。待装配车辆按一定顺序排成一列，首先匀速通过总装线依次进行总装作业，随后按序分为 C1、C2 线进行喷涂作业。对应描述见 [assembly_process.md](assembly_process.md)。
 
-## II. Assembly Requirements
+# 二．装配要求
 
-Due to process constraints, quality control needs, and cost considerations, the assembly and painting operations impose several requirements on the vehicle models passing through the production line:
+由于工艺流程的制约和质量控制的需要以及降低成本的考虑，总装和喷涂作业对经过生产线车辆型号有多种要求：
 
-(1) Both the day and night shifts follow the brand order of A1 first, then A2, assembling half of the daily total for each brand per shift. For example, if on September 17 the required numbers of A1 and A2 vehicles are 364 and 96 respectively, then each shift will first assemble 182 A1 vehicles, followed by 48 A2 vehicles.  
-(2) The number of consecutive four-wheel-drive vehicles must not exceed 2, and the interval between two batches of four-wheel-drive vehicles must be at least 10 two-wheel-drive vehicles. The number of consecutive diesel vehicles must not exceed 2, and the interval between two batches of diesel vehicles must be at least 10 gasoline vehicles. If the required interval cannot be met, it is preferable to have as large an interval as possible. An interval of 5–9 vehicles is still acceptable but at a high cost.  
-(3) Vehicles of the same configuration under the same brand should be arranged consecutively as much as possible to reduce the number of switches between different configurations.
+(1) 每天白班和晚班都是按照先 A1 后 A2 的品牌顺序，装配当天两种品牌各一半数量的汽车。如 9 月 17 日需装配的 A1 和 A2 的汽车分别为 364 和 96 辆，则该日每班首先装配 182 辆 A1 汽车，随后装配 48 辆 A2 汽车。  
+(2）四驱汽车连续装配数量不得超过2辆，两批四驱汽车之间间隔的两驱汽车的数量至少是10辆；柴油汽车连续装配数量不得超过2辆，两批柴油汽车之间间隔的汽油汽车的数量至少10辆。若间隔数量无法满足要求，仍希望间隔数量越多越好。间隔数量在5-9辆仍是可以接受的，但代价很高。  
+(3) 同一品牌下相同配置车辆尽量连续，减少不同配置车辆之间的切换次数。
 
-(4) Requirements for colors:
+# (4) 对于颜色有如下要求：
 
-1) Blue, yellow, and red vehicles can only be painted on line C1; gold vehicles can only be painted on line C2; other colors can be painted on either line C1 or C2.  
-2) Except for black and white, vehicles of the same color should be painted consecutively on the same painting line as much as possible.  
-3) The number of color switches on a painting line should be minimized; in particular, switching from black to another color incurs a high cost.  
-4) Specific requirements for the arrangement of different colors on the assembly line are as follows:
+1）蓝、黄、红三种颜色汽车的喷涂只能在C1线上进行，金色汽车的喷涂只能在C2线上进行，其他颜色汽车的喷涂可以在C1和C2任意一条喷涂线上进行。  
+2）除黑、白两种颜色外，在同一条喷涂线上，同种颜色的汽车应尽量连续喷涂作业。  
+3）喷涂线上不同颜色汽车之间的切换次数尽可能少，特别地，黑色汽车与其它颜色的汽车之间的切换代价很高。
 
-(a) Black vehicles should be arranged consecutively in batches of 50–70 vehicles, and there should be an interval of at least 20 vehicles between two batches of black vehicles on the assembly line.  
-(b) White vehicles can be arranged consecutively or interleaved with blue or brown vehicles.  
-(c) Yellow or red vehicles must be interleaved with vehicles of silver, gray, brown, or gold.  
-(d) Blue vehicles must be interleaved with white vehicles.  
-(e) Gold vehicles should be interleaved with yellow or red vehicles; if this requirement cannot be met, they may also be interleaved with gray, brown, or silver vehicles.  
-(f) Gray or silver vehicles can be arranged consecutively or interleaved with yellow, red, or gold vehicles.  
-(g) Brown vehicles can be arranged consecutively or interleaved with yellow, red, gold, or white vehicles.  
-(h) For other color combinations, the principle "if not allowed, then forbidden" applies.
+4）不同颜色汽车在总装线上排列时的具体要求如下：
 
-Since the company's production line operates 24 hours a day, all the above requirements for the assembly line and painting line also apply to vehicles in adjacent shifts (including the night shift of the current day and the day shift of the next day).
+(a) 黑色汽车连续排列的数量在 50-70 辆之间, 两批黑色汽车在总装线上需间隔至少 20 辆。  
+(b) 白色汽车可以连续排列, 也可以与颜色为蓝或棕的汽车间隔排列;  
+(c) 颜色为黄或红的汽车必须与颜色为银、灰、棕、金中的一种颜色的汽车间隔排列;  
+(d) 蓝色汽车必须与白色汽车间隔排列;  
+(e) 金色汽车要求与颜色为黄或红的汽车间隔排列；若无法满足要求，也可以与颜色为灰、棕、银中的一种颜色的汽车间隔排列；  
+(f) 颜色为灰或银的汽车可以连续排列, 也可以与颜色为黄、红、金中的一种颜色的汽车间隔排列;  
+(g) 棕色汽车可以连续排列, 也可以与颜色为黄、红、金、白中的一种颜色的汽车间隔排列。  
+(h) 关于其他颜色的搭配，遵循“没有允许即为禁止”的原则。
 
-## III. Problems to Be Solved
+由于该公司的生产线24小时不间断作业，以上总装线和喷涂线的各项要求对相邻班次（包括当日晚班与次日白班）的车辆同样适用。
 
-(1) Based on the problem background, assembly requirements, and the data in the attachment, establish a mathematical model or design an algorithm that can provide an assembly sequence that meets the requirements and has relatively low production costs.  
-(2) Using the mathematical model or algorithm from (1) and the data in the attachment, provide your calculation results:
+# 三、需要解决的问题
 
-(a) Fill in the assembly sequence for September 20 in the specified table format and include this table in the appendix of the paper. The table format is described in [schedule_template.md](schedule_template.md).
+(1) 根据问题的背景、装配要求以及附件中的数据，建立数学模型或者设计算法，使其能给出符合要求、且具有较低生产成本的装配顺序。  
+(2) 根据 (1) 中的数学模型或算法, 针对附件中的数据, 给出你们的计算结果:
 
-Assembly sequence for September 20
+(a) 将 9 月 20 日的装配顺序按照规定表格格式填写在表中, 并将此表放在论文的附录中。表格格式说明见 [schedule_template.md](schedule_template.md)。
 
-(b) Provide the daily assembly sequence from September 17 to September 23 in the same format as the above table. Save the file as "schedule.xlsx" and submit it as supporting material along with the paper.
+9月20日的装配顺序  
+
+(b) 按照上表的格式给出 9 月 17 日至 9 月 23 日每天的装配顺序，文件以“schedule.xlsx”命名，作为论文的支撑材料与论文同时提交。

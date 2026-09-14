@@ -1,45 +1,44 @@
-<output>
-# Planning Problem in Multi-Wave Missile Launches
+# 多波次导弹发射中的规划问题
 
-With the continuous development of missile weapon systems, missiles will play an increasingly important role in future operations, and missile warfare will be one of the main forms of combat on future battlefields.
+随着导弹武器系统的不断发展，导弹在未来作战中将发挥越来越重要的作用，导弹作战将是未来战场的主要作战样式之一。
 
-To improve the survivability and mobility of missile units, conventional missiles are mostly mounted on vehicle-mounted launchers. Normally, they remain hidden in standby areas. After receiving launch missions, each vehicle-mounted launcher carries a missile from the standby area and moves along roads to its designated launch point for firing. Each launcher can carry only one missile. When conducting multi-wave launches, the launcher that has completed the previous wave's mission must immediately move to a reloading area (a designated area for hoisting missiles onto launchers) to reload. After reloading, the launcher moves to the designated launch point for the next wave. For two consecutive waves, each launch point is used no more than once.
+为了提高导弹部队的生存能力和机动能力，常规导弹大都使用车载发射装置，平时在待机地域隐蔽待机，在接受发射任务后，各车载发射装置从待机地域携带导弹沿道路机动到各自指定发射点位实施发射。每台发射装置只能载弹一枚，实施多波次发射时，完成了上一波次发射任务的车载发射装置需要立即机动到转载地域（用于将导弹吊装到发射装置的专门区域）装弹，完成装弹的发射装置再机动至下一波次指定的发射点位实施发射。连续两波次发射时，每个发射点位使用不超过一次。
 
-A certain unit has a total of 24 vehicle-mounted launchers, which are roughly divided into three types: A, B, and C, with the numbers of type A, B, and C launchers being 6, 6, and 12, respectively. Before the mission, they are evenly deployed in two standby areas (D1, D2). Within the operational area, there are 6 reloading areas (Z01~Z06) and 60 launch points (F01~F60). Each launch point can accommodate only one launcher. Each reloading area can accommodate at most two launchers, but they cannot operate simultaneously. A single reloading operation takes 10 minutes. The types and quantities of missiles at each reloading area meet the requirements. The location information originally shown in Figure 1 for modeling is still based on the attachment 1 "attachment1_name_and_location_coordinates.xls". The road network connectivity relationships and road types additionally included in that figure have been transcribed into "road_network_topology.py", with supplementary explanations in "topology_notes.md". Among them, main roads are two-lane roads allowing two-way traffic; other roads are treated as single-lane roads, where vehicles can only pass at road nodes. The average speeds of type A, B, and C launchers on main roads are 70 km/h, 60 km/h, and 50 km/h, respectively; on other roads, the average speeds are 45 km/h, 35 km/h, and 30 km/h, respectively.
+某部参与作战行动的车载发射装置共有 24 台，依据发射装置的不同大致分为A、B、C三类，其中A、B、C三类发射装置的数量分别为6台、6台、12台，执行任务前平均部署在 2 个待机地域（D1，D2）。所属作战区域内有 6 个转载地域（Z01~ Z06）、60 个发射点位（F01~ F60），每一发射点位只能容纳 1 台发射装置。各转载地域最多容纳2台发射装置，但不能同时作业，单台转载作业需时10 分钟。各转载地域弹种类型和数量满足需求。原图 1 中用于建模的位置信息仍以附件 `附件1  相关的要素名称及位置坐标数据.xls` 为准；该图额外包含的路网连通关系与道路类型，已转写为 `road_network_topology.py`，补充说明见 `topology_notes.md`。其中主干道路是双车道，可以双车通行；其他道路均按单车道处理，只能在各道路节点处会车。A、B、C三类发射装置在主干道路上的平均行驶速度分别是70公里/小时、60公里/小时、50公里/小时，在其他道路上的平均行驶速度分别是45公里/小时、35公里/小时、30公里/小时。
 
-After receiving the launch mission, the unit needs to plan the launch point and movement route for each vehicle-mounted launcher for each wave, aiming to minimize the overall exposure time (the sum of exposure times of all launchers). In this problem, "exposure time" refers to the time from the moment each vehicle-mounted launcher departs from the standby area to the moment of the second wave launch. The time that a launcher spends inside a reloading area is not counted as exposure time. The necessary technical preparation time at the launch point and the time for launcher withdrawal after launch are temporarily not considered.
+部队接受发射任务后，需要为每台车载发射装置规划每个波次的发射点位及机动路线，要求整体暴露时间（所有发射装置的暴露时间之和）最短。本问题中的“暴露时间”是指各车载发射装置从待机地域出发时刻至第二波次发射时刻为止的时间，其中发射装置位于转载地域内的时间不计入暴露时间内。暂不考虑发射装置在发射点位必要的技术准备时间和发射后发射装置的撤收时间。
 
-The information from Figure 1 has been transcribed into text and structured data files, so the original image is no longer needed.
+图 1 的信息已转写为文字与结构化数据文件，不再依赖原始图片。
 
-Please team up with actual conditions and establish mathematical models to study the following problems:
 
-(1) The unit receives a mission to conduct two waves of salvo launches (a salvo means that missiles of the same wave are launched simultaneously), with 24 missiles launched in each wave. Provide a specific launch point allocation and movement route plan so that the overall exposure time to complete the two-wave launch mission is minimized. The plan must be given in the format specified in the description of Attachment 2 below and saved in the file "TeamNumber.xls", which should be uploaded to the designated email address along with the paper as an important basis for evaluation. Uniformly take the launch time of the first wave as the starting time for the second wave's movement.
+请你们团队结合实际，建立数学模型研究下列问题：
 
-(2) The rational deployment of reloading areas is one of the "bottlenecks" of the problem. In addition to the six existing reloading areas, two temporary reloading areas can be added near road nodes J25, J34, J36, J42, and J49 (coordinates take the corresponding node coordinates). How should the temporary reloading areas be deployed to minimize the overall exposure time for completing the two-wave launch mission?
+（1）该部接受到实施两个波次的齐射任务（齐射是指同一波次的导弹同一时刻发射），每个波次各发射24枚导弹。给出具体发射点位分配及机动路线方案，使得完成两个波次发射任务的整体暴露时间最短。方案需按题目后面对附件 2说明中规定的格式给出，并存入文件“E队号.xls”中，随论文同时上传指定邮箱，作为竞赛论文评审的重要依据。统一以第一波次的发射时刻作为第二波次机动的起始时刻。
 
-(3) Three additional C-type launchers are added for the second wave launch. These three launchers can be pre-positioned in hiding near nodes J04, J06, J08, J13, J14, and J15 (coordinates take the corresponding node coordinates). That is, the time for these three launchers to move from the standby area to the hiding point after loading is not counted as exposure time. Each hiding point can accommodate at most two launchers. After the first wave of missiles is launched, these three launchers move to launch points to participate in the second wave salvo. Meanwhile, the three replaced C-type launchers, after completing the first wave salvo, return to the standby area at an appropriate time (the return time is not counted as exposure time). Under the premise that the reloading areas are still the six pre-deployed ones, how should the hiding points be chosen to minimize the overall exposure time for completing the two-wave launch mission?
+（2）转载地域的合理布设是问题的“瓶颈”之一。除已布设的 6 个转载地域外，可选择在道路节点J25、J34、J36、J42、J49附近临时增设2个转载地域（坐标就取相应节点的坐标）。应该如何布设临时转载地域，使得完成两个波次发射任务的整体暴露时间最短。
 
-(4) Attacks on road nodes may delay or even prevent launchers from arriving at designated launch points on time. Considering the characteristics of the road network in Figure 1 and the adversarial game between attack and defense, establish a reasonable evaluation index and quantitatively analyze the three road nodes most likely to be attacked and destroyed by the enemy.
+（3）新增 3 台 C 类发射装置用于第二波次发射。这 3 台发射装置可事先选择节点 J04、J06、J08、J13、J14、J15 附近隐蔽待机（坐标就取相应节点的坐标），即这 3 台发射装置装弹后从待机地域机动到隐蔽待机点的时间不计入暴露时间内。每一隐蔽待机点至多容纳2台发射装置。待第一波次导弹发射后，这3台发射装置机动至发射点位参与第二波次的齐射，同时被替代的 3 台 C 类发射装置完成第一波次齐射后择机返回待机地域（返回时间不计入暴露时间）。转载地域仍为事先布设的 6 个的前提下，应该如何选择隐蔽待机点，使得完成两个波次发射任务的整体暴露时间最短。
 
-(5) In formulating the movement plan, it is necessary not only to minimize the overall exposure time but also to evade enemy reconnaissance and strikes, adopt a strategy of appropriate dispersed movement, and simultaneously shorten the maximum exposure time of a single launcher. Considering these factors comprehensively, re-discuss problem (1).
+（4）道路节点受到攻击破坏会延迟甚至阻碍发射装置按时到达指定发射点位。请结合图1路网特点，考虑攻防双方的对抗博弈，建立合理的评价指标，量化分析该路网最可能受到敌方攻击破坏的3个道路节点。
 
-Attachment 1: Related element names and location coordinate data.xls
+（5）在机动方案的拟制中，既要考虑整体暴露时间尽可能短，也要规避敌方的侦察和打击，采用适当分散机动的策略，同时还要缩短单台发射装置的最长暴露时间。综合考虑这些因素，重新讨论问题（1）。
 
-Attachment 2: Results of problem 1.xls
+附件1 相关要素名称及位置坐标数据.xls
 
-# Explanation of Attachment 2: (Please read carefully and complete strictly according to requirements)
+附件2 问题 1 的结果.xls
 
-(1) This attachment requires participating graduate students to fill in the solution results of problem 1 in a unified format into Attachment 2, which will serve as an important basis for evaluation.
+# 对附件2 的说明：（请认真阅读，严格按照要求完成）
 
-(2) The record format for each row in Attachment 2 is:
+（1）该附件要求参赛研究生将问题 1 的解算结果按照统一的格式填入附件2中，作为评阅的重要依据。
 
-Launcher ID — Standby area ID — Departure time — Road node ID — Arrival time — Departure time — Road node ID — Arrival time — Departure time ... First wave launch point — Arrival time — Second wave start time — Road node ID — Arrival time — Departure time ... Reloading area ID — Arrival time — Departure time — Road node ID — Arrival time — Departure time ... — Second wave launch point — Arrival time — Second wave salvo time.
+（2）附件2每一行的记录格式是：
 
-The above record format requires: Each row records the movement of a certain launcher from the standby area through several road nodes to the designated launch point, after completing the first wave launch mission, it goes to the corresponding reloading area to reload, then passes through several road nodes to the second wave launch point. The table uses two numerical values to describe the situation when each launcher passes through each road node in the movement plan; in fact, the difference between the departure time and arrival time at a certain node describes the possible waiting time for passing that node for that launcher.
+发射装置编号——待机地域编号——出发时刻——道路节点编号——到达时刻——离开时刻——道路节点编号——到达时刻——离开时刻......第一波次发射点位——到达时刻——第二波次起始时刻——道路节点编号——到达时刻——离开时刻......转载地域编号——到达时刻——离开时刻——道路节点编号——到达时刻——离开时刻......——第二波次发射点位——到达时刻——第二波次齐射时刻.
 
-(3) Since the number of road nodes passed by different launchers may vary, when recording the solution results of problem 1 according to the above-specified format, the table length occupied by each row may also vary. Simply record the launch point allocation and movement route plan for each launcher completely according to the above-specified format, i.e., the last column of each row is the second wave salvo time for that launcher, with no blank spaces in between.
+上面记录格式要求： 每一行记录某一台发射装置从待机区域经过若干道路节点到达指定的发射点位，完成第一波次发射任务后到相应的转载地域装弹，再经过若干道路节点到达第二波次发射点位。表中用两个数值描述每一台发射装置机动方案中经过每一个道路节点的情况；实际上，某发射装置在某节点处离开时刻和到达时刻之间的差值就描述了该台发射装置在此节点处可能出现的会车等待时间。
 
-(4) The first wave starts timing from time 0, and the launch time of the first wave is taken as the start time of the second wave. All times are uniformly converted to minutes, with results rounded to one decimal place. For example, to describe that A01 departs from D1, passes through nodes J11 and J46, arrives at launch point F43, after completing the first wave launch mission, departs from launch point F43 to the corresponding reloading area to reload, then follows the movement plan along the road to the second wave launch point; A05 departs from D2 with a 15-minute delay, arrives at node J32, waits 5 minutes at node J32, then follows the movement plan along the road to the corresponding launch point, after completing the launch, proceeds to the second wave mission. The result should be recorded as:
+（3）鉴于不同发射装置经过的道路节点的数目可能不一样，在按照上面规定的格式记录问题 1 的解算结果时，每一行记录占用的表格长度也就可能不一样，只需按照上面规定的格式完整地记录每一台发射装置的发射点位分配及机动路线方案即可，也就是每一行记录的最后一列的结果是该台发射装置第二波次的齐射时刻，中间不留空格。
 
-<table><tr><td>Launcher ID</td><td>Standby area ID</td><td>Departure time</td><td>Node ID</td><td>Arrival time</td><td>Departure time</td><td>Node ID</td><td>Arrival time</td><td>Departure time</td><td>Launch point ID</td><td>Arrival time</td><td>Second wave start time</td><td>...</td></tr><tr><td>A01</td><td>D1</td><td>0</td><td>J11</td><td>45.1</td><td>45.1</td><td>J46</td><td>88.1</td><td>88.1</td><td>F43</td><td>105.2</td><td>......</td><td>..</td></tr><tr><td>A05</td><td>D2</td><td>15</td><td>J32</td><td>67.4</td><td>72.4</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>......</td><td>..</td></tr></table>
-</output>
+（4）第一波次以 0 时刻开始计时，以第一波次发射时刻作为第二波次开始时刻。统一换算成以分钟为单位，结果保留一位小数。如要描述A01自D1 出发，经节点J11、J46到达发射点位F43，完成第一波次发射任务后再从发射点位F43出发去相应的转载地域装弹，之后按机动方案沿道路到达第二波次的发射点位；A05在D2延迟15分钟后出发去 J32节点，在J32节点处等待5分钟后依据机动方案沿道路到达相应的发射点位，完成发射后再遂行第二波次任务，则结果应记录为
+
+<table><tr><td>发射车编号</td><td>待机区域编号</td><td>出发时刻</td><td>节点编号</td><td>到达时刻</td><td>离开时刻</td><td>节点编号</td><td>到达时刻</td><td>离开时刻</td><td>发射点位编号</td><td>到达时刻</td><td>第二波次开始时刻</td><td>...</td></tr><tr><td>A01</td><td>D1</td><td>0</td><td>J11</td><td>45.1</td><td>45.1</td><td>J46</td><td>88.1</td><td>88.1</td><td>F43</td><td>105.2</td><td>......</td><td>..</td></tr><tr><td>A05</td><td>D2</td><td>15</td><td>J32</td><td>67.4</td><td>72.4</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>......</td><td>..</td></tr></table>

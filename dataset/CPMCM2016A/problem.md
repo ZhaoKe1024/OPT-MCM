@@ -1,109 +1,110 @@
-<output>
-## Multi-UAV Cooperative Mission Planning
+## 多无人机协同任务规划
 
-Unmanned Aerial Vehicles (UAVs) are new combat platforms capable of autonomous flight and independent mission execution. They can perform not only non-attack tasks such as military reconnaissance, surveillance, search, and target designation, but also offensive operations like ground attack and target bombing. With the rapid development of UAV technology, an increasing number of UAVs will be deployed on future battlefields.
+无人机（Unmanned Aerial Vehicle，UAV）是一种具备自主飞行和独立执行任务能力的新型作战平台，不仅能够执行军事侦察、监视、搜索、目标指向等非攻击性任务，而且还能够执行对地攻击和目标轰炸等作战任务。随着无人机技术的快速发展，越来越多的无人机将应用在未来战场。
 
-A certain UAV combat unit is currently equipped with seven UAV bases, P01 to P07. Each base is assigned a certain number of FY-series UAVs (specific coordinates, types, and quantities of UAVs at each base are provided in Appendix 1; a textual description of their positional relationships is given in [attachment2_position_summary.md](attachment2_position_summary.md)). Among them, the FY-1 UAV is primarily used for target reconnaissance and target designation, the FY-2 UAV is mainly used for communication relay, and the FY-3 UAV is used for ground attack. The cruising speed of the FY-1 UAV is 200 km/h, with a maximum cruising time of 10 hours and a cruising altitude of 1500 m. The cruising speed of the FY-2 and FY-3 UAVs is 300 km/h, with a maximum cruising time of 8 hours and a cruising altitude of 5000 m. Due to fuel limitations, UAVs should minimize maneuvers such as turning, climbing, and diving during flight; generally, fuel consumption during maneuvers is 2 to 4 times that of cruising. The minimum turning radius is 70 m.
+某无人机作战部队现配属有P01~P07等 7个无人机基地，各基地均配备一定数量的 FY 系列无人机（各基地具体坐标、配备的无人机类型及数量见附件 1，位置关系文字说明见 [attachment2_position_summary.md](attachment2_position_summary.md)）。其中 FY-1 型无人机主要担任目标侦察和目标指示，FY-2型无人机主要担任通信中继，FY-3型无人机用于对地攻击。FY-1型无人机的巡航飞行速度为200km/h，最长巡航时间为 10h，巡航飞行高度为 1500m； FY-2型、FY-3 型无人机的巡航飞行速度为 300km/h，最长巡航时间为 8h，巡航飞行高度为5000m。受燃料限制，无人机在飞行过程中尽可能减少转弯、爬升、俯冲等机动动作，一般来说，机动时消耗的燃料是巡航的2~4倍。最小转弯半径70m。
 
-The FY-1 UAV can carry three types of payloads: S-1, S-2, and S-3. Payload S-1 is an imaging sensor that uses wide-area search mode to image targets, with an imaging bandwidth of 2 km (its working principles and geometric constraints have been rewritten in [attachment3_sensor_constraints.md](attachment3_sensor_constraints.md)). Payload S-2 is an optical sensor; to achieve a certain target identification accuracy, the distance to the ground target when taking photos must not exceed 7.5 km, and the photo-taking task can be completed instantaneously. Payload S-3 is a target designator; when providing target designation for guided bombs, the distance to the target being attacked must not exceed 15 km. Due to various technical limitations, this series of UAVs can only carry one of the three payloads S-1, S-2, or S-3 at a time. To ensure reconnaissance effectiveness, each target must be reconnoitered at least once by both the S-1 and S-2 payloads, and the time interval between reconnaissance of the same target by the two different payloads must not exceed 4 hours.
+FY-1型无人机可加载S-1、S-2、S-3三种载荷。其中载荷 S-1系成像传感器，采用广域搜索模式对目标进行成像，传感器的成像带宽为2km（其工作原理和几何约束已转写为 [attachment3_sensor_constraints.md](attachment3_sensor_constraints.md)）；载荷 S-2 系光学传感器，为达到一定的目标识别精度，对地面目标拍照时要求距目标的距离不超过7.5km，可瞬时完成拍照任务；载荷S-3系目标指示器，为制导炸弹提供目标指示时要求距被攻击目标的距离不超过 15km。由于各种技术条件的限制，该系列无人机每次只能加载 S-1、S-2、S-3 三种载荷中的一种。为保证侦察效果，对每一个目标需安排 S-1、S-2 两种不同载荷各自至少侦察一次，两种不同载荷对同一目标的侦察间隔时间不超过 4小时。
 
-To maintain communication between reconnaissance UAVs and the ground control center, dedicated FY-2 UAVs must be arranged for communication relay missions. The communication distance between the relay UAV and the reconnaissance UAV is limited to 50 km. Under normal operating conditions, the communication relay UAV can maintain communication with the ground control center at all times.
+为保证执行侦察任务的无人机与地面控制中心的联系，需安排专门的 FY-2型无人机担任通信中继任务，通信中继无人机与执行侦察任务的无人机的通信距离限定在50km 范围内。通信中继无人机正常工作状态下可随时保持与地面控制中心的通信。
 
-The FY-3 UAV can carry six bombs of type D-1 or D-2. The D-1 bomb is a type of "smart" bomb that is released in a throw mode for ground attack. After release, the bomb follows a parabolic trajectory with the speed of the aircraft at the moment of release. When the bomb approaches the target, it can actively seek and attack the intended target. Therefore, if the bomb impact point falls within 100 m of the target center, it is considered an effective hit. The D-2 bomb attacks ground targets in laser-guided mode, with a flight speed of 200 m/s, and its flight direction always points toward the target. D-2 bombs attacking the same target require an FY-1 UAV carrying payload S-3 to provide全程 guidance throughout the entire flight until the target is hit. Due to certain technical limitations, the UAV carrying D-2 bombs must release them at a distance of 10 km to 30 km from the target, and the ground projections of the launch points to the target points must not intersect (to ensure that the trajectories do not cross). To achieve a certain level of damage, each target (including radar stations and long-range search radars) requires 10 successful D-1 bomb drops, while dropping 2 D-2 bombs on the same target can achieve the same damage effect.
+FY-3型无人机可携带6枚D-1 或 D-2两种型号的炸弹。其中D-1炸弹系某种类型的“灵巧”炸弹，采用抛投方式对地攻击，即投放后炸弹以飞机投弹时的速度作抛物运动，当炸弹接近目标后，可主动寻的攻击待打击的目标，因此炸弹落点位于目标中心 100m 范围内可视为有效击中目标。D-2 型炸弹在激光制导模式下对地面目标进行攻击，其飞行速度为 200m/s，飞行方向总是指向目标。攻击同一目标的D-2型炸弹在整个飞行过程中需一架FY-1型无人机加载载荷S-3进行全程引导，直到命中目标。由于某些技术上的限制，携带D-2型炸弹的无人机在投掷炸弹时要求距目标 10km~30km，并且要求各制导炸弹的发射点到目标点连线的大地投影不交叉（以保证弹道不交叉）。为达到一定的毁伤效果，对每个目标（包括雷达站和远程搜索雷达）需成功投掷 10 枚 D-1 型炸弹，而对同一目标投掷2枚D-2型炸弹即可达到相同的毁伤效果。
 
-Multiple UAVs of this type can fly in formation when performing missions simultaneously, but the distance between two aircraft in flight must be at least 200 m. Due to logistical support limitations at the bases, the time interval between takeoffs and between landings of two UAVs from the same base must be at least 3 minutes. After completing a mission, UAVs must return to their original base.
+多架该型无人机在同时执行任务时可按照一定的编队飞行，但空中飞行时两机相距要求200m 以上。由于基地后勤技术保障的限制，同一基地的两架无人机起飞时间间隔和降落回收的时间间隔要求在3分钟以上。无人机执行完任务后需返回原基地。
 
-According to mission requirements, there are 10 target groups, A01 to A10, that need to be reconnoitered and attacked. Each target group contains a varying number of ground targets, and each target group is equipped with a radar station (a description of the positional relationships between targets and radars is given in [attachment2_position_summary.md](attachment2_position_summary.md), and specific coordinate parameters are provided in Appendix 4). The effective detection range of the radars assigned to each target group against FY-series UAVs is 70 km.
+根据任务要求，需完成侦察和打击的目标有A01~A10等10个目标群，每个目标群包含数量不等的地面目标，每个目标群均配属有雷达站（目标和雷达的位置关系说明见 [attachment2_position_summary.md](attachment2_position_summary.md)，具体坐标参数见附件4），各目标群配属雷达对FY 型无人机的有效探测距离为70km。
 
-Your team is required to build models based on the actual situation and study the following problems:
+请你们团队结合实际建立模型，研究下列问题：
 
-(1) Once a reconnaissance UAV enters the radar detection range of a target group of the defense, all radars of the 10 target groups will activate for air surveillance and target search, and will take corresponding countermeasures, including launching missiles to destroy the UAVs. Therefore, the longer a reconnaissance UAV stays within the defense's radar detection range, the greater the likelihood of being destroyed. Now, it is necessary to formulate the best route and UAV scheduling strategy (including the takeoff base for each UAV, the payload carried, takeoff time, flight path, and targets to be reconnoitered) for the FY-1 UAVs to complete the reconnaissance mission of 10 target groups (a total of 68 targets), so as to minimize the total time that reconnaissance UAVs stay within the defense's effective radar detection range.
+（1）一旦有侦察无人机进入防御方某一目标群配属雷达探测范围，防御方10 个目标群的配属雷达均开机对空警戒和搜索目标，并会采取相应对策，包括发射导弹对无人机进行摧毁等，因此侦察无人机滞留防御方雷达探测范围内时间越长，被其摧毁的可能性就越大。现需为FY-1型无人机完成10个目标群（共 68个目标）的侦察任务拟制最佳的路线和无人机调度策略（包括每架无人机起飞基地、加载的载荷、起飞时间、航迹和侦察的目标），以保证侦察无人机滞留防御方雷达有效探测范围内的时间总和最小。
 
-(2) When FY-1 UAVs reconnoiter targets, the reconnaissance information must be transmitted in real time to the ground control center via FY-2 UAVs. Given the 50 km communication distance limitation, multiple FY-2 UAVs need to be deployed to ensure that airborne reconnaissance UAVs can always communicate with the FY-2 UAVs. An FY-2 UAV can simultaneously communicate with and relay information for multiple reconnaissance UAVs within its effective communication range. To accomplish the reconnaissance mission in problem (1), what is the minimum number of FY-2 communication relay UAV sorties required?
+（2）FY-1型无人机对目标进行侦察时，须将侦察信息实时通过FY-2型无人机传回地面控制中心。鉴于50km 通信距离的限制，需安排多架FY-2型无人机升空，以保证空中飞行的侦察无人机随时与 FY-2 型无人机的通信。FY-2 型无人机可同时与多架在其有效通信范围的侦察无人机通信并转发信息。为完成问题（1）的侦察任务，至少安排多少架次的FY-2型通信中继无人机。
 
-(3) All FY-1 UAVs have now completed their reconnaissance missions and returned to base. They can all carry payload S-3 for providing target designation for guided bombs. Now, it is required to complete the fire strike mission against all 68 ground targets in the 10 target groups within 7 hours (from the time the first attack UAV enters the defense's radar detection range to the time the last target is bombed). How should the mission be planned to minimize the total time that attack UAVs stay within the defense's effective radar detection range? Please provide specific UAV mission planning results (including the flight path of each UAV, the specific list of bombs carried by FY-3 UAVs, and the list of targets to be attacked).
+（3）所有 FY-1 型无人机现已完成侦察任务并返回基地，均可加载载荷 S-3用于为制导炸弹提供目标指示。现要求在7个小时内（从第一架攻击无人机进入防御方雷达探测范围内起，到轰炸完最后一个目标止）完成对 10 个目标群所有68 个地面目标的火力打击任务，如何进行任务规划以保证攻击方的无人机滞留防御方雷达有效探测范围内的时间总和最小？请给出具体的无人机任务规划结果（包括每架无人机飞行路线、FY-3型无人机携带炸弹的具体清单和攻击的目标清单）。
 
-(4) Information from relevant channels indicates that three long-range search radars may be deployed near A02, A05, and A09. The effective range of these radars against FY-series UAVs is 200 km. These three radars operate in a sequential activation mode: the second radar is activated only after the first activated radar is attacked, and the third radar is activated only after the second radar is attacked. Once a long-range search radar is activated, the attacking UAV group can immediately detect the signal and lock onto the target, and then the nearest UAV will be assigned to destroy it. Please reconsider problem (3) based on the scenario where the defense has deployed long-range search radars.
+（4）由相关信息渠道获知在A02、A05、A09周边可能还配置有三部远程搜索雷达，该雷达对 FY 型无人机的有效作用距离是 200km。这三部雷达的工作模式是相继开机工作，即只有首先开机的雷达遭到攻击后才开启第二部雷达，同样只有第二部雷达被攻击后才开启第三部雷达。远程搜索雷达一旦开机工作，攻击方无人机群即可获知信号并锁定目标，而后安排距其最近的无人机对其摧毁。请基于防御方部署远程搜索雷达的情形重新考虑问题（3）。
 
-(5) Analyze the complexity of the algorithms used to solve the models; and discuss how to effectively improve the efficiency of the algorithms to enhance the timeliness of mission planning. Based on the mathematical models constructed by your team and the results of the model solution, discuss which technical parameters, if improved, would significantly enhance the combat capabilities of the UAVs.
+（5）请对求解模型的算法的复杂度进行分析；并讨论如何有效地提高算法的效率，以增强任务规划的时效性。基于你们小组构建的数学模型和对模型解算的结果，讨论哪些技术参数的提高将显著提升无人机的作战能力？
 
----
 
-### Appendix 1: Information on UAV Bases
-
-| Base Name | (X,Y) Coordinates (unit: km) | FY-1 Allocation (units) | FY-2 Allocation (units) | FY-3 Allocation (units) |
+附件 1 无人机基地的相关信息
+| 基地名称 | (X,Y)坐标(单位:km) | FY-1配属量(单位:架) | FY-2配属量(单位:架) | FY-3配属量(单位:架) |
 | --- | --- | --- | --- | --- |
-| Base P01 | (368,319) | 2 | 1 | 13 |
-| Base P02 | (264,44) | 0 | 1 | 15 |
-| Base P03 | (392,220) | 2 | 1 | 13 |
-| Base P04 | (360,110) | 0 | 1 | 15 |
-| Base P05 | (392,275) | 2 | 1 | 13 |
-| Base P06 | (296,242) | 0 | 1 | 15 |
-| Base P07 | (256,121) | 2 | 1 | 13 |
+| 基地P01 | (368,319) | 2 | 1 | 13 |
+| 基地P02 | (264,44) | 0 | 1 | 15 |
+| 基地P03 | (392,220) | 2 | 1 | 13 |
+| 基地P04 | (360,110) | 0 | 1 | 15 |
+| 基地P05 | (392,275) | 2 | 1 | 13 |
+| 基地P06 | (296,242) | 0 | 1 | 15 |
+| 基地P07 | (256,121) | 2 | 1 | 13 |
 
-### Appendix 2: Schematic Diagram of Target Groups and UAV Base Locations
 
-The image information in Appendix 2 has been rewritten into textual description and no longer relies on the original image. See [attachment2_position_summary.md](attachment2_position_summary.md).  
-This figure does not provide new numerical inputs; modeling should directly use the coordinate data from Appendix 1 and Appendix 4.
+附件 2 目标群、无人机基地位置示意图
 
-### Appendix 3: Working Principle and Performance Parameters of the Imaging Sensor
+附件2中的图片信息已转写为文字说明，不再依赖原始图片。见 [attachment2_position_summary.md](attachment2_position_summary.md)。
+该图不提供新的数值输入，建模时应直接使用附件1和附件4中的坐标数据。
 
-In practice, UAV payload imaging sensors use different scanning methods based on the characteristics of the target when conducting reconnaissance. To simplify the problem, the imaging sensor in this competition uniformly adopts the wide-area search mode for target imaging, meaning that the target falls within the imaging bandwidth of the sensor. The geometric relationship, constraint definitions, and textual schematic in the 2D plane are provided in [attachment3_sensor_constraints.md](attachment3_sensor_constraints.md). Generally, the imaging sensor is constrained to image on one side of the UAV. This competition restricts that after the UAV is loaded with the S-1 payload, device debugging is completed before takeoff, meaning it is fixed to image on one side of the UAV and is not adjusted during flight.
 
-Typically, imaging a target with the sensor requires a certain amount of time to collect the necessary information, so the lateral distance OA must be greater than a certain threshold, and there is also a maximum operating distance limit, meaning that OB in the schematic definition must be less than a certain threshold. To simplify the problem, this competition uniformly specifies that $OA > 2\ \text{km}$ and $OB < 8\ \text{km}$, while retaining the imaging bandwidth constraint $AB = 2\ \text{km}$. When the imaging sensor uses wide-area search mode for target imaging, the carrier aircraft is generally required to fly in a straight line at constant speed to ensure imaging quality.
+附件3 成像传感器的工作原理及性能参数
 
-### Appendix 4: Target Information
+实际中，UAV 载荷成像传感器对目标进行侦察时会根据目标的不同特点采用不同的扫描方式。为简化问题，本赛题中成像传感器统一采用广域搜索模式对目标进行成像，即目标落入传感器成像带宽内即可。在二维平面上的几何关系、约束定义和文字化示意见 [attachment3_sensor_constraints.md](attachment3_sensor_constraints.md)。一般限定成像传感器在无人机的一侧成像。本赛题限定无人机加载 S-1 型载荷后，起飞前已完成设备调试，即固定在无人机的某一侧成像，飞行中不再调整。
 
-| Point Name | (X,Y) Coordinates (unit: km) | Remarks | Point Name | (X,Y) Coordinates (unit: km) | Remarks |
+一般来说，成像传感器对目标进行侦察需要一定的时间来收集需要的信息，所以要求侧向距离OA需大于一定的阈值，同时也有一个最大作用距离的限制，即示意定义中的OB 需小于一定的阈值。为简化问题，本赛题统一限定要求为$\begin{array} { r } { O A > 2 k m \ 、 O B < 8 k m } \end{array}$，并保留成像带宽 `AB = 2km` 的约束。当成像传感器采用广域搜索模式对目标进行成像时，为保证成像效果，一般要求载机作匀速直线运动。
+
+
+
+附件4 目标的相关信息
+
+| 点位名称 | (X,Y)坐标(单位:km) | 备注 | 点位名称 | (X,Y)坐标(单位:km) | 备注 |
 | --- | --- | --- | --- | --- | --- |
-| Target Group A01 |  |  | Target Group A05 |  |  |
-| Target A0101 | (264,715) | Radar Station | Target A0501 | (120,400) | Radar Station |
-| Target A0102 | (258,719) |  | Target A0502 | (119,388) |  |
-| Target A0103 | (274,728) |  | Target A0503 | (112,394) |  |
-| Target A0104 | (264,728) |  | Target A0504 | (125,410) |  |
-| Target A0105 | (254,728) |  | Target A0505 | (114,405) |  |
-| Target A0106 | (257,733) |  | Target A0506 | (116,410) |  |
-| Target A0107 | (260,731) |  | Target A0507 | (113,416) |  |
-| Target A0108 | (262,733) |  |  |  |  |
-| Target A0109 | (268,733) |  | Target Group A06 |  |  |
-| Target A0110 | (270,739) |  | Target A0601 | (96,304) | Radar Station |
-|  |  |  | Target A0602 | (88,305) |  |
-| Target Group A02 |  |  | Target A0603 | (100,312) |  |
-| Target A0201 | (225,605) | Radar Station | Target A0604 | (93,311) |  |
-| Target A0202 | (223,598) |  | Target A0605 | (86,310) |  |
-| Target A0203 | (210,605) |  | Target A0606 | (94,315) |  |
-| Target A0204 | (220,610) |  |  |  |  |
-| Target A0205 | (223,615) |  | Target Group A07 |  |  |
-| Target A0206 | (209,615) |  | Target A0701 | (10,451) | Radar Station |
-| Target A0207 | (230,620) |  | Target A0702 | (11,449) |  |
-| Target A0208 | (220,622) |  | Target A0703 | (13,450) |  |
-| Target A0209 | (205,618) |  | Target A0704 | (16,450) |  |
-|  |  |  | Target A0705 | (12,453) |  |
-| Target Group A03 |  |  | Target A0706 | (15,455) |  |
-| Target A0301 | (168,538) | Radar Station |  |  |  |
-| Target A0302 | (168,542) |  | Target Group A08 |  |  |
-| Target A0303 | (164,544) |  | Target A0801 | (162,660) | Radar Station |
-| Target A0304 | (168,545) |  | Target A0802 | (161,659) |  |
-| Target A0305 | (174,544) |  | Target A0803 | (159,659) |  |
-|  |  |  | Target A0804 | (160,657) |  |
-| Target Group A04 |  |  | Target A0805 | (164,658) |  |
-| Target A0401 | (210,455) | Radar Station |  |  |  |
-| Target A0402 | (180,455) |  | Target Group A09 |  |  |
-| Target A0403 | (175,452) |  | Target A0901 | (110,561) | Radar Station |
-| Target A0404 | (170,453) |  | Target A0902 | (110,563) |  |
-| Target A0405 | (185,460) |  | Target A0903 | (110,565) |  |
-| Target A0406 | (178,460) |  | Target A0904 | (109,567) |  |
-| Target A0407 | (190,470) |  | Target A0905 | (112,568) |  |
-| Target A0408 | (183,473) |  |  |  |  |
-| Target A0409 | (175,472) |  | Target Group A10 |  |  |
-| Target A0410 | (180,476) |  | Target A1001 | (105,473) | Radar Station |
-|  |  |  | Target A1002 | (106,471) |  |
-|  |  |  | Target A1003 | (103,473) |  |
-|  |  |  | Target A1004 | (107,475) |  |
-|  |  |  | Target A1005 | (104,477) |  |
+| 目标群A01 |  |  | 目标群A05 |  |  |
+| 目标A0101 | (264,715) | 雷达站 | 目标A0501 | (120,400) | 雷达站 |
+| 目标A0102 | (258,719) |  | 目标A0502 | (119,388) |  |
+| 目标A0103 | (274,728) |  | 目标A0503 | (112,394) |  |
+| 目标A0104 | (264,728) |  | 目标A0504 | (125,410) |  |
+| 目标A0105 | (254,728) |  | 目标A0505 | (114,405) |  |
+| 目标A0106 | (257,733) |  | 目标A0506 | (116,410) |  |
+| 目标A0107 | (260,731) |  | 目标A0507 | (113,416) |  |
+| 目标A0108 | (262,733) |  |  |  |  |
+| 目标A0109 | (268,733) |  | 目标群A06 |  |  |
+| 目标A0110 | (270,739) |  | 目标A0601 | (96,304) | 雷达站 |
+|  |  |  | 目标A0602 | (88,305) |  |
+| 目标群A02 |  |  | 目标A0603 | (100,312) |  |
+| 目标A0201 | (225,605) | 雷达站 | 目标A0604 | (93,311) |  |
+| 目标A0202 | (223,598) |  | 目标A0605 | (86,310) |  |
+| 目标A0203 | (210,605) |  | 目标A0606 | (94,315) |  |
+| 目标A0204 | (220,610) |  |  |  |  |
+| 目标A0205 | (223,615) |  |  |  |  |
+| 目标A0206 | (209,615) |  | 目标群A07 |  |  |
+| 目标A0207 | (230,620) |  | 目标A0701 | (10,451) | 雷达站 |
+| 目标A0208 | (220,622) |  | 目标A0702 | (11,449) |  |
+| 目标A0209 | (205,618) |  | 目标A0703 | (13,450) |  |
+|  |  |  | 目标A0704 | (16,450) |  |
+| 目标群A03 |  |  | 目标A0705 | (12,453) |  |
+| 目标A0301 | (168,538) | 雷达站 | 目标A0706 | (15,455) |  |
+| 目标A0302 | (168,542) |  |  |  |  |
+| 目标A0303 | (164,544) |  | 目标群A08 |  |  |
+| 目标A0304 | (168, 545) |  | 目标A0801 | (162, 660) | 雷达站 |
+| 目标A0305 | (174, 544) |  | 目标A0802 | (161, 659) |  |
+|  |  |  | 目标A0803 | (159, 659) |  |
+| 目标群A04 |  |  | 目标A0804 | (160, 657) |  |
+| 目标A0401 | (210, 455) | 雷达站 | 目标A0805 | (164, 658) |  |
+| 目标A0402 | (180, 455) |  |  |  |  |
+| 目标A0403 | (175, 452) |  | 目标群A09 |  |  |
+| 目标A0404 | (170, 453) |  | 目标A0901 | (110, 561) | 雷达站 |
+| 目标A0405 | (185, 460) |  | 目标A0902 | (110, 563) |  |
+| 目标A0406 | (178, 460) |  | 目标A0903 | (110, 565) |  |
+| 目标A0407 | (190, 470) |  | 目标A0904 | (109, 567) |  |
+| 目标A0408 | (183, 473) |  | 目标A0905 | (112, 568) |  |
+| 目标A0409 | (175, 472) |  |  |  |  |
+| 目标A0410 | (180, 476) |  | 目标群A10 |  |  |
+|  |  |  | 目标A1001 | (105, 473) | 雷达站 |
+|  |  |  | 目标A1002 | (106, 471) |  |
+|  |  |  | 目标A1003 | (103, 473) |  |
+|  |  |  | 目标A1004 | (107, 475) |  |
+|  |  |  | 目标A1005 | (104, 477) |  |
 |  |  |  |  |  |  |
 
-## Appendix 5: Overview of UAV Mission Planning
+## 附件 5 无人机任务规划概述
 
-Mission planning in multi-UAV cooperative operations can be functionally divided into system resource allocation, task allocation, route planning, trajectory optimization, and weapon delivery planning. Resource allocation decomposes the overall mission to be executed by the multi-UAV system into a series of basic tasks that can be completed by individual UAVs or formations, then proposes resource requirements for executing each basic task based on the overall system resources, and provides a general time window for task execution. Task allocation determines one or more basic tasks to be executed or participated in by each UAV platform based on the payload configuration and mission capabilities of each UAV platform within the system, and provides specific execution times. Route planning plans and coordinates the routes of each UAV in the system based on enemy threats in the battlefield, guiding the UAV platforms to arrive at the designated mission area at the specified time while avoiding spatial conflicts between UAV platforms/formations. Trajectory optimization further smooths and optimizes the flight paths of UAVs based on route planning, resulting in flight trajectories that the UAV platform's flight control system can effectively track. Weapon delivery planning comprehensively considers factors such as the UAV platform's flight altitude, speed, and the performance of its carried munitions, calculates the attack direction and weapon delivery area, then determines the UAV platform's bombing maneuver and weapon release timing, controlling the UAV platform to strike the target and improving weapon hit accuracy.
-</output>
+多无人机协同作战中的任务规划从功能上可大致划分为系统资源分配、任务分配、航线规划、轨迹优化、武器投放规划等。资源分配将多无人机系统要执行的总体任务分解为一系列可由无人机单机/编队完成的基本任务，进而根据系统资源的总体情况提出执行各个基本任务的资源需求，并给出任务执行的大体时间窗口。任务分配根据系统内各无人机平台的载荷挂载情况与任务能力，确定各无人机平台要执行或参与的一个或多个基本任务并且给出具体执行时间。航线规划根据战场中敌方威胁情况规划和协调系统中各无人机的航线，引导无人机平台在指定时间到达指定任务区域并避免各无人机平台/编队在空间上的冲突。轨迹优化在航线规划的基础上，进一步对无人机的飞行航线进行平滑和优化，从而得到无人机平台飞行控制系统能够有效跟踪的飞行轨迹。武器投放规划综合考虑无人机平台飞行高度、速度及其携带弹药的性能等因素，计算攻击方向、武器投放区域，进而确定无人机平台的投弹机动动作与武器投放时机，控制无人机平台对目标实施打击，提高武器的命中率。

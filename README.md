@@ -38,6 +38,7 @@
         <!-- <a href=''><img src='https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-Dataset-yellow'></a> -->
         <!-- <a href='https://github.com/antgroup/LLMOPT/tree/main/data/testset'><img src='https://img.shields.io/badge/Dataset-Testset-blue'></a> -->
         <a href='https://github.com/ZhaoKe1024/OPT-MCM'><img src='https://img.shields.io/badge/GitHub-Repo-blue'></a>
+        <a href='https://huggingface.co/spaces/CullenZhao/OPT-MCM-leaderboard'><img src='https://img.shields.io/badge/Huggingface-Leaderboard-yellow'></a>
   </p>  
 </p>
 <p align="center">

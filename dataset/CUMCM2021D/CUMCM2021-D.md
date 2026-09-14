@@ -1,35 +1,39 @@
-# Problem D: Online Optimization of Continuous Casting Cutting
+# D 题 连铸切割的在线优化
 
-Continuous casting is the production process of turning molten steel into steel billets. The specific process is as follows (Figure 1): Molten steel is continuously poured from the tundish into the mold, and is pulled out from the mold downward at a certain speed, entering the secondary cooling zone. When the molten steel passes through the mold, a solid shell forms at the contact surface with the mold. In the secondary cooling zone, the shell gradually thickens and eventually solidifies to form a steel billet. Then, the steel billet is cut according to certain size requirements.
+连铸是将钢水变成钢坯的生产过程，具体流程如下（图1）：钢水连续地从中间包浇入结晶器，并按一定的速度从结晶器向下拉出，进入二冷段。钢水经过结晶器时，与结晶器表面接触的地方形成固态的坏壳。在二冷段，坏壳逐渐增厚并最终凝固形成钢坯。然后，按照一定的尺寸要求对钢坯进行切割。
 
-The information in Figure 1 has been transcribed into text description and no longer relies on the image file. Figure 1 shows the continuous casting cutting process flow and the relative positions of equipment: after tapping from the tundish, the steel enters the mold; the steel billet moves continuously in the casting direction, passes through the secondary cooling zone, reaches the starting point of the cutting machine, and begins cutting; during cutting, the cutting machine moves synchronously with the steel billet, the cutting line is perpendicular to the casting direction, and after cutting is completed, the cutting machine returns to the starting point to wait for the next cut. For the corresponding description, see [figure_notes.md](./figure_notes.md).
+![](images/6380c9ec63d228e142b4a780d6b07fff9455b22c52c681a961bbd3f3f7353e6c.jpg)  
+图1 连铸工艺的示意图
 
-When the continuous casting stops pouring, a tail billet is produced. The length of the tail billet is related to the remaining amount of molten steel in the tundish and other factors. Therefore, cutting of the tail billet is also part of the continuous casting cutting process.
+在连铸停浇时，会产生尾坯，尾坯的长度与中间包中剩余的钢水量及其他因素有关。因此，尾坯的切割也是连铸切割的组成部分。
 
-When cutting steel billets, the cutting machine has a fixed starting point, and the cutting of the billet must start from this starting point. During the cutting process, the cutting machine rides on the billet and moves synchronously with it, ensuring that the cutting line is perpendicular to the casting direction. After cutting is completed, it returns to the starting point to wait for the next cut.
+切割机在切割钢坯时，有一个固定的工作起点，钢坯的切割必须从工作起点开始。在切割过程中，切割机骑在钢坯上与钢坯同步移动，保证切割线与拉坯的方向垂直。在切割结束后，再返回到工作起点，等待下一次切割。
 
-In the cutting plan, priority is given to minimizing cutting loss. Here, cutting loss is defined as the length of scrap steel billets. Secondly, user requirements are considered; under the same cutting loss, the cut steel billets should try to meet the user's target value as much as possible.
+在切割方案中，优先考虑切割损失，要求切割损失尽量小，这里将切割损失定义为报废钢坯的长度；其次考虑用户要求，在相同的切割损失下，切割出的钢坯尽量满足用户的目标值。
 
-During the steel casting process, abnormalities may occur in the mold. At this point, a section of steel billet located inside the mold needs to be scrapped, and this section is called the scrap section (Figure 2). When an abnormality occurs in the mold, the cutting process will be informed immediately so that the cutting plan can be adjusted promptly.
+在浇钢过程中，结晶器会出现异常。这时，位于结晶器内部的一段钢坯需要报废，称此段钢坯为报废段（图2）。当结晶器出现异常时，切割工序会马上知道，以便立即调整切割方案。
 
-The information in Figure 2 has been transcribed into text description and no longer relies on the image file. Figure 2 shows the spatial relationship of the scrap section on the steel billet: the scrap section is located inside the billet and moves translationally with the billet in the casting direction; multiple scrap sections may appear successively in the same continuous steel flow; the qualified steel billet after cutting must not contain any scrap section; when a new scrap section appears, the current cutting plan can be adjusted, or it can be declared that no adjustment will be made. For the corresponding description, see [figure_notes.md](./figure_notes.md).
+![](images/41c26953c82a49cec0fb20724bdab62f1fe41c86025cd5a72140851967873642.jpg)  
+图2 钢坯出现报废段的示意图
 
-After cutting, the steel billet entering the next process must not contain any scrap section. When a scrap section appears in the billet, the billet containing the scrap section is first cut off by the cutting machine, and then through offline secondary cutting, the remaining billet meets the length requirements of the next process; other billets entering the next process must also meet the length requirements of the next process.
+切割后的钢坯在进入下道工序时不能含有报废段。当钢坯出现报废段时，先通过切割机切断附着有报废段的钢坯，然后通过离线的二次切割，使余下的钢坯
 
-Now, your team is required to establish mathematical models or design algorithms to solve the following problems:
+符合下道工序要求的长度；其他进入下道工序的钢坯也必须满足下道工序的长度要求。
 
-**Problem 1** Under the basic and normal requirements, formulate the optimal cutting plan based on the tail billet length. Assume the user target value is 9.5 meters and the target range is 9.0~10.0 meters. For the following tail billet lengths: 109.0, 93.4, 80.9, 72.0, 62.7, 52.5, 44.9, 42.7, 31.6, 22.7, 14.5, and 13.7 (unit: meters), list the specific optimal cutting plans in terms of "tail billet length, cutting plan, cutting loss", etc.
+现请你们团队建立数学模型或设计算法，解决以下问题：
 
-**Problem 2** When an abnormality occurs in the mold, provide a real-time optimal cutting plan: (1) When a scrap section appears in the billet for the first time, give the cutting plan for this section of billet; (2) After a new scrap section appears (as shown in Figure 2), give the cutting plan for the new scrap section and the adjustment plan for the current billet cutting, or declare that no adjustment is made.
+问题1 在满足基本要求和正常要求的条件下，依据尾坯长度制定出最优的切割方案。假定用户目标值为9.5米，目标范围为  $9.0\sim 10.0$  米，对以下尾坯长度：109.0、93.4、80.9、72.0、62.7、52.5、44.9、42.7、31.6、22.7、14.5和13.7（单位：米），按“尾坯长度、切割方案、切割损失”等内容列表给出具体的最优切割方案。
 
-Assume that the times when mold abnormalities occur are 0.0, 45.6, 98.6, 131.5, 190.8, 233.3, 266.0, 270.7, and 327.9 (unit: minutes). The user target value is 9.5 meters, and the target range is 9.0~10.0 meters. Under the basic and normal requirements, list the specific optimal cutting plans at these times in terms of "initial cutting plan, adjusted cutting plan, cutting loss", etc.
+问题2 在结晶器出现异常时，给出实时的最优切割方案：(1)在钢坯第1次出现报废段时，给出此段钢坯的切割方案；(2)在出现新的报废段后（如图2），给出新一段钢坯的切割方案和当前段钢坯切割的调整方案，或声明不作调整。
 
-**Problem 3** Assume that the real-time optimal cutting plan and the times when mold abnormalities occur are the same as in Problem 2. Under the basic and normal requirements, for (1) user target value of 8.5 meters and target range of 8.0~9.0 meters, and (2) user target value of 11.1 meters and target range of 10.6~11.6 meters, provide the specific optimal cutting plans in terms of "initial cutting plan, adjusted cutting plan, cutting loss", etc.
+假设结晶器出现异常的时刻在0.0、45.6、98.6、131.5、190.8、233.3、266.0、270.7和327.9（单位：分钟），用户目标值是9.5米，目标范围是  $9.0\sim 10.0$  米。在满足基本要求和正常要求的条件下，按“初始切割方案、调整后的切割方案、切割损失”等内容列表给出这些时刻具体的最优切割方案。
 
-# Appendix: Parameters and Requirements
+问题3 假设实时最优切割方案和结晶器出现异常的时刻均与问题2相同，在满足基本要求和正常要求的条件下，对（1）用户目标值是8.5米，目标范围是  $8.0\sim 9.0$  米，（2）用户目标值是11.1米，目标范围是  $10.6\sim 11.6$  米两种情况分别按“初始切割方案、调整后的切割方案、切割损失”等内容给出具体的最优切割方案。
 
-**Process Parameters:** The time for the cutting machine to cut off a steel billet is 3 minutes, and the time to return to the starting point after cutting is 1 minute. The length of the steel billet from the center of the mold to the starting point of the cutting machine is 60.0 meters. The continuous casting pulling speed is 1.0 meter/minute. When an abnormality occurs in the mold, the length of the scrap section is 0.8 meters.
+# 附录：参数与要求
 
-**Basic Requirements:** The length of the cut steel billet must be between 4.8 and 12.6 meters; otherwise, it cannot be transported away and will hinder production. The length of steel billet acceptable to the next process is 8.0~11.6 meters. If it is not within this range, the billet can be transported for secondary offline cutting, but the cut-off part is scrapped, resulting in loss. For example, a 12.6-meter billet cut off 1.0 meter becomes 11.6 meters, and the cut-off 1.0 meter is scrapped; while a billet shorter than 8.0 meters can only be completely scrapped.
+工艺参数：切割机切断一块钢坯的时间为3分钟，切割后，返回到工作起点的时间为1分钟。从结晶器中心到切割机工作起点处钢坯的长度是60.0米，连铸拉坯的速度为1.0米/分钟。当结晶器出现异常时，报废段的长度是0.8米。
 
-**Normal Requirements:** Normal cutting is performed according to the length required by the user. The user requirement includes a target value and a target range. The cutting length of the steel billet should try to meet the target value as much as possible, while lengths within the target range are also acceptable. For example, if the target value is 9.5 meters and the target range is 9.0~10.0 meters, the cutting length should be as close to 9.5 meters as possible, while lengths between 9.0 and 10.0 meters are permissible. When the billet length is not within the target range, loss occurs. For example, if the billet length is 11.6 meters, the excess 1.6 meters is scrapped.
+基本要求：切割后的钢坯长度必须在4.8~12.6米之间，否则无法运走，阻碍生产。下道工序能够接受的钢坯长度是8.0~11.6米，如果不在此范围内，可以将钢坯运走进行二次离线切割，但切割下的部分报废，从而产生损失。例如，12.6米的钢坯切掉1.0米变成11.6米，切下来的1.0米报废；而小于8.0米的钢坯只能全部报废。
+
+正常要求：正常切割是按照用户要求的长度进行切割。用户要求包含目标值和目标范围，钢坯的切割长度应尽量满足目标值，而在目标范围内的长度也是可以接受的。例如，目标值是9.5米，目标范围是  $9.0\sim 10.0$  米，则切割长度尽量是9.5米，而在  $9.0\sim 10.0$  米之间的长度是允许的。当钢坯长度不在目标范围内时，会产生损失。例如，钢坯长度是11.6米，多出来的1.6米报废。

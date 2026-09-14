@@ -1,37 +1,47 @@
-**Problem D: Mine Water Inrush Flow Spread Model and Escape Plan**
+# D题 矿井突水水流漫延模型与逃生方案
 
-Mine water disasters are one of the "five major disasters" in mine safety mining and production, often causing significant casualties and property losses. Due to the complex hydrogeological conditions of mines, water disaster accidents are difficult to avoid. When a water disaster occurs, if the spread process of the inrush water can be rapidly simulated and a scientific rescue plan and escape route can be formulated, the risk to personnel in danger can be reduced, and economic losses can be minimized.
+矿井水灾是矿山安全开采生产“五大灾害”之首，易造成重大人员伤亡和财产损失。由于矿井水文地质条件复杂，矿井水灾害事故难以避免。当水灾发生时，若能快速推演出突水水流的漫延过程，制订科学的救灾方案和逃生线路，就能降低涉险人员的危险性，减少经济损失。
 
-The mine roadway system is arranged according to the distribution of mineral deposits and the direction of ore veins, usually forming a complex three-dimensional intersecting network structure. There are various types of roadway cross-sections (e.g., rectangular, arched, trapezoidal, etc.). This problem only considers rectangular cross-sections, with the bottom edge of the cross-section parallel to the horizontal plane. A segment of roadway is represented by the line connecting the midpoints of the bottom edges of the two end cross-sections, denoted as line segment \(AB\).
+矿井巷道系统根据矿藏分布和矿脉走向布局，通常形成复杂的立体交叉三维网络结构。巷道断面存在多种类型（如矩形、拱形、梯形等），本赛题仅考虑矩形断面，断面底边与水平面平行，如图1(a)所示。一段巷道用其两端断面底边中点的连线来表示，如图1(b)所示的巷道用线段  $AB$  表示。
 
-The information in the original Figures 1 and 2 has been rewritten into text descriptions and no longer relies on image files; see [Image_Transcription_Description.md](./Image_Transcription_Description.md).
+![](images/83f1804326653ad361bd53696c2a0edd79e1fcb88f084a84d972b76c339b604b.jpg)  
+(a) 矩形巷道断面
 
-Figure 2 illustrates the schematic relationship of the mine roadway network, where nodes represent the midpoints of the bottom edges of roadway cross-sections, entrances/exits are special nodes in the network, and line segments between nodes represent a segment of roadway in the mine. Attachments 1 and 2 provide data for two different mine roadway networks.
+![](images/2697e5c4797c1bb0e7c85e6662809a74a078cae3fa2e7cef08dc2f8c10d33794.jpg)  
+(b) 一段巷道  
+图1 巷道段的三维示意图
 
-Assume that the roadway cross-section is a rectangle with width \(4\mathrm{m}\) and height \(3\mathrm{m}\), and the inrush water spreads forward with an initial water depth of \(0.1\mathrm{m}\) (the height that can be maintained after the water first arrives). When the water spreads to a junction node, it splits equally into horizontal and downward roadways, maintaining the initial water depth. Let the start time of the water inrush be time zero, and the inflow rate at each inrush point is \(30\mathrm{m}^3/\mathrm{min}\).
+图2是一个矿井巷道网络的示意图，其中黑点表示巷道断面底边的中点，红点表示矿井网络的出入口，两点之间的线段表示矿井的一段巷道。附件1和附件2给出了两个不同的矿井巷道网络数据。
 
-Please establish mathematical models to solve the following problems:
+![](images/83d82ec19e3cdc2070e4b0f99561c4b3755dd607b1829b4e2cfa96822812d6d4.jpg)  
+图2 矿井巷道网络示意图
 
-**Problem 1:** If a water inrush occurs at a certain point in the roadway, analyze the water flow process and establish a model for the spread of the inrush water flow in the roadway.
+假设巷道的断面是宽  $4\mathrm{m}$ ，高  $3\mathrm{m}$  的矩形，突水水流以  $0.1\mathrm{m}$  的初始水位（水流首次到达后能够保持的高度）向前漫延。当水流漫延到巷道的分叉节点处时，水流向水平巷道和下行巷道平均分流，且初始水位不变。以开始突水时间为零时刻，各突水点的突水量均为  $30\mathrm{m}^3/\mathrm{min}$ 。
 
-For the two mine roadway networks given in Attachments 1 and 2, provide the changes in water flow in each roadway of the network. The inrush point location in Attachment 1 is A1 (5349.03, 4931.90, 10.00), and in Attachment 2, it is A2 (4143.12, 4376.28, 6.33). Save the results in files result1-1.xlsx and result1-2.xlsx, respectively (template files are provided in Attachment 3; all results are kept to two decimal places, same below). The water arrival time at an endpoint refers to the moment when the inrush water first flows through that point, and the roadway full time refers to the moment when the water level in the roadway reaches the highest point of the roadway.
+请建立数学模型，解决以下问题：
 
-**Problem 2:** When a water inrush occurs in the mine, the safety production department immediately monitors the inrush situation and should develop an effective escape plan for each worker as soon as possible. Based on the water flow spread model established in Problem 1, assist the safety production department in designing the best escape path for each miner.
+问题1 若巷道的某一点发生突水，试分析水流过程，建立突水水流在巷道的流动漫延模型。
 
-Assume that when a worker is in a roadway without inrush water, the forward speed is \(4\mathrm{m/s}\). If the water depth in the roadway is less than or equal to \(0.3\mathrm{m}\), the worker's speed is \(1\mathrm{m/s}\) when moving against the current and \(2\mathrm{m/s}\) when moving with the current. If the water depth in the roadway exceeds \(0.3\mathrm{m}\), wading is not recommended.
+对附件1和附件2给出的两个矿井巷道网络，分别给出网络中各巷道水流的变化情况，其中附件1中的突水点位置为A1(5349.03,4931.90,10.00)，附件2中的突水点位置为A2(4143.12,4376.28,6.33)。将结果分别保存到文件result1-1.xlsx和result1-2.xlsx中（模板文件在附件3中，所有结果均保留2位小数，下同），其中端点水流到达时刻是指突水水流首次流经该点的时刻，巷道充满水时刻是指巷道中水流的水平面达到巷道最高点的时刻。
 
-Assume that the escape notification is issued 1 minute after the water inrush. For the two mine roadway networks given in Attachments 1 and 2, provide the best escape path for each miner. The entrance/exit locations in Attachment 1 are (3252.16, 3326.63, 10.00) and (3173.10, 2819.97, 10.00), and the miner locations are (5808.18, 5367.75, 10.00), (5194.00, 4785.31, 10.00), and (6190.81, 3434.29, 10.00). The entrance/exit locations in Attachment 2 are (6336.99, 6073.22, 36.15) and (6416.05, 6579.88, 8.69), and the miner locations are (4395.15, 4614.53, 6.59), (3398.34, 5965.56, 1.31), and (3879.44, 4125.47, 6.22). Save the results in files result2-1.xlsx and result2-2.xlsx, respectively (template files are provided in Attachment 3).
+问题2 当矿井发生突水后，安全生产部门即刻监控到突水情况，并应尽快为每个工人的制订出有效逃生方案。请根据问题1中所建水流漫延模型，协助安全生产部门为各矿工设计最佳逃生路径。
 
-**Problem 3:** If a second water inrush point occurs in the mine, analyze the water flow process and establish a model for the spread of the inrush water flow in the roadway.
+假设工人在无突水水流巷道时，前进速度为  $4\mathrm{m / s}$ ；巷道内水面高度小于等于  $0.3\mathrm{m}$  时，工人逆水行进速度为  $1\mathrm{m / s}$ ，顺水行进速度为  $2\mathrm{m / s}$ ；当巷道内水面高度为超过  $0.3\mathrm{m}$  时，不建议涉水通行。
 
-For the two mine roadway networks given in Attachments 1 and 2, provide the changes in water flow in each roadway of the network. The second inrush point location in Attachment 1 is B1 (3760.40, 3808.33, 10.00), and it starts 4 minutes after the inrush at point A1. The second inrush point location in Attachment 2 is B2 (5883.14, 5643.35, 40.37), and it starts 5 minutes after the inrush at point A2. Save the results in files result3-1.xlsx and result3-2.xlsx, respectively (template files are provided in Attachment 3).
+假设在突水1分钟时发布逃生通知，请对附件1和附件2给出的两个矿井巷道网络，分别给出各矿工的最佳逃生路径，其中附件1中的出入口位置分别为(3252.16,3326.63,10.00)，(3173.10,2819.97,10.00)，矿工的位置分别为(5808.18,5367.75,10.00)，(5194.00,4785.31,10.00)，(6190.81,3434.29,10.00)；附件2中的出入口位置分别为(6336.99,6073.22,36.15)，(6416.05,6579.88,8.69)，矿工的位置分别为(4395.15,4614.53,6.59)，(3398.34,5965.56,1.31)，(3879.44,4125.47,6.22)。将结果分别保存到文件result2-1.xlsx和result2-2.xlsx中（模板文件在附件3中）。
 
-**Problem 4:** After the second water inrush point appears, the safety production department immediately monitors the situation and adjusts the escape plan as soon as possible. Please assist the safety production department in adjusting the best escape path.
+问题3 若矿井有两个突水点发生突水，分析水流过程，建立突水水流在巷道的流动漫延模型。
 
-Based on the previous problems, assume that the adjusted escape plan is issued 1 minute after the second inrush point starts. For the two mine roadway networks given in Attachments 1 and 2, provide the adjusted best escape path for each miner. Save the results in files result4-1.xlsx and result4-2.xlsx, respectively (template files are provided in Attachment 3).
+对附件1和附件2给出的两个矿井巷道网络，分别给出网络中各巷道水流的变化情况，其中附件1中第二个突水点的位置为B1(3760.40,3808.33,10.00)，在A1点突水4分钟后开始突水；附件2中第二个突水点的位置为B2(5883.14,5643.35,40.37)，在A2点突水5分钟后开始突水。将结果分别保存到文件result3-1.xlsx和result3-2.xlsx中（模板文件在附件3中）。
 
-# Attachment Description
+问题4 当矿井出现第二个突水点后，安全生产部门即刻监控到突水情况，并尽快调整逃生方案。请协助安全生产部门调整最佳逃生路径。
 
-Attachment_1.xlsx and Attachment_2.xlsx contain roadway network data for two mines, each with two worksheets: "Endpoints" and "Roadways". The "Endpoints" worksheet records the three-dimensional coordinates (X, Y, Z) of each endpoint in the roadway (X and Y are the horizontal plane, Z is elevation). The "Roadways" worksheet records the two endpoint numbers for each roadway.
+在前面问题的基础上，假设在第二突水点突水1分钟后，安全生产部门发布调整后的逃生方案。对附件1和附件2给出的两个矿井巷道网络，分别给出各矿工调整后的最佳逃生路径。请将结果分别保存到文件result4-1.xlsx和result4-2.xlsx中（模板文件在附件3中）。
 
-Attachment 3: Calculation result template folder, where resulti-j.xlsx is the template file for the results of Problem i for Mine j.
+# 附件说明
+
+附件1.xlsx、附件2.xlsx 两个矿井的巷道网络数据，均包含“端点”和“巷道”两个工作表。“端点”工作表记录了巷道中各端点的三维坐标  $(\mathrm{X},\mathrm{Y},\mathrm{Z})$  （其中XY为水平面，Z为高程）；“巷道”工作表记录了各巷道的两个端点编号。
+
+附件3 计算结果模板文件夹，其中
+
+resulti-j.xlsx 问题  $i$  中矿井  $j$  的结果文件模板

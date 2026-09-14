@@ -1,18 +1,18 @@
-# Problem D: Scheduling of Inspection Routes
+# D题巡检线路的排班
 
-A chemical plant has 26 points that need to be inspected to ensure normal production. The inspection period, inspection time, connectivity between points, and walking time between them are given in the attachment.
+某化工厂有26个点需要进行巡检以保证正常生产，各个点的巡检周期、巡检耗时、两点之间的连通关系及行走所需时间在附件中给出。
 
-Each point requires one worker per inspection. The starting point for inspectors is the inspection dispatch center (XJ0022). Workers can start work at fixed times or at staggered times. They begin their inspection tasks after receiving assignments at the dispatch center. A model needs to be established to arrange the number of inspectors and inspection routes, so that all points can be inspected as required, and the human resources consumed are as minimal as possible. At the same time, the workload of each worker over a period (e.g., one week or one month) should be as balanced as possible.
+每个点每次巡检需要一名工人，巡检工人的巡检起始地点在巡检调度中心（XJ0022），工人可以按固定时间上班，也可以错时上班，在调度中心得到巡检任务后开始巡检。现需要建立模型来安排巡检人数和巡检路线，使得所有点都能按要求完成巡检，并且耗费的人力资源尽可能少，同时还应考虑每名工人在一时间段内（如一周或一月等）的工作量尽量平衡。
 
-**Problem 1**: If fixed working hours are adopted, without considering rest time for inspectors, using a three-shift system per day with each shift working about 8 hours, how many workers are needed per shift? How should the inspection routes be arranged? Provide the inspection routes and the inspection schedule for the workers.
+问题1. 如果采用固定上班时间，不考虑巡检人员的休息时间，采用每天三班倒，每班工作8小时左右，每班需要多少人，巡检线路如何安排，并给出巡检人员的巡检线路和巡检的时间表。
 
-**Problem 2**: If inspectors need to rest every 2 hours or so for about 5 to 10 minutes, and need to have meals around 12:00 noon and 6:00 pm, each meal taking 30 minutes, still using a three-shift system per day, how many workers are needed per shift? How should the inspection routes be arranged? Provide the inspection routes and the inspection schedule for the workers.
+问题2. 如果巡检人员每巡检2小时左右需要休息一次，休息时间大约是5到10分钟，在中午12时和下午6时左右需要进餐一次，每次进餐时间为30分钟，仍采用每天三班倒，每班需要多少人，巡检线路如何安排，并给出巡检人员的巡检线路和巡检的时间表。
 
-**Problem 3**: If staggered working hours are adopted, re-discuss Problems 1 and 2. Analyze whether staggered working hours save more manpower.
+问题3.如果采用错时上班，重新讨论问题1和问题2，试分析错时上班是否更节省人力。
 
-The connectivity graph information in `sheet3` of the attachment has been rewritten and no longer relies on the original image.
+附件中 `sheet3` 的连通图信息已转写，不再依赖原始图片。
 
-- The connecting edges and corresponding walking times are given in `connectivity_edges.csv`.
-- The structure of the graph is explained in `connectivity_graph.md`.
+- 连通边及对应行走耗时见 `connectivity_edges.csv`。
+- 图的结构说明见 `connectivity_graph.md`。
 
-In `connectivity_edges.csv`, the original graph is represented as an edge list of an undirected weighted graph. Each row gives a directly traversable edge and its walking time (in minutes).
+其中 `connectivity_edges.csv` 将原图表示为无向带权图的边列表，每一行给出一条可直接通行的边及其行走耗时（分钟）。

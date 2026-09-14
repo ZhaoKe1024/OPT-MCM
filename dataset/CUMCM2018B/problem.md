@@ -1,24 +1,24 @@
-# Problem B: Dynamic Scheduling Strategy for Intelligent RGV
+# 问题B 智能RGV的动态调度策略
 
-Figure 1 is a schematic diagram of an intelligent machining system, consisting of 8 Computer Numerical Control (CNC) machine tools, one Rail Guide Vehicle (RGV), one straight RGV track, one loading conveyor belt, one unloading conveyor belt, and other auxiliary equipment. The RGV is an unmanned intelligent vehicle that can move freely on a fixed track. It automatically controls its movement direction and distance according to instructions, and is equipped with a robotic arm, two mechanical grippers, and a material cleaning tank, capable of performing tasks such as loading/unloading and cleaning materials (see Appendix 1).
+图1是一个智能加工系统的示意图，由8台计算机数控机床（Computer Number Controller,CNC）、1辆轨道式自动引导车(Rail Guide Vehicle, RGV)、1条RGV直线轨道、1条上料传送带、1条下料传送带等附属设备组成。RGV是一种无人驾驶、能在固定轨道上自由运行的智能车。它根据指令能自动控制移动方向和距离，并自带一个机械手臂、两只机械手爪和物料清洗槽，能够完成上下料及清洗物料等作业任务（参见附件1）。
 
-The information in Figure 1 has been rewritten in text form and no longer relies on the original image file. The system layout, CNC numbering distribution, and operation procedure are provided in [system_layout.md](system_layout.md).
+图1的信息已改写为文字说明，不再依赖原始图片文件。系统布局、CNC 编号分布和作业流程见 [system_layout.md](system_layout.md)。
 
-For the following three specific scenarios:
+针对下面的三种具体情况：
 
-(1) Material processing operation with a single process, where each CNC is equipped with the same tool, and materials can be processed on any CNC;  
-(2) Material processing operation with two processes, where the first and second processes of each material are sequentially processed by two different CNCs;  
-(3) CNC may malfunction during processing (according to statistics, the probability of failure is about $1\%$), and the time for each fault repair (manual handling, unfinished materials are scrapped) ranges from $10$ to $20$ minutes. After the fault is cleared, the CNC immediately rejoins the operation sequence. The scenarios for both single-process and two-process material processing operations need to be considered separately.
+(1) 一道工序的物料加工作业情况，每台CNC安装同样的刀具，物料可以在任一台CNC上加工完成；  
+(2) 两道工序的物料加工作业情况，每个物料的第一和第二道工序分别由两台不同的CNC依次加工完成；  
+(3) CNC在加工过程中可能发生故障（据统计：故障的发生概率约为  $1\%$ ）的情况，每次故障排除（人工处理，未完成的物料报废）时间介于  $10 \sim 20$  分钟之间，故障排除后即刻加入作业序列。要求分别考虑一道工序和两道工序的物料加工作业情况。
 
-Your team is required to complete the following two tasks:
+请你们团队完成下列两项任务：
 
-Task 1: Conduct research on the general problem and develop a dynamic scheduling model for the RGV along with a corresponding solution algorithm.
+任务1：对一般问题进行研究，给出RGV动态调度模型和相应的求解算法；
 
-Task 2: Use the three sets of system operation parameters from Table 1 to test the practicality of the model and the effectiveness of the algorithm, provide the RGV scheduling strategy and the system's operational efficiency, and fill the specific results into the Excel table in Appendix 2.
+任务2：利用表1中系统作业参数的3组数据分别检验模型的实用性和算法的有效性，给出RGV的调度策略和系统的作业效率，并将具体的结果分别填入附件2的EXCEL表中。
 
-The original image/table of Table 1 has been converted into a structured data file and no longer relies on embedded HTML or images. The three sets of system operation parameters are provided in [system_operation_parameters.csv](system_operation_parameters.csv), with time units in seconds.
+表 1 的原始图片/表格已转换为结构化数据文件，不再依赖嵌入式 HTML 或图片。3 组系统作业参数见 [system_operation_parameters.csv](system_operation_parameters.csv)，时间单位为秒。
 
-Note: Each shift operates continuously for 8 hours.  
-Appendix 1: Composition and operation procedure of the intelligent machining system.
+注：每班次连续作业8小时。  
+附件1：智能加工系统的组成与作业流程
 
-Appendix 2: Excel table for model validation results (the complete electronic table is submitted as an attachment in the supporting materials).
+附件2：模型验证结果的EXCEL表（完整电子表作为附件放在支撑材料中提交）

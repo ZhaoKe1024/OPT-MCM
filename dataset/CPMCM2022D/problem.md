@@ -1,203 +1,148 @@
-<output>
-# Resource Allocation Problem for PISA Architecture Chips
+# PISA 架构芯片资源排布问题
 
-## I. Background
+# 一、背景介绍
 
-Chips are the foundation of the electronics industry. In the current increasingly complex international landscape, chips have become a high-tech technology that major nations must compete for. This topic focuses on switching chips in the field of network communication. Traditional switching chips have fixed functions. When a new network protocol emerges, the chip must be redesigned, and it often takes several years from design to deployment. Therefore, fixed-function switching chips significantly reduce development efficiency. To address this issue, programmable switching chips were developed. PISA (Protocol Independent Switch Architecture) is one of the mainstream programmable switching chip architectures today. It offers processing speeds comparable to fixed-function switching chips while also being programmable, making it highly promising for future network applications [1-2].
+芯片是电子行业的基础，在当前日益复杂的国际形势下，芯片成了各个大国必争的高科技技术。本课题关注网络通信领域的交换芯片，传统的交换芯片功能固定，当出现新的网络协议时，必须重新设计芯片，而芯片从设计到使用，往往需要几年的时间，因此固定功能的交换芯片大大降低了研发效率，为了解决此问题，诞生了可编程的交换芯片。PISA（Protocol Independent Switch Architecture）是当前主流的可编程交换芯片架构之一，其有着和固定功能交换芯片相当的处理速率，同时兼具了可编程性，在未来网络中具有广阔的应用场景[1-2]。
 
-Before further elaborating on the PISA architecture, we first clarify several basic concepts:
+在对PISA架构作进一步说明之前我们首先澄清几个基本概念：
 
-1. Packet: A packet is a unit of data transmitted in network communication. In network communication, user data is encapsulated into individual packets for transmission.
+1. 报文：报文即网络通信中传输的数据包，在网络通信中，用户传输的数据被封装成一个个的数据包进行传输。
 
-2. Basic Block: A basic block is a segment of a source program. Partitioning the source program into basic blocks divides it into individual basic blocks. How to partition basic blocks is itself an issue worth exploring but falls outside the scope of this question, so it will not be discussed further here.
+2. 基本块：基本块是源程序的一个程序片段，对源程序进行基本块划分会将源程序划分为一个个的基本块。至于基本块如何划分本身也是一个值得探讨的问题，但超出了本问题的范围，在此不再多加赘述。
 
-3. Pipeline: A pipeline consists of a series of processing units connected in sequence. Packets pass through each processing unit in order within the pipeline and eventually complete processing. The pipeline stages refer to each processing unit in the pipeline.
+3. 流水线：流水线为一系列处理单元串联构成，报文在流水线中按次序依次通过每个处理单元，最终完成处理。流水线各级即是指流水线中各处理单元。
 
-The PISA architecture is shown in Figure 1. It consists of three components: a parser, a multi-stage pipeline packet process, and a deparser. The parser identifies packet types; the multi-stage pipeline packet process modifies packet data. In actual PISA architecture chips, different chips may have different numbers of pipeline stages. The deparser reassembles packets. This topic focuses only on the multi-stage pipeline packet process. In the PISA architecture programming model, users describe packet processing behavior using the P4 language to obtain a P4 program, which is then compiled by a compiler to generate machine code executable on the chip. When compiling a P4 program, the compiler first divides the P4 program into a series of basic blocks and then allocates these basic blocks to various pipeline stages. Since each basic block occupies a certain amount of chip resources, allocating basic blocks to pipeline stages means allocating the resources of each basic block to the pipeline stages (i.e., determining which pipeline stage each basic block should be placed in). Therefore, we refer to the basic block allocation problem as the resource allocation problem for PISA architecture chips. In the actual design of PISA architecture chips, to reduce wiring complexity, various constraints are imposed on the resources of each pipeline stage and the resources between pipeline stages. This series of complex resource constraints makes the resource allocation problem particularly challenging. However, chip resources are limited. Higher resource utilization means better utilization of the chip's capabilities, enabling the chip to support more services. Therefore, a resource allocation algorithm with high resource utilization is crucial for compiler design.
+PISA架构如图1所示，其包括报文解析（parser）、多级的报文处理流水线（Pipeline Pocket Process）、以及报文重组（Deparser）三个组成部分。报文解析用于识别报文种类；多级的报文处理流水线用于修改报文数据，在实际的 PISA架构芯片中，不同的芯片流水线的级数可能不同；报文重组用于报文重新组装。本课题只关注其中多级的报文处理流水线部分。在PISA 架构编程模型中，用户使用P4语言描述报文处理行为得到P4程序，再由编译器编译 P4程序，进而生成芯片上可以执行的机器码。编译器在编译P4程序时，会首先将P4 程序划分为一系列的基本块，再将各基本块排布到流水线各级当中。由于各基本块均会占用一定的芯片资源，将基本块排布到流水线各级即是将各基本块的资源排布到流水线各级当中（即需要确定每个基本块排布到流水线哪一级），因此我们将基本块的排布问题称作 PISA 架构芯片资源排布问题。在实际的 PISA 架构芯片的设计中，为了减少连线的复杂度，往往对流水线各级的资源、以及流水线各级之间的资源有着多种多样的约束条件，这一系列复杂的资源约束条件使得资源排布问题尤为困难。然而，芯片的各类资源均有限，越高的资源利用率意味着能够越好的发挥芯片的能力，让芯片支持更多的业务，因此，高资源利用率的资源排布算法对于编译器设计至关重要。
 
-The information in Figure 1 has been transcribed into text, see [image_description.md](image_description.md) "Figure 1: PISA Architecture Diagram". This diagram is only used to illustrate the overall processing sequence: `Parser -> Multi-stage Pipeline Packet Process -> Deparser`.
+图1的信息已转写为文字说明，见 [图片说明.md](图片说明.md) 中的“图1 PISA架构图”。该图仅用于说明整体处理顺序：`Parser -> 多级 Pipeline Packet Process -> Deparser`。
 
-## II. Problem Description
+# 二、问题描述
 
-From the definition of basic blocks, a basic block is a segment of a source program. Instructions are executed within a basic block to perform computations. When an instruction is executed, it reads the source operands (i.e., reads the variables corresponding to the source operands), performs calculations, and then assigns the result to the destination operand (i.e., writes the variable corresponding to the destination operand). For the partitioned basic blocks, instructions within each basic block are executed in parallel, following a read-before-write order (determined by the chip's underlying implementation). That is, all destination operands are read first, then all instruction calculations are performed in parallel, and finally, the calculation results are simultaneously assigned to the destination operands. Since writing to the same variable multiple times in parallel causes conflicts, each basic block writes to a given variable only once (i.e., there are no multiple instructions in the same basic block assigning different values to the same variable).
+由基本块定义可知基本块为源程序的片段，基本块中会执行指令来完成计算，指令执行时会读取指令源操作数（即读源操作数对应的变量）进行计算，再将计算结果赋值给目的操作数（即写目的操作数对应的变量）。对于划分好的基本块，每个基本块中的指令并行执行，执行时按照先读后写的顺序（由芯片底层实现所决定），即先同时读出所有的目的操作数，再并行执行所有指令的计算，最后同时将计算结果赋值给目的操作数。由于并行向同一个变量写多次时存在冲突，因此每个基本块只会写同一个变量一次（即基本块中不存在多条指令对相同变量赋值）。
 
-A basic block can be abstracted as a node. After abstraction, the specific instructions executed within the basic block are hidden, and only the read/write variable information is retained. When basic block A finishes execution and can jump to basic block B, a directed edge is added between A and B. Thus, the P4 program can be represented as a directed acyclic graph (P4 programs contain no loops), called the P4 program flow graph, as shown in the left part of Figure 2. Resource allocation for the PISA architecture involves allocating each node (i.e., each basic block) in the P4 program flow graph to various pipeline stages while satisfying constraints. Constraints come from two aspects. One aspect comes from the P4 program itself. Each basic block writes some variables (i.e., assigns values to variables) and reads some variables. The reading and writing of variables cause data dependencies between basic blocks. Additionally, after a basic block finishes execution, it may jump to multiple basic blocks, resulting in control dependencies between basic blocks. Data dependencies and control dependencies constrain the relative ordering of the pipeline stages for basic blocks. For detailed explanations of data dependencies and control dependencies, see Appendix A. The other aspect comes from chip resource constraints. Chip resources include four types: TCAM, HASH, ALU, and QUALIFY (Appendix B explains the roles of these four resources for interested students; understanding them is not necessary for answering the questions). The pipeline has strict limits on these four types of resources (specific resource limits are stated in the problem). Resource allocation must not violate the chip's resource constraints.
+基本块可以被抽象成一个节点，抽象后基本块中执行的具体指令被屏蔽，只保留读写的变量信息。当基本块A执行完可以跳转到基本块B执行时，在A和B之间增加一条有向边，这样 P4程序即可表示为一个有向无环图（P4程序不存在循环），称作 P4程序流程图，如图2左图所示。PISA架构资源排布即是将P4程序流程图中的各节点（即各基本块）在满足约束条件下排布到流水线各级当中。约束条件来自于两方面，一方面来自于P4程序本身，P4程序每个基本块均会写一部分变量（即对变量赋值）和读一部分变量，变量的读写使得基本块之间存在数据依赖，同时，基本块执行完后可能跳转到多个基本块执行，从而使得基本块之间也存在着控制依赖，数据依赖和控制依赖约束了基本块排布的流水线级数的大小关系，关于数据依赖和控制依赖的详细说明参见附录A；另一方面的约束条件来自于芯片的资源约束，芯片中的资源包括 TCAM、HASH、ALU、QUALIFY四类（附录B中解释了四类资源的作用以供感兴趣的同学进一步了解，不了解并不影响问题作答）。流水线中针对于这四类资源有着严格的限制（具体的资源限制在赛题中进行说明），资源排布时不能违反芯片的资源限制。
 
-In this problem, the input data provides the adjacency relationships of basic blocks in the P4 program flow graph, the number of resources of the four types occupied by each basic block, and the read/write variable information for each basic block. The problem consists of two subproblems. Students are required to perform resource allocation while satisfying the aforementioned data dependencies, control dependencies, and resource constraints specific to each subproblem, and to fully consider the optimization objectives of each subproblem to maximize chip resource utilization.
+本问题中，输入数据给出了各基本块在 P4 程序流程图中的邻接关系，各基本块占用的四类资源的数量，以及各基本块读写的变量信息，本问题的赛题总共包括两个子问题，需要同学们在满足上述数据依赖、控制依赖、以及各具体子问题的资源约束条件下进行资源排布，并充分考虑各子问题的优化目标，以求最大化芯片资源利用率。
 
-To help further understand this problem, a simple resource allocation example is given in Appendix C.
+为了帮助大家进一步理解本问题，在附录 C 中给出了一个简单的资源排布示例。
 
-The information in Figure 2 has been transcribed into text, see [image_description.md](image_description.md) "Figure 2: Schematic of PISA Architecture Resource Allocation". This diagram illustrates that the basic blocks in the left `P4` program flow graph need to be mapped by the compiler to the right pipeline stages.
+图2的信息已转写为文字说明，见 [图片说明.md](图片说明.md) 中的“图2 PISA架构资源排布示意图”。该图表达的是：左侧 `P4` 程序流程图中的基本块需要被编译器映射到右侧流水线各级。
 
-## III. Input Data Description
 
-The input data consists of three attachments, providing the resource usage of each basic block, the read/write variable information for each basic block, and the adjacent basic blocks in the flow graph for each basic block. The formats are as follows:
+# 三、输入数据说明
 
-(1) attachment1.csv: Resource usage information for each basic block
+输入数据包含三个附件，分别给出了各基本块资源使用情况、各基本块读写的变量信息、以及各基本块在流图中的邻接基本块，各附件格式如下：
 
-| BLOCK | TCAM | HASH | ALU | QUALIFY |
-|-------|------|------|-----|---------|
-| 0     | 0    | 0    | 2   | 0       |
-| 1     | 0    | 0    | 0   | 0       |
-| 2     | 0    | 0    | 0   | 0       |
-| 3     | 0    | 0    | 0   | 0       |
-| 4     | 0    | 0    | 10  | 3       |
-| ...   | ...  | ...  | ... | ...     |
+（1）attachment1.csv：各基本块使用的资源信息
+<table><tr><td>BLOCK</td><td>TCAM</td><td>HASH</td><td>ALU</td><td>QUALIFY</td></tr><tr><td>0</td><td>0</td><td>0</td><td>2</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>2</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>3</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>4</td><td>0</td><td>0</td><td>10</td><td>3</td></tr><tr><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr></table>
 
-The first column is the basic block ID. Columns 2 to 5 are the numbers of the four types of resources used by each basic block. There are four types of resources: TCAM, HASH, ALU, and QUALIFY. For example, from the table above, basic block 0 requires 2 ALU resources, and basic block 4 requires 10 ALU resources and 3 QUALIFY resources.
+表中第一列为基本块编号，第2列到第5列为各基本块使用的四种资源的数目，资源总共分为四种（TCAM、HASH、ALU、QUALIFY），比如由上表可以知道，0 号基本块需要占用 2 个 ALU 资源，4 号基本块需要占用 10 个 ALU 资源和 3 个 Qualify 资源。
 
-(2) attachment2.csv: Read/write variable information for each basic block
+（2）attachment2.csv：各基本块读写的变量信息
 
-| 0 | W | X0 | X1 | ... |
-|---|----|----|----|-----|
-| 0 | R |    |    | ... |
-| 1 | W |    |    | ... |
-| 1 | R |    |    | ... |
-| 2 | W |    |    | ... |
-| 2 | R |    |    | ... |
-| 3 | W |    |    | ... |
-| 3 | R |    |    | ... |
-| 4 | W | X5 | X6 | ... |
-| 4 | R | X23| X24| ... |
-|... |... |... |... | ... |
+<table><tr><td>0</td><td>W</td><td>X0</td><td>X1</td><td>...</td></tr><tr><td>0</td><td>R</td><td></td><td></td><td>...</td></tr><tr><td>1</td><td>W</td><td></td><td></td><td>...</td></tr><tr><td>1</td><td>R</td><td></td><td></td><td>...</td></tr><tr><td>2</td><td>W</td><td></td><td></td><td>...</td></tr><tr><td>2</td><td>R</td><td></td><td></td><td>...</td></tr><tr><td>3</td><td>W</td><td></td><td></td><td>...</td></tr><tr><td>3</td><td>R</td><td></td><td></td><td>...</td></tr><tr><td>4</td><td>W</td><td>X5</td><td>X6</td><td>...</td></tr><tr><td>4</td><td>R</td><td>X23</td><td>X24</td><td>...</td></tr><tr><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr></table>
 
-The first column is the basic block ID. In the second column, "W" indicates write, and "R" indicates read. The subsequent columns list the variables written or read by this basic block. When a row has no elements from the third column onward, it means that the basic block with that ID writes (or reads) no variables (in this case, the basic block serves solely as an intermediate block connecting other basic blocks and does not perform any computation). For example, basic block 0 writes variables X0 and X1 but reads no variables; basic block 1 writes no variables and reads no variables.
+表中第一列表示基本块编号，第二列中“W”表示写，“R”表示读，后续列表示本基本块写或者读的变量，当某一行从第三列及后续列没有任何元素时，说明此编号的基本块没有写（或读）任何变量（此时该基本块单纯作为连接其它基本块的中间基本块，没有执行任何计算）。例如：0 号基本块写了变量 X0、X1，但没有读任何变量，1号基本块既没有写任何变量，也没有读任何变量。
 
-(3) attachment3.csv: Adjacent basic block information in the flow graph
+（3）attachment3.csv：各基本块在流程图中的邻接基本块信息
 
-| 0 | 1 | 2 |   | ... |
-|---|----|----|---|-----|
-| 1 | 2 |    |   | ... |
-| 2 |   |    |   | ... |
-| 3 | 31|    |   | ... |
-| 4 | 0 | 586|   | ... |
-|...|...|...|...| ... |
+<table><tr><td>0</td><td>1</td><td>2</td><td></td><td>...</td></tr><tr><td>1</td><td>2</td><td></td><td></td><td>...</td></tr><tr><td>2</td><td></td><td></td><td></td><td>...</td></tr><tr><td>3</td><td>31</td><td></td><td></td><td>...</td></tr><tr><td>4</td><td>0</td><td>586</td><td></td><td>...</td></tr><tr><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr></table>
 
-The first column is the basic block ID. The subsequent columns are the IDs of basic blocks adjacent to the current basic block in the flow graph, i.e., in the flow graph (as shown in the left part of Figure 2), there is a directed edge from the current basic block to each of the basic blocks listed in the subsequent columns. For example, from the first row of the table above, there is a directed edge from basic block 0 to basic block 1 and basic block 2 (i.e., after basic block 0 finishes execution, it can jump to basic block 1 or basic block 2). From the third row, basic block 2 has no outgoing edges (i.e., after basic block 2 executes, the program ends and does not jump to any other basic block). This file can be used to determine the execution order of basic blocks in the source program, identify the destination basic blocks after each basic block executes, and thus construct the flow graph of basic blocks.
+表中第一列为基本块编号，后续列为与当前基本块在流程图中邻接的基本块编号，即在流程图（如图2左图所示）中，本基本块到后续列中的基本块之间存在有向边连接。比如，由上表第一行可知，0 号基本块到 1 号基本块和 2 号基本块之间存在有向边连接（即0号基本块执行结束后可以跳转到1号基本块或2号基本块执行），由第三行可知从2号基本块出发没有边（即基本块 2执行后程序结束，不会再跳转到其它基本块执行）。通过此文件可以确定基本块在源程序的执行顺序，确定每个基本块执行后跳转的目的基本块，进而构建起基本块的流程图。
 
-## IV. Problems
+# 四、问题
 
-This topic requires establishing a mathematical model for the resource allocation problem and then addressing the two subproblems below.
+本课题需要建立资源排布问题的数学模型，并在此基础上处理如下两个问题。
 
-**Problem 1:** Given the following resource constraints:
+问题 1：给定资源约束条件如下：
+（1）流水线每级的TCAM 资源最大为1；
+（2）流水线每级的HASH资源最大为2；
+（3）流水线每级的 ALU 资源最大为 56；
+（4）流水线每级的QUALIFY资源最大为64；
+（5）约定流水线第0级与第16级，第 1级与第17级，...，第15 级与第31级为折叠级数，折叠的两级TCAM 资源加起来最大为1，HASH资源加起来最大为3。注：如果需要的流水线级数超过32级，则从第32开始的级数不考虑折叠资源限制；
+（6）有TCAM 资源的偶数级数量不超过5；
+（7）每个基本块只能排布到一级。
 
-(1) The maximum TCAM resource per pipeline stage is 1.  
-(2) The maximum HASH resource per pipeline stage is 2.  
-(3) The maximum ALU resource per pipeline stage is 56.  
-(4) The maximum QUALIFY resource per pipeline stage is 64.  
-(5) It is agreed that pipeline stages 0 and 16, 1 and 17, ..., 15 and 31 are paired stages. For each pair, the total TCAM resource for the two stages is at most 1, and the total HASH resource for the two stages is at most 3. Note: If the number of required pipeline stages exceeds 32, stages starting from stage 32 are not subject to the paired resource constraint.  
-(6) The number of even-numbered stages (starting from 0) that have TCAM resources is no more than 5.  
-(7) Each basic block can only be allocated to one stage.
+在上述资源约束条件下进行资源排布，并以占用的流水线级数尽量短为优化目标。请给出资源排布算法，输出基本块排布结果，输出的结果格式如下：
 
-Perform resource allocation under the above resource constraints, with the optimization objective of minimizing the number of pipeline stages occupied. Provide a resource allocation algorithm and output the basic block allocation results in the following format:
+<table><tr><td>流水线级数</td><td colspan="4">分配的基本块编号</td></tr><tr><td>0</td><td>XXX</td><td>XXX</td><td>XXX</td><td>XXX</td></tr><tr><td>1</td><td>XXX</td><td>XXX</td><td>XXX</td><td>XXX</td></tr><tr><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr><tr><td>N</td><td>XXX</td><td>XXX</td><td>XXX</td><td>XXX</td></tr></table>
 
-| Pipeline Stage | Allocated Basic Block IDs |
-|----------------|---------------------------|
-| 0              | XXX   XXX   XXX   XXX     |
-| 1              | XXX   XXX   XXX   XXX     |
-| ...            | ...   ...   ...   ...     |
-| N              | XXX   XXX   XXX   XXX     |
+问题 2：考虑如图3所示的流图，基本块2和基本块3不在一条执行流程上（因为基本块 1 执行完后要么执行基本块 2，要么执行基本块 3，基本块 2 和基本块 3 不可能都执行）。准确来说，在 P4 程序流程图中，由一个基本块出发可以到达另一个基本块则两基本块在一条执行流程上，反之不在一条执行流程上。对于这种不在一条执行流程上的基本块，可以共享HASH资源和ALU资源，基本块2和3中任意一个的HASH 资源与 ALU资源均不超过每级资源限制，基本块2和3即可排布到同一级。据此，对问题 1中的约束条件（2）、（3）、（5）作如下更改：
+（2）流水线每级中同一条执行流程上的基本块的HASH资源之和最大为2；
+（3）流水线每级中同一条执行流程上的基本块的 ALU 资源之和最大为 56；
+（5）折叠的两级，对于TCAM 资源约束不变，对于HASH资源，每级分别计算同一条执行流程上的基本块占用的HASH资源，再将两级的计算结果相加，结果不超过3。
 
-**Problem 2:** Consider the flow graph shown in Figure 3. Basic blocks 2 and 3 are not on the same execution path (because after basic block 1 executes, it either executes basic block 2 or basic block 3; basic blocks 2 and 3 cannot both be executed). More precisely, in a P4 program flow graph, if one basic block can reach another, they are on the same execution path; otherwise, they are not. For such basic blocks that are not on the same execution path, HASH and ALU resources can be shared. If the HASH and ALU resources of either basic block 2 or basic block 3 individually do not exceed the per-stage resource limits, then basic blocks 2 and 3 can be placed in the same stage. Accordingly, constraints (2), (3), and (5) in Problem 1 are modified as follows:
+其它约束条件同问题 1，更改资源约束条件后重新考虑问题 1，给出排布算法，输出基本块排布结果。输出格式同问题1。
 
-(2) The sum of HASH resources of basic blocks on the same execution path within a pipeline stage is at most 2.  
-(3) The sum of ALU resources of basic blocks on the same execution path within a pipeline stage is at most 56.  
-(5) For a pair of stages, the TCAM resource constraint remains unchanged. For HASH resources, each stage is computed separately for the HASH resources occupied by basic blocks on the same execution path, and then the two stage results are summed; the sum must not exceed 3.
+图3的信息已转写为文字说明，见 [图片说明.md](图片说明.md) 中的“图3 流图示例”。该示例对应分支汇合结构 `1 -> {2,3} -> 4`，用来说明基本块 `2` 和 `3` 不在同一条执行流程上。
 
-Other constraints remain the same as in Problem 1. After modifying the resource constraints, reconsider Problem 1, provide an allocation algorithm, and output the basic block allocation results. The output format is the same as in Problem 1.
+# 参考文献
+1. Bosshart P, Daly D, Gibb G, et al. P4: Programming protocol-independent packet processors[J]. ACM SIGCOMM Computer Communication Review, 2014, 44(3): 87-95. 
 
-The information in Figure 3 has been transcribed into text, see [image_description.md](image_description.md) "Figure 3: Example of a Flow Graph". This example corresponds to a branch-merge structure `1 -> {2,3} -> 4`, illustrating that basic blocks `2` and `3` are not on the same execution path.
+2. Bosshart P, Gibb G, Kim H S, et al. Forwarding metamorphosis: Fast programmable match-action processing in hardware for SDN[J]. ACM SIGCOMM Computer Communication Review, 2013, 43(4): 99-110. 
 
-## References
+# 附录 A
 
-1. Bosshart P, Daly D, Gibb G, et al. P4: Programming protocol-independent packet processors[J]. ACM SIGCOMM Computer Communication Review, 2014, 44(3): 87-95.
+# 1、数据依赖
 
-2. Bosshart P, Gibb G, Kim H S, et al. Forwarding metamorphosis: Fast programmable match-action processing in hardware for SDN[J]. ACM SIGCOMM Computer Communication Review, 2013, 43(4): 99-110.
+数据依赖是语句或代码块间数据流造成的一种约束。具体来说包含3种依赖方式：
 
-## Appendix A
+（1）S1 在 S2 之前执行，当 S1 写某个变量而 S2 读该变量时，S1 和 S2 存在写后读数据依赖。例如图A-1中，S1写了变量a，而S2读了变量a（使用a 作条件判断），则 S1和 S2存在写后读依赖；S3写了变量d，而S4读了变量d（使用d作为指令的源），则S3和S4也存在写后读依赖。
 
-### 1. Data Dependency
+（2）S1 在 S2 之前执行，当 S1 读某个变量而 S2 写该变量时，S1 和 S2 存在读后写数据依赖。例如图 A-1中，S3读了变量e（使用e 作指令的源），而S4写了变量e，则S3和S4存在读后写依赖。
 
-Data dependency is a constraint caused by data flow between statements or code blocks. Specifically, it includes three types:
+（3）S1 在 S2 之前执行，当 S1 和 S2 均写某个变量时，S1 和 S2 存在写后写数据依赖。例如图A-1中，S3和S5均写了变量d，则S3和S5存在写后写依赖。
 
-(1) S1 executes before S2. If S1 writes a variable and S2 reads that variable, there is a write-after-read (RAW) data dependency between S1 and S2. For example, in Figure A-1, S1 writes variable `a`, and S2 reads variable `a` (using `a` for a conditional judgment), so S1 and S2 have a RAW dependency. S3 writes variable `d`, and S4 reads variable `d` (using `d` as a source of an instruction), so S3 and S4 also have a RAW dependency.
+<table><tr><td>S1</td><td>a = b + c</td></tr><tr><td>S2</td><td>if a &gt; 10 goto L1</td></tr><tr><td>S3</td><td>d = b * e</td></tr><tr><td>S4</td><td>e = d + 1</td></tr><tr><td>S5 L1:</td><td>d = e/2</td></tr></table>
 
-(2) S1 executes before S2. If S1 reads a variable and S2 writes that variable, there is a read-after-write (WAR) data dependency between S1 and S2. For example, in Figure A-1, S3 reads variable `e` (using `e` as a source of an instruction), and S4 writes variable `e`, so S3 and S4 have a WAR dependency.
+图A-1 数据依赖示例
 
-(3) S1 executes before S2. If both S1 and S2 write the same variable, there is a write-after-write (WAW) data dependency between S1 and S2. For example, in Figure A-1, both S3 and S5 write variable `d`, so S3 and S5 have a WAW dependency.
+在 PISA 架构中，当基本块 A 和 B 存在写后读数据依赖或写后写数据依赖时，基本块 A 排布的流水线级数需要小于基本块 B 排布的级数，比如基本块 B被排到了流水线第 10 级，则基本块 A 只能排到流水线第 0 级到第 9 级；当基本块A和B 存在读后写数据依赖时，基本块A排布的流水线级数需要小于或等于基本块B排布的级数，比如基本块B被排到流水线第10级，则基本块A只能排到第0级到第10级。
 
-| S1   | a = b + c         |
-|------|-------------------|
-| S2   | if a > 10 goto L1 |
-| S3   | d = b * e         |
-| S4   | e = d + 1         |
-| S5 L1:| d = e / 2         |
+# 2、控制依赖
 
-**Figure A-1:** Example of data dependencies
+控制依赖是程序控制流导致的一种约束。控制依赖定义为：当从某个基本块出发的路径，只有部分路径通过下游某个基本块时，两基本块构成控制依赖。如图A-2所示的控制流图，B1 与B2、B5、B6、B7、B8 之间存在控制依赖，B5 与B6、B8 之间存在控制依赖，但 B5 和 B7 不构成控制依赖，因为从 B5 出发的两条路径下游都会经过 B7。在 PISA 架构中，如果基本块 A 与基本块 B 存在控制依赖，则A排布的流水线级数需要小于或等于 B排布的流水线级数。
 
-In the PISA architecture, if basic blocks A and B have a RAW or WAW data dependency, the pipeline stage number assigned to basic block A must be less than the stage number assigned to basic block B. For example, if basic block B is assigned to stage 10, basic block A can only be assigned to stages 0 through 9. If basic blocks A and B have a WAR data dependency, the stage number assigned to basic block A must be less than or equal to the stage number assigned to basic block B. For example, if basic block B is assigned to stage 10, basic block A can only be assigned to stages 0 through 10.
+图A-2的信息已转写为文字说明，见 [图片说明.md](图片说明.md) 中的“图A-2 控制依赖示例”。其中列出了各节点的有向边关系，以及哪些节点对之间构成控制依赖。
 
-### 2. Control Dependency
 
-Control dependency is a constraint caused by the control flow of the program. Control dependency is defined as: when multiple paths starting from a basic block, only some of the paths pass through a downstream basic block, then the two basic blocks have a control dependency. For example, in the control flow graph shown in Figure A-2, basic block B1 has control dependencies with B2, B5, B6, B7, and B8. Basic block B5 has control dependencies with B6 and B8, but B5 and B7 do not have a control dependency because both paths starting from B5 pass through B7 downstream. In the PISA architecture, if basic block A has a control dependency with basic block B, the pipeline stage number assigned to A must be less than or equal to the stage number assigned to B.
+# 附录 B
 
-The information in Figure A-2 has been transcribed into text, see [image_description.md](image_description.md) "Figure A-2: Example of control dependencies". It lists the directed edge relationships among nodes and which node pairs form control dependencies.
+为了说明 TCAM、HASH、ALU、QUALIFY 四类资源的作用，我们需要对P4 语言有一个简单的了解。表项是 P4 程序的基本元素之一，P4 程序中的表项包括 key 和 action 两个基本属性，表项在芯片底层由一条条的条目构成，P4 程序执行表项时会使用 key 去条目中查找，命中一个条目后会从条目中取出源数据，再将取出的数据放到action的指令中去执行。关于表项的详细说明可参见如下网址的 P4 语言标准文档：https://p4.org/p4-spec/docs/P4-16-v1.0.0-spec.html.
 
-## Appendix B
+在简单了解P4语言后，我们进一步说明四类资源的具体作用。
 
-To explain the roles of the four types of resources (TCAM, HASH, ALU, QUALIFY), we need a brief understanding of the P4 language. Tables are one of the basic elements of a P4 program. A table in a P4 program has two basic attributes: key and action. At the chip level, a table consists of entries. When a P4 program executes a table, it uses the key to search the entries. If an entry is matched, the source data is retrieved from the entry, and the retrieved data is used in the action's instructions for execution. For a detailed description of tables, see the P4 language specification at: https://p4.org/p4-spec/docs/P4-16-v1.0.0-spec.html.
+（1）TCAM 和 HASH：TCAM 和 HASH 都是芯片中的表项资源，P4 程序中可定义类型为 TCAM 或 HASH 的表项，类型为 TCAM 的表项需要占据芯片TCAM 资源，类型为 HASH 的表项需要占用芯片 HASH 资源；
 
-After a brief understanding of the P4 language, we further explain the specific roles of the four types of resources:
+（2）ALU：如上所述，表项执行时需要从条目中取出源数据放到 action 的指令中执行，指令的执行在芯片中需要放到 ALU 中进行，因此 action 中的指令需要占用ALU资源；
 
-(1) TCAM and HASH: TCAM and HASH are both table resources in the chip. In the P4 program, a table can be defined as type TCAM or HASH. A table of type TCAM occupies TCAM resources on the chip, and a table of type HASH occupies HASH resources on the chip.
+（3）QUALIFY：在 P4 程序中有做条件判断的 if-else 语句（含义同其它高级语言），if-else 语句中的条件判断在执行时需要放到芯片 QUALIFY 中进行，需要占用 QUALIFY 资源。
 
-(2) ALU: As mentioned above, when executing a table, source data is retrieved from an entry and placed into the instructions of the action for execution. Instruction execution in the chip requires an ALU. Therefore, instructions in actions occupy ALU resources.
+# 附录 C
 
-(3) QUALIFY: The P4 program includes if-else statements for conditional judgments (with the same meaning as in other high-level languages). The conditional judgment in an if-else statement is performed in the QUALIFY unit of the chip and occupies QUALIFY resources.
+资源约束以赛题中问题1的资源约束为准，假设输入数据如下：
 
-## Appendix C
+（1）attachment1.csv：各基本块使用的资源信息
 
-Take the resource constraints of Problem 1 as the standard, and assume the following input data:
+<table><tr><td>BLOCK</td><td>TCAM</td><td>HASH</td><td>ALU</td><td>QUALIFY</td></tr><tr><td>0</td><td>0</td><td>0</td><td>2</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>2</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>3</td><td>1</td><td>0</td><td>0</td><td>0</td></tr></table>
 
-(1) attachment1.csv: Resource usage information for each basic block
+（2）attachment2.csv：各基本块读写的变量信息
 
-| BLOCK | TCAM | HASH | ALU | QUALIFY |
-|-------|------|------|-----|---------|
-| 0     | 0    | 0    | 2   | 0       |
-| 1     | 1    | 0    | 0   | 0       |
-| 2     | 0    | 0    | 0   | 0       |
-| 3     | 1    | 0    | 0   | 0       |
+<table><tr><td>0</td><td>W</td><td>X0</td><td></td><td></td></tr><tr><td>0</td><td>R</td><td></td><td></td><td></td></tr><tr><td>1</td><td>W</td><td>X1</td><td></td><td></td></tr><tr><td>1</td><td>R</td><td>X0</td><td></td><td></td></tr><tr><td>2</td><td>W</td><td>X2</td><td></td><td></td></tr><tr><td>2</td><td>R</td><td>X0</td><td></td><td></td></tr></table>
 
-(2) attachment2.csv: Read/write variable information for each basic block
+（3）attachment3.csv：各基本块在流程图中的邻接基本块信息
 
-| 0 | W | X0 |   |   |
-|---|----|----|---|---|
-| 0 | R |    |   |   |
-| 1 | W | X1 |   |   |
-| 1 | R | X0 |   |   |
-| 2 | W | X2 |   |   |
-| 2 | R | X0 |   |   |
+<table><tr><td>0</td><td>1</td><td>2</td><td></td><td>...</td></tr><tr><td>1</td><td>3</td><td></td><td></td><td>...</td></tr><tr><td>2</td><td>3</td><td></td><td></td><td>...</td></tr><tr><td>3</td><td></td><td></td><td></td><td>...</td></tr></table>
 
-(3) attachment3.csv: Adjacent basic block information in the flow graph
+依据attachment3.csv，可以构建起基本块执行的流程图，如图C-1所示。依据基本块流程图和控制依赖的定义可以知道：基本块 0 和基本块 1 存在控制依赖，基本块0和基本块2也存在控制依赖。在流程图中，1号基本块和2号基本块位于 0 号基本块下游，由于 0 号基本块写了变量 X0，1 号基本块和 2 号基本块均读了变量 X0，因此 0 号基本块和 1 号基本块存在写后读数据依赖，0 号基本块和2号基本块也存在数据依赖。综合依赖关系来看，1号基本块和2号基本块排布的级数需要大于0号基本块排布的级数。
 
-| 0 | 1 | 2 |   | ... |
-|---|----|----|---|-----|
-| 1 | 3 |    |   | ... |
-| 2 | 3 |    |   | ... |
-| 3 |   |    |   | ... |
+图C-1的信息已转写为文字说明，见 [图片说明.md](图片说明.md) 中的“图C-1 基本块流程图示例”。该图的结构为 `0 -> {1,2} -> 3`。
 
-From attachment3.csv, the flow graph of basic block execution can be constructed, as shown in Figure C-1. According to the basic block flow graph and the definition of control dependencies, basic block 0 has control dependencies with basic block 1 and basic block 2. In the flow graph, basic blocks 1 and 2 are downstream of basic block 0. Since basic block 0 writes variable X0, and both basic blocks 1 and 2 read variable X0, there is a RAW data dependency between basic block 0 and basic block 1, and also between basic block 0 and basic block 2. Considering the dependencies, the stage numbers assigned to basic blocks 1 and 2 must be greater than the stage number assigned to basic block 0.
 
-The information in Figure C-1 has been transcribed into text, see [image_description.md](image_description.md) "Figure C-1: Example of a basic block flow graph". The structure of this graph is `0 -> {1,2} -> 3`.
+在资源排布时，假设 0号基本块排布到流水线第0级，则1号基本块和2号基本快排布的级数需要大于等于1，由于1 号基本块和2号基本块放到一级时满足资源约束，因此 1号基本块和2号基本块可以同时放到第1级。3号基本块放到第 1 级时超过资源约束（1 号基本块和 3 号基本块均需要占据 1 个 TCAM 资源，而资源约束中一级流水线TCAM 资源最多为1），因此 3号基本块不能放到流水线第 1 级。将 3 号基本块放到第 0 级和第 2 级均可以满足依赖关系和资源约束，放到第 0 级时总共占用流水线 2 级，而放到第 2 级时总共占用流水线 3级，因此将基本块3放到第0级更优。因此最优排布结果如下：
 
-When allocating resources, suppose basic block 0 is placed in pipeline stage 0. Then basic blocks 1 and 2 must be placed in stages with numbers greater than or equal to 1. Since placing basic blocks 1 and 2 in the same stage satisfies resource constraints (both require TCAM resources, but each stage allows at most 1 TCAM? Actually, basic block 1 requires 1 TCAM, basic block 2 requires 0 TCAM, so together they use 1 TCAM, which is allowed), they can both be placed in stage 1. Basic block 3 cannot be placed in stage 1 because it would exceed the resource constraint (both basic block 1 and basic block 3 require 1 TCAM each, and the per-stage TCAM resource limit is 1). Basic block 3 can be placed in stages 0 or 2, both satisfying dependency and resource constraints. If placed in stage 0, the pipeline occupies 2 stages in total; if placed in stage 2, it occupies 3 stages. Therefore, placing basic block 3 in stage 0 is better. The optimal allocation result is as follows:
+<table><tr><td>流水线级数</td><td colspan="2">分配的基本块编号</td></tr><tr><td>0</td><td>0</td><td>3</td></tr><tr><td>1</td><td>1</td><td>2</td></tr></table>
 
-| Pipeline Stage | Allocated Basic Block IDs |
-|----------------|---------------------------|
-| 0              | 0    3                    |
-| 1              | 1    2                    |
+事实上，最优排布结果更改了基本块在芯片底层执行的流程图，实际在芯片底层执行的流程图如图C-2所示。其中0号基本块和3号基本块均在芯片流水线第0级执行，1号基本块和2号基本块均在芯片流水线第1级执行。由于资源排布时考虑到了数据依赖和控制依赖，因此虽然最终执行的基本块流程图发生了变化，但程序原本的逻辑并没有被更改。更改流程图后占用的流水线级数更少，有利于充分利用芯片流水线资源。
 
-In fact, the optimal allocation result changes the execution flow graph at the chip level. The actual flow graph executed at the chip level is shown in Figure C-2. Basic blocks 0 and 3 are both executed in pipeline stage 0, and basic blocks 1 and 2 are both executed in pipeline stage 1. Since data and control dependencies are considered during resource allocation, the original program logic is not altered even though the final execution flow graph changes. Changing the flow graph results in fewer pipeline stages occupied, which is beneficial for fully utilizing pipeline resources.
-
-The information in Figure C-2 has been transcribed into text, see [image_description.md](image_description.md) "Figure C-2: Actual execution flow graph at the chip level". This figure shows that after optimal allocation, stage 0 executes `3` and `0`, and stage 1 executes `1` and `2`.
-</output>
+图C-2的信息已转写为文字说明，见 [图片说明.md](图片说明.md) 中的“图C-2 芯片底层实际执行的流程图”。该图说明最优排布后的分层结果为：第0级执行 `3` 和 `0`，第1级执行 `1` 和 `2`。

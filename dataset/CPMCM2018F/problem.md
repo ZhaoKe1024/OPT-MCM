@@ -1,158 +1,157 @@
-## Evaluation Method of the Impact of a New Satellite Concourse on Transfer Passengers at an Airport
+## 机场新增卫星厅对中转旅客影响的评估方法
 
-## I. Background
+## 一．背景介绍
 
-Due to the rapid development of the tourism industry, the passenger flow at the existing Terminal T of a certain airline at a certain airport has reached saturation. To cope with future development, a new Satellite Concourse S is now being added. However, although the introduction of the Satellite Concourse S can alleviate the pressure of insufficient boarding gates at the original terminal, it obviously has a certain negative impact on the flight connections of transfer passengers. This problem requires participants to establish a mathematical model, optimize gate assignment, analyze the transfer tension of transfer passengers, and provide a reference for the adjustment of airline flight schedules.
+由于旅行业的快速发展，某航空公司在某机场的现有航站楼 T 的旅客流量已达饱和状态，为了应对未来的发展，现正增设卫星厅 S。但引入卫星厅后，虽然可以缓解原有航站楼登机口不足的压力，对中转旅客的航班衔接显然具有一定的负面影响。本题希望参赛选手建立数学模型，优化分配登机口，分析中转旅客的换乘紧张程度，为航空公司航班规划的调整提供参考依据。
 
-An aircraft's parking at an airport gate (boarding gate) is usually identified by a pair of flights (arrival flight and departure flight, also called a "turnaround"). Flight-gate assignment is to assign such flight pairs to appropriate gates. Transfer passengers are passengers who transfer from an arrival flight to a departure flight operated by the same or a different aircraft.
+飞机在机场廊桥（登机口）的一次停靠通常由一对航班（到达航班和出发航班，也叫“转场”）来标识。航班-登机口分配就是把这样的航班对分配到合适的登机口。所谓的中转旅客就是从到达航班换乘到由同一架或不同架飞机执行的出发航班的旅客。
 
-The original "Schematic Diagram of Flights and Their Parking" has been transcribed into a textual description, see "Figure 1: Schematic Diagram of Flights and Their Parking" in [figure_descriptions.md](figure_descriptions.md).
+原“航班及其停靠示意图”已转写为文字说明，见 [figure_descriptions.md](figure_descriptions.md) 中“图 1：航班及其停靠示意图”。
 
-The pure flight-gate optimization assignment problem has been well solved [1], and Sabre Airline Solutions® has very mature products to meet the needs of airlines and airport ground handling companies. However, considering minimizing passenger walking time while optimizing gate assignment is limited in academic research, and products on the market generally do not have this function.
+单纯的航班-登机口的优化分配问题已经被很好地解决[1]，Sabre Airline Solutions® 有非常成熟的产品满足航空公司和机场地勤服务公司的需求。但在优化分配登机口的同时考虑最小化旅客行走时间，学界研究有限，市场上产品一般也不具备此一功能。
 
-Note: This problem is based on data from China Eastern Airlines and Shanghai Pudong International Airport, but the data has been appropriately modified.
+注：本赛题取材于中国东方航空公司和上海浦东国际机场，但对数据进行了适当修改。
 
-## II. Problem Description
+## 二．问题描述
 
-1. **Airport Layout**: The layout of Terminal T and Satellite Concourse S is shown in the figure below. T has the complete functions of an international airport terminal, including departure, arrival, immigration, and waiting. Satellite Concourse S is an extension of Terminal T, can be used for waiting, but has no immigration functions. For ease of description, we collectively refer to Terminal T and Satellite Concourse S as "terminal halls".
+1．机场布局：航站楼 T 和卫星厅 S 的布局设计如下图所示。T 具有完整的国际机场航站功能，包括出发、到达、出入境和候机。卫星厅 S 是航站楼 T 的延伸，可以候机，没有出入境功能。为叙述方便起见，我们统称航站楼 T 和卫星厅 S 为终端厅。
 
-There is a rapid transit line between T and S, which can quickly transport domestic and international passengers. It is assumed that passengers do not need to wait and can depart at any time, with a one-way trip taking 8 minutes.
+T 和 S 之间有捷运线相通，可以快速往来运送国内、国际旅客。假定旅客无需等待，随时可以发车，单程一次需要 8 分钟。
 
-Terminal T has 28 gates, and Satellite Concourse S has 41 gates. Their configuration is provided in the data section.
+航站楼 T 有 28 个登机口，卫星厅 S 有 41 个登机口。其配置见数据部分。
 
-The original "Schematic Diagram of Satellite Concourse S Relative to Terminal T" has been transcribed into a textual description, see "Figure 2: Schematic Diagram of Satellite Concourse S Relative to Terminal T" in [figure_descriptions.md](figure_descriptions.md).
+原“卫星厅 S 相对于航站楼 T 示意图”已转写为文字说明，见 [figure_descriptions.md](figure_descriptions.md) 中“图 2：卫星厅 S 相对于航站楼 T 的示意图”。
 
-2. **Gate Assignment**: Gates are fixed positions equipped with corresponding facilities to facilitate various technical operations when aircraft park. The assignment of flights to gates must consider the following rules:
+2．登机口分配：登机口属于固定机位，配置有相应的设备，方便飞机停靠时的各种技术操作。航班-登机口的分配需要考虑如下规则：
 
-   a) All gates of T and S are planned and assigned as a whole;
+a) T 和 S 的所有登机口统筹规划分配；
 
-   b) The functional attributes of each gate, such as domestic/international, arrival/departure, wide-body/narrow-body, are given in advance and cannot be changed. The specific configuration is detailed in the data section. Flights in the aircraft turnaround plan (see data section) can only be assigned to gates with matching attributes;
+b) 每个登机口的国内/国际、到达/出发、宽体机/ 窄体机等功能属性事先给定，不能改变，具体配置详见数据部分。飞机转场计划（见数据部分）里的航班只能分配到与之属性相吻合的登机口；
 
-   c) The arrival and departure flights of each aircraft turnaround must be assigned to the same gate and cannot be moved elsewhere in between;
+c) 每架飞机转场的到达和出发两个航班必须分配在同一登机口进行，其间不能挪移别处；
 
-   d) The time interval between two aircraft assigned to the same gate must be at least 45 minutes;
+d) 分配在同一登机口的两飞机之间的空挡间隔时间必须大于等于 45 分钟；
 
-   e) The airport also has simple temporary stands for aircraft that cannot be assigned to fixed gates. It is assumed that the number of temporary stands is unlimited.
+e) 机场另有简易临时机位，供分配不到固定登机口的飞机停靠。假定临时机位数量无限制。
 
-   Note: The wide-body and narrow-body aircraft models used in the data are:
-   - Wide-body: 332, 333, 33E, 33H, 33L, 773
-   - Narrow-body: 319, 320, 321, 323, 325, 738, 73A, 73E, 73H, 73L
+注：本题数据中使用到的宽窄飞机型号分别有：
 
-3. **Passenger Flow**: Passenger flow can be categorized into originating passengers, terminating passengers, and transfer passengers. However, since the new Satellite Concourse S has little impact on originating and terminating passengers, they are not within the scope of this problem. The process for transfer passengers from the arrival of the previous flight to the departure of the next flight is combined into 16 different scenarios based on domestic (D) and international (I), Terminal (T), and Satellite Concourse (S). The minimum process times and number of rapid transit rides for these scenarios have been transcribed into a structured data file [transfer_scenarios.csv](transfer_scenarios.csv). In this file, `min_process_minutes` represents the minimum process time (in minutes), and `tram_rides` represents the number of rapid transit rides. The rapid transit time and passenger walking time are not included in the minimum process time.
+宽体机（Wide-body）：332, 333, 33E, 33H, 33L, 773
 
-   Example: A passenger arrives at Satellite Concourse S on an international flight and then transfers to a domestic flight departing from Satellite Concourse S. The minimum process time is 45 minutes, and the passenger needs to take the rapid transit twice (because they need to go to Terminal T for immigration procedures). This corresponds to the record in `transfer_scenarios.csv` where `arrival_type=I`, `arrival_terminal=S`, `departure_type=D`, `departure_terminal=S`.
+• 窄体机（Narrow-body）：319, 320, 321, 323, 325, 738, 73A, 73E, 73H, 73L。
 
-## III. Problem Statement
+3．旅客流程：旅客流程可以按始发旅客、终到旅客和中转旅客分类规范。但由于新建卫星厅对始发旅客和终到旅客影响甚微，故不在本赛题研究范围内。中转旅客从前一航班的到达至后一航班的出发之间的流程，按国内（D）和国际（I）、航站楼（T）和卫星厅（S）组合成 16 种不同的场景。这些场景的最短流程时间和捷运乘坐次数已转写为结构化数据文件 [transfer_scenarios.csv](transfer_scenarios.csv)。其中 `min_process_minutes` 表示最短流程时间（分钟），`tram_rides` 表示捷运乘坐次数。捷运时间和旅客行走时间不计入最短流程时间。
 
-To evaluate a system, one must first understand how it operates. The actual flight-gate assignment scheduling plan may be influenced by various constraints, but for evaluation purposes, we can assume it is an optimization plan under certain constraints. That is, this problem requires the establishment of mathematical optimization models for the flight-gate assignment problem under the following three scenarios, and to perform data evaluation and analysis by solving these models. Due to the limited time of the competition, all modeling and data analysis in this problem are for the situation where Terminal T and Satellite Concourse S are used simultaneously.
+例：某旅客乘坐国际航班到达卫星厅 S，然后换乘国内航班从卫星厅 S 登机，其最短流程时间是 45 分钟，需乘坐捷运 2 次（因为需要去航站楼 T 办理入境手续）。对应 `transfer_scenarios.csv` 中 `arrival_type=I`、`arrival_terminal=S`、`departure_type=D`、`departure_terminal=S` 的记录。
 
-**Problem 1**: This problem only considers flight-gate assignment. As the first step in analyzing the impact of a new satellite concourse on flights, a mathematical optimization model should first be established to assign as many flights as possible to suitable gates, and on this basis, minimize the number of gates used. This problem does not need to consider the transfer of transfer passengers, but the established mathematical model must be programmed to find the optimal solution.
+## 三．赛题
 
-**Problem 2**: Consider the minimum process time for transfer passengers. This problem adds the factor of passenger transfer on the basis of Problem 1, requiring the minimization of the overall minimum process time for transfer passengers, and on this basis, minimize the number of gates used. This problem does not consider passenger rapid transit and walking time, but also requires programming to find the optimal solution.
+评估一个系统必须首先掌握该系统如何运行。真实的航班-登机口分配调度方案可能受到各种制约因素的影响，但作为评估，我们可以不妨假设其是在一定约束条件下的优化方案。也就是说，本赛题要求就以下三种情形对航班-登机口分配问题建立数学优化模型，并通过求解这些模型，进行数据评估分析。由于比赛时间有限，本赛题的所有建模和数据分析都是针对航站楼 T 和卫星厅 S同时使用的情形。
 
-**Problem 3**: Consider the transfer time for transfer passengers. As mentioned earlier, the greatest impact of the new satellite concourse on flights is the possible extension of transfer time for transfer passengers. Therefore, the mathematical model ultimately needs to minimize the overall tension of transfer passengers, and on this basis, minimize the number of gates used. This problem can be refined based on Problem 2 by introducing transfer connection variables and taking the transfer tension of transfer passengers as the primary factor in the objective function. Like the previous two problems, this problem also requires programming the established mathematical model to find the optimal solution. The definition of transfer tension:
+问题一：本题只考虑航班-登机口分配。作为分析新建卫星厅对航班影响问题的第一步，首先要建立数学优化模型，尽可能多地分配航班到合适的登机口，并且在此基础上最小化被使用登机口的数量。本问题不需要考虑中转旅客的换乘，但要求把建立的数学模型进行编程，求最优解。
+
+问题二：考虑中转旅客最短流程时间。本问题是在问题一的基础上加入旅客换乘因素，要求最小化中转旅客的总体最短流程时间，并且在此基础上最小化被使用登机口的数量。本题不考虑旅客乘坐捷运和步行时间，但也要求编程并求最优解。
+
+问题三：考虑中转旅客的换乘时间。如前所述，新建卫星厅对航班的最大影响是中转旅客换乘时间的可能延长。因此，数学模型最终需要考虑换乘旅客总体紧张度的最小化，并且在此基础上最小化被使用登机口的数量。本问题可以在问题二的基础上细化，引入旅客换乘连接变量，并把中转旅客的换乘紧张度作为目标函数的首要因素。和前面两个问题一样，本问题也要求把建立的数学模型进行编程，并求最优解。换乘紧张度定义：
+
 $$
-\begin{aligned}
-\text{Transfer Tension} &= \frac{\text{Passenger Transfer Time}}{\text{Flight Connection Time}} \\
-\text{Passenger Transfer Time} &= \text{Minimum Process Time} + \text{Rapid Transit Time} + \text{Walking Time} \\
-\text{Flight Connection Time} &= \text{Departure Time of Later Flight} - \text{Arrival Time of Earlier Flight}
-\end{aligned}
+\begin{array}{l} \text {换乘紧张度} = \frac {\text {旅客换乘时间}}{\text {航班连接时间}} \\ \text {旅客换乘时间} = \text {最短流程时间} + \text {捷运时间} + \text {行走时间} \\ \text {航班连接时间} = \text {后一航班出发时间} - \text {前一航班到达时间} \\ \end{array}
 $$
 
-Where the walking time has been transcribed into a structured data file [walking_times.csv](walking_times.csv) (unit: minutes; rapid transit time needs to be calculated separately). This file uses three columns: `from_area`, `to_area`, `walking_minutes`. The original table is a symmetric matrix, so the file retains only one record for each pair of areas; queries can be treated as undirected area pairs.
+其中，行走时间已转写为结构化数据文件 [walking_times.csv](walking_times.csv)（单位：分钟，捷运乘坐时间需另行计算）。该文件使用三列表示：`from_area`、`to_area`、`walking_minutes`。原表是对称矩阵，因此文件只保留每一对区域的一份记录；查询时可按无向区域对处理。
 
-## IV. Submission Requirements
+## 四．提交结果要求：
 
-Participants must submit a paper report in the specified format according to competition rules. In addition, this problem has the following requirements:
+参赛选手必须按比赛规则提交规定格式的论文报告。此外，本赛题还有如下要求：
 
-### 1. Establish a complete mathematical model
+## 1. 要求建立完整的数学模型
 
-   a. If a discrete model is used, the discrete time step can be set to 5 minutes;
-   
-   b. All variables and parameters used in the model must be clearly explained. Variables are generally represented by a single lowercase English letter; parameters can be Greek letters or strings starting with an uppercase English letter, but should be as concise as possible; subscripts should be represented by a single lowercase English letter as much as possible;
-   
-   c. For simplicity and readability, variables may have auxiliary notations such as superscript primes (') and overlines ( ̅);
-   
-   d. All variables, parameters, and notations must be consistent throughout the paper.
+a. 如采用离散模型，离散时间步长 =可设定为 5 分钟；
 
-### 2. Design a solution algorithm based on the model
+b. 模型所用变量和参数都需要解释清楚。变量一般用单个小写英文字母表示；参数可以是希腊字母，也可以是第一个字母大写的英文字符串，但需要尽可能简洁；下标尽可能只用单个小写的英文字母表示；
 
-   a. Before presenting the algorithm, the characteristics of the above mathematical model must first be analyzed, including the scale and structure of the model, the difficulty of solving it, etc.;
-   
-   b. The algorithm must be designed according to the characteristics of the mathematical model. The paper should explain the rationale of the algorithm, including the ease of implementation, complexity estimation, and runtime analysis. If a practical algorithm is used, its idea must be explained;
-   
-   c. The description of the model algorithm must be logically rigorous, clearly structured, and easy to understand.
+c. 为简洁易读易懂起见，变量可以有上撇（’），上横（ ̅）等辅助记号；
 
-### 3. Write a program algorithm and conduct experiments using the given data
+d. 所有变量、参数和记号都必须通篇前后一致。
 
-   a. Programming can be done using high-level languages or scripting languages according to one's expertise, or a combination of multiple methods;
-   
-   b. The program must be modular, goal-oriented in structure, and clearly commented;
-   
-   c. Participants need to provide a general introduction to the program and data structure in the appendix.
+## 2. 根据模型设计一种求解算法
 
-### 4. Perform data analysis on the experimental results. Charts and figures must be designed to be simple and understandable, with clear lines, distinct colors, prominent key points, and appropriate annotations
+a. 给出算法之前，必须先对上述数学模型的特点进行一番分析，包括模型的规模和结构，求解的难易，等等；
 
-   a. Provide the number and proportion of flights successfully assigned to gates, and draw line charts for wide-body and narrow-body aircraft separately;
-   
-   b. Provide the number of gates used in T and S and the average utilization rate of used gates (gate occupancy time ratio), and draw line charts;
-   
-   c. Only for Problems 2 and 3: Provide the number and proportion of passengers with failed transfers;
-   
-   d. Only for Problems 2 and 3: Overall distribution chart of passenger transfer time: proportion of transfer passengers with transfer time within 5 minutes, within 10 minutes, within 15 minutes, ...;
-   
-   e. Only for Problems 2 and 3: Overall distribution chart of passenger transfer tension: proportion of transfer passengers with tension within 0.1, within 0.2, within 0.3, ....
+b. 算法必须针对数学模型的特点设计。论文需要解释算法的合理性，包括算法实现的难易，复杂度估计和运行时间分析。如果采用实用性算法，必须解释算法的思路；
 
-### 5. Participants must also submit the calculation results for the three problems. Three columns can be added to the given aircraft turnaround plan (Excel table), namely "Gate for Problem 1", "Gate for Problem 2", and "Gate for Problem 3", corresponding to the assignments for the three sub-problems. The submitted results must be in CSV format exported from Excel.
+c. 模型算法描述必须逻辑严谨，条理清晰，同时简单易懂。
 
-## V. Input Data Description
+## 3. 编写程序算法，并使用给定数据进行实验
 
-The aircraft turnaround plan and transfer passenger information include data for January 19, 20, and 21, 2018, but this competition only needs to analyze flights and passengers arriving on the 20th or departing on the 20th. For example, if an aircraft arrives on the 19th and departs on the 20th, that aircraft must be considered. In addition, the aircraft turnaround data also includes some records with flights and airports marked as '*'. As long as their arrival or departure time occurs on the 20th, the established mathematical model must consider their gate assignment.
+a. 程序编写可以按自己的专长选用高级语言或脚本语言，或多种方法的组合；
 
-### 1. Aircraft Turnaround Plan (Pucks)
+b. 程序必须模块化，结构要面向目标，注释清晰；
 
-The original Excel worksheet has been exported as [pucks.csv](pucks.csv). This file contains 753 data records and 12 columns, which can be directly used for modeling and filtering. The column names have been standardized as:
+c. 参赛选手需要在附录中大体介绍程序和数据结构。
+
+## 4. 对实验结果进行数据分析。要求图表设计简单易懂，线条清晰，色彩分明，重点突出，标注恰到好处
+
+a. 给出成功分配到登机口的航班数量和比例，按宽、窄体机分别画线状图。
+
+b. 给出 T 和 S 登机口的使用数目和被使用登机口的平均使用率（登机口占用时间比率），要求画线状图。
+
+c. 仅限问题二、三：给出换乘失败旅客数量和比率。
+
+d. 仅限问题二、三：总体旅客换乘时间分布图：换乘时间在 5 分钟以内的中转旅客比率，10 分钟以内的中转旅客比率，15 分钟以内的中转旅客比率，……
+
+e. 仅限问题二、三：总体旅客换乘紧张度分布图：紧张度在 0.1 以内的中转旅客比率，0.2 以内的中转旅客比率，0.3 以内的中转旅客比率，……
+
+## 5. 参赛选手还需提交三个问题的计算结果。可以在给定的飞机转场计划（Excel 表格）里增加三列，分别为“问题一登机口”，“问题二登机口”和“问题三登机口”，对应于三个子问题的分配。提交结果必须是从 Excel 导出的 CSV 格式。
+
+## 五．输入数据说明
+
+飞机转场计划和中转旅客信息包含 2018 年 1 月 19、20、21 三天，但本次竞赛只需要对 20 日到达或 20 日出发的航班和旅客进行分析。例如，某飞机 19 日到达 20 日出发，该飞机必须被考虑。另外，飞机转场数据还包含了一些航班和机场为‘*’的记录，只要它们的到达或出发时间发生在 20 日，所建立的数学模型必须考虑它们的登机口分配。
+
+## 1. 飞机转场计划（Pucks）
+
+原始 Excel 工作表已导出为 [pucks.csv](pucks.csv)。该文件包含 753 条数据记录和 12 列，可直接用于建模与筛选。列名已规范化为：
 
 `puck_id, arrival_date, arrival_time, arrival_flight, arrival_type, aircraft_model, departure_date, departure_time, departure_flight, departure_type, upstream_airport, downstream_airport`
 
-Example record:
+示例记录：
 
 `PK001, 2018-01-19 00:00:00, 10:00:00, NV6294, D, 321, 2018-01-19 00:00:00, 12:40:00, NV3118, I, QFL, NGN`
 
-D: Domestic flight; I: International flight.
+D：Domestic，国内航班；I：International，国际航班。
 
-### 2. Transfer Passenger Information (Tickets)
+2. 中转旅客信息（Tickets）
 
-The original Excel worksheet has been exported as [tickets.csv](tickets.csv). This file contains 4796 data records and 6 columns. The column names have been standardized as:
+原始 Excel 工作表已导出为 [tickets.csv](tickets.csv)。该文件包含 4796 条数据记录和 6 列。列名已规范化为：
 
 `ticket_id, passenger_count, arrival_flight, arrival_date, departure_flight, departure_date`
 
-Example record:
+示例记录：
 
 `T0001, 2, NV677, 2018-01-19 00:00:00, NV3446, 2018-01-19 00:00:00`
 
-Each passenger record number represents a group of traveling companions.
+每个旅客记录号代表一组同行旅客。
 
-### 3. Gate Data (Gates)
+3. 登机口数据（Gates）
 
-The original Excel worksheet has been exported as [gates.csv](gates.csv). This file contains 69 data records and 6 columns. The column names have been standardized as:
+原始 Excel 工作表已导出为 [gates.csv](gates.csv)。该文件包含 69 条数据记录和 6 列。列名已规范化为：
 
 `gate, terminal, area, arrival_type, departure_type, aircraft_body_type`
 
-Example record:
+示例记录：
 
 `T5, T, North, I, "D, I", W`
 
-D: Domestic flights can be parked; I: International flights can be parked
+D：Domestic，可停靠国内航班；I：International，可停靠国际航班
 
-W: Wide-body; N: Narrow-body
+W：Wide-body，宽体机；N：Narrow-body，窄体机
 
-## VI. References
+## 六．参考文献
 
-[1] Hemchand Kochukuttan and Sergey Shebalov, New Gate Planning Optimizer Perfects Gate Assignment Process, Ascend Magazine, https://www.sabreairlinesolutions.com/pdfs/Plan_Ahead.pdf
+【1】Hemchand Kochukuttan and Sergey Shebalov, New Gate Planning Optimizer Perfects Gate Assignment Process, Ascend Magazine, https://www.sabreairlinesolutions.com/pdfs/Plan_Ahead.pdf 
 
-[2] Abdelghani Bouras, Mageed A. Ghaleb, Umar S. Suryahatmaja, and Ahmed M. Salem, The Airport Gate Assignment Problem: A Survey, The Scientific World Journal, Volume 2014, http://dx.doi.org/10.1155/2014/923859
+【2】Abdelghani Bouras, Mageed A. Ghaleb, Umar S. Suryahatmaja, and Ahmed M. Salem, The Airport Gate Assignment Problem: A Survey, The Scientific World Journal, Volume 2014, http://dx.doi.org/10.1155/2014/923859 
 
-[3] Dong Zhang, Diego Klabjan, Optimization for gate re-assignment, Transportation Research Part B: Methodological, Volume 95, January 2017
+【3】Dong Zhang, Diego Klabjan, Optimization for gate re-assignment, Transportation Research Part B: Methodological, Volume 95, January 2017 
 
-[4] Shuo Liu, Wenhua Chen, Jiyin Liu, Optimizing airport gate assignment with operational safety constraints, 2014 20th International Conference on Automation and Computing
+【4】Shuo Liu, Wenhua Chen, Jiyin Liu, Optimizing airport gate assignment with operational safety constraints, 2014 20th International Conference on Automation and Computing 

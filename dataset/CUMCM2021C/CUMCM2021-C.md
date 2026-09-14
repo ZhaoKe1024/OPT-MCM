@@ -1,33 +1,27 @@
-<output>
-# Problem C: Ordering and Transportation of Raw Materials for a Production Enterprise
+# C 题 生产企业原材料的订购与运输
 
-A certain enterprise producing building and decorative panels primarily uses wood fibers and other plant fiber materials as raw materials. These raw materials are generally classified into three types: A, B, and C. The enterprise schedules production over 48 weeks per year and needs to prepare a 24-week raw material ordering and transportation plan in advance. Specifically, based on production capacity requirements, it determines the raw material suppliers (referred to as "suppliers") to order from, and the corresponding weekly raw material order quantities (referred to as "order quantities"). It also determines third-party logistics companies (referred to as "transporters") and entrusts them to transport the suppliers' weekly raw material delivery quantities (referred to as "supply quantities") to the enterprise's warehouse.
+某建筑和装饰板材的生产企业所用原材料主要是木质纤维和其他植物素纤维材料，总体可分为A，B，C三种类型。该企业每年按48周安排生产，需要提前制定24周的原材料订购和转运计划，即根据产能要求确定需要订购的原材料供应商（称为“供应商”）和相应每周的原材料订购数量（称为“订货量”），确定第三方物流公司（称为“转运商”）并委托其将供应商每周的原材料供货数量（称为“供货量”）转运到企业仓库。
 
-The enterprise's weekly production capacity is 28,200 cubic meters. Each cubic meter of product consumes 0.6 cubic meters of Type A raw material, or 0.66 cubic meters of Type B raw material, or 0.72 cubic meters of Type C raw material. Due to the special nature of raw materials, suppliers cannot guarantee strict adherence to the order quantity; the actual supply quantity may be more or less than the order quantity. To ensure normal production needs, the enterprise strives to maintain an inventory of raw materials sufficient for at least two weeks of production. Therefore, the enterprise always purchases all raw materials actually provided by suppliers.
+该企业每周的产能为2.82万立方米，每立方米产品需消耗A类原材料0.6立方米，或B类原材料0.66立方米，或C类原材料0.72立方米。由于原材料的特殊性，供应商不能保证严格按订货量供货，实际供货量可能多于或少于订货量。为了保证正常生产的需要，该企业要尽可能保持不少于满足两周生产需求的原材料库存量，为此该企业对供应商实际提供的原材料总是全部收购。
 
-During the actual transportation process, raw materials incur a certain loss (the percentage of loss relative to the supply quantity is called the "loss rate"). The actual quantity of raw materials delivered to the enterprise's warehouse by the transporter is called the "received quantity." Each transporter has a transportation capacity of 6,000 cubic meters per week. Under normal circumstances, the raw materials supplied by a supplier in one week should be transported by a single transporter as much as possible.
+在实际转运过程中，原材料会有一定的损耗（损耗量占供货量的百分比称为“损耗率”），转运商实际运送到企业仓库的原材料数量称为“接收量”。每家转运商的运输能力为6000立方米/周。通常情况下，一家供应商每周供应的原材料尽量由一家转运商运输。
 
-The procurement cost of raw materials directly affects the enterprise's production efficiency. In practice, the unit purchase prices of Type A and Type B raw materials are 20% and 10% higher than that of Type C raw materials, respectively. The unit costs of transportation and storage are the same for all three types of raw materials.
+原材料的采购成本直接影响到企业的生产效益，实际中A类和B类原材料的采购单价分别比C类原材料高  $20\%$  和  $10\%$  。三类原材料运输和储存的单位费用相同。
 
-Attachment 1 provides data on the order quantities and supply quantities of 402 raw material suppliers for the enterprise over the past five years. Attachment 2 provides data on the transportation loss rates of 8 transporters. Based on the actual situation, your team is required to conduct an in-depth analysis of the relevant data and study the following problems:
+附件1给出了该企业近5年402家原材料供应商的订货量和供货量数据。附件2给出了8家转运商的运输损耗率数据。请你们团队结合实际情况，对相关数据进行深入分析，研究下列问题：
 
-1. Based on Attachment 1, quantitatively analyze the supply characteristics of the 402 suppliers, establish a mathematical model that reflects their importance in ensuring production, and determine the 50 most important suppliers. List the results in the paper.
+1. 根据附件 1，对 402 家供应商的供货特征进行量化分析，建立反映保障企业生产重要性的数学模型，在此基础上确定 50 家最重要的供应商，并在论文中列表给出结果。  
+2. 参考问题 1，该企业应至少选择多少家供应商供应原材料才可能满足生产的需求？针对这些供应商，为该企业制定未来 24 周每周最经济的原材料订购方案，并据此制定损耗最少的转运方案。试对订购方案和转运方案的实施效果进行分析。  
+3. 该企业为了压缩生产成本，现计划尽量多地采购A类和尽量少地采购C类原材料，以减少转运及仓储的成本，同时希望转运商的转运损耗率尽量少。请制定新的订购方案及转运方案，并分析方案的实施效果。  
+4. 该企业通过技术改造已具备了提高产能的潜力。根据现有原材料的供应商和转运商的实际情况，确定该企业每周的产能可以提高多少，并给出未来24周的订购和转运方案。
 
-2. With reference to Problem 1, what is the minimum number of suppliers the enterprise should select to meet production needs? For these selected suppliers, formulate the most economical weekly raw material ordering plan for the next 24 weeks, and based on that, develop a transportation plan that minimizes losses. Analyze the implementation effects of the ordering plan and the transportation plan.
+注：请将问题2、问题3和问题4订购方案的数值结果填入附件A，转运方案的数值结果填入附件B，并作为支撑材料（勿改变文件名）随论文一起提交。
 
-3. To reduce production costs, the enterprise plans to purchase as much Type A raw material as possible and as little Type C raw material as possible, to reduce transportation and warehousing costs. At the same time, it hopes to minimize the transportation loss rate of transporters. Develop a new ordering plan and transportation plan, and analyze the implementation effects.
+# 附件1的数据说明
 
-4. The enterprise has the potential to increase production capacity through technical improvements. Based on the current actual situation of raw material suppliers and transporters, determine how much the enterprise's weekly production capacity can be increased, and provide the ordering and transportation plans for the next 24 weeks.
+(1) 企业的订货量：第一列为供应商的名称；第二列为供应商供应原材料的类别；第三列及以后共240列为企业向各供应商每周的订货量（单位：立方米）；数值“0”表示相应的周（所在列）没有向供应商（所在行）订货。  
+(2)供应商的供货量：第一列为供应商的名称；第二列为供应商供应原材料的类别；第三列及以后共240列为各供应商每周的供货量（单位：立方米）；数值“0”表示相应的周（所在列）供应商（所在行）没有供货。
 
-Note: Fill in the numerical results of the ordering plans for Problems 2, 3, and 4 into Attachment A, and the numerical results of the transportation plans into Attachment B. Submit these as supporting materials (do not change the file names) along with the paper.
+# 附件2的数据说明
 
-# Data Description for Attachment 1
-
-(1) Enterprise order quantities: The first column is the supplier name; the second column is the type of raw material supplied by the supplier; the third column and onward, for a total of 240 columns, are the weekly order quantities (unit: cubic meters) placed by the enterprise to each supplier. A value of "0" indicates that no order was placed with the supplier (in that row) for the corresponding week (in that column).
-
-(2) Supplier supply quantities: The first column is the supplier name; the second column is the type of raw material supplied by the supplier; the third column and onward, for a total of 240 columns, are the weekly supply quantities (unit: cubic meters) from each supplier. A value of "0" indicates that the supplier (in that row) did not supply in the corresponding week (in that column).
-
-# Data Description for Attachment 2
-
-The first column is the transporter name; the second column and onward, for a total of 240 columns, are the weekly transportation loss rates (%) for each transporter, i.e., loss rate = (supply quantity - received quantity) / supply quantity × 100%; a value of "0" indicates no transportation.
-</output>
+第一列为转运商的名称；第二列及以后共240列为每周各转运商的运输损耗率  $(\%)$  即损耗率  $= \frac{\text{供货量} - \text{接收量}}{\text{供货量}} \times 100\%$  ；数值“0”表示没有运送。

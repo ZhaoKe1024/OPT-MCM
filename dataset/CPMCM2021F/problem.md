@@ -1,220 +1,237 @@
-# Airline Crew Optimization Scheduling Problem
+# 航空公司机组优化排班问题
 
-## 1. Background
+# 一、背景介绍
 
-As is well known, a civil aviation flight can only take off under specific conditions, including national laws and regulations, international conventions, government administrative regulations, and the company's own policies and interests. Union organizations in some countries also impose rules regarding crew welfare preferences. All these conditions are among the most important factors for ensuring flight safety and passenger service quality.
+众所周知，一趟民航航班必须在满足特定的条件下才能起飞，这些条件包括国家法律法规，国际公约，政府的行政条例，和公司自身的政策利益，一些国家的工会组织还会对机组人员的福利偏好有规章约束。所有这些条件都是对保证飞航安全和旅客服务质量最重要的因素之一。
 
-The broad definition of crew includes pilots (or Flight Deck), cabin crew, and air marshals. The so-called crew scheduling problem involves constructing crew schedules for a specific period, including when and where each crew member performs which tasks on which flights. For an airline with 100 aircraft, the number of crew members can reach 5,000 to 7,000. A high-quality crew flight task plan not only saves operational costs for the airline but also reasonably considers work-life balance, crew preference, teaming, training, recency, and vacation leave, among other factors. Since these three types of crew are not interchangeable, the crew scheduling problem is generally solved separately for each type. Additionally, pilots of different aircraft types are usually not interchangeable, so the pilot scheduling problem is also typically solved separately for different aircraft types.
+广义的机组人员包括飞行员（Pilot，或 Flight Deck），乘务员（Cabin Crew）和空警（Air Marshal）。所谓机组排班问题，就是构造特定时间段的机组日程安排，包括每个机组人员在何时何地及哪个航班执行何种任务。一家100架飞机的航空公司，机组人员可以达到 5000-7000 之多。一个高质量的机组航班任务计划，不仅能给航空公司的运营节约成本，还能合理地考虑劳逸平衡（Work-life Balance），机组偏好（CrewPreference），组员同行（Teaming），培训（Training），时近性（Recency）和休假（Vacation Leave）等等。因为这三类机组人员不能互相通用，所以机组排班问题一般都是对他们分别求解。另外，不同机型之间的飞行员一般也不能通用，所以飞行员排班问题通常也是对不同机型分别求解。
 
-The information in Figure 1 has been transcribed as text descriptions and no longer relies on the original image. See [figure_descriptions.md](figure_descriptions.md) for "Figure 1: Schematic diagram of the crew scheduling problem."
+图 1 的信息已转写为文字说明，不再依赖原始图片。对应说明见 [figure_descriptions.md](figure_descriptions.md) 的“图 1 机组排班问题示意图”。
 
-The crew scheduling problem is one of the earliest classic applications of operations research. Over the past ~60 years of development, although it still has shortcomings in computational speed and application complexity, relatively mature and even universal solutions have been developed. These solutions decompose the crew scheduling problem into two sub-problems: the generation of pairings, which primarily aims to meet regulations and save costs, and the assignment of pairings, which primarily aims for fairness and reasonableness. The corresponding optimization problems are called Pairing Optimization (PO) and Roster Optimization (RO). Both problems are solved by establishing a network flow model and then using column generation. Column generation easily handles various complex constraints, the optimization model is relatively simple, and it has significant advantages in computational performance and is very effective for solving assignment problems, although the quality of the algorithm also depends on the sub-problems and local processing methods of the algorithm components.
+机组排班问题是运筹学应用的最早典范之一，经过过去 ~60年的发展，虽然在计算速度和应用复杂度方面还不尽满意，但已经形成了比较成熟甚至通用的解决方案，该解决方案把机组排班问题分解成两个子问题求解：以满足规范和节约成本为主要目的任务环生成，和以满足公平合理为主要目的任务环分配，它们相对应的优化问题叫 PairingOptimization（PO）和 Roster Optimization（RO）。该两问题的解决，都是通过建立网络流模型（Network Flow）然后列生成法（Column Generation）求解。列生成法易于处理各种复杂的约束条件，优化模型比较简单，在计算性能上有很大的优势，对解决分配问题非常有效，虽然算法效果的好坏也取决于子问题及算法部件的局部处理方法。
 
-On the other hand, the two-stage sub-problem solution method also has its obvious drawbacks. For example, in actual scheduling, a manual pre-scheduling function is needed; a crew member might take a designated flight to a location but the return trip is arranged by the system. The two-stage solution cannot handle such incomplete pairing problems well. Moreover, theoretically, the two-stage solution reduces the optimization space, and the so-called optimal solution is actually a suboptimal solution. At the same time, for column generation, various regulatory constraint parameters are mainly considered during the column generation process; the optimization model itself lacks explicit expression of these constraint parameters, and common parameter sensitivity analysis methods cannot be applied, making it difficult to guide the formulation of business rules.
+但另一方面，两阶段子问题求解法也有其明显的缺陷。比如实际排班过程中需要具备人工预排班功能，一个机组人员可能会乘坐指定航班到某地但回程却由系统安排。两阶段解法不能很好地处理这样的不完整任务环问题。而且理论上，两阶段解法缩小了优化空间，所谓的最优解其实是次优解。同时，对列生成法而言，各种规章约束参数主要是在列生成过程中考虑，优化模型本身缺乏这些约束参数的显性表达，通常的参数敏感性分析手段不能采用，因而难以对业务规则的制订起到指导作用。
 
-The purpose of this problem is to establish a linear optimization model that clearly expresses constraints such as flight time, duty time, and rest time, and directly assigns flights to crew members.
+本题的宗旨是建立线性优化模型，明确表达飞行时间、执勤时间、休息时间等约束，把航班直接分配给机组人员。
 
-It should be noted that the actual crew scheduling problem involves very complex considerations. This problem abstracts and merges core concepts, removing non-core trivial concepts and constraints while retaining the core complexity. At the same time, various academic literature on crew scheduling problems can only serve as background information for the industry. If contestants insist on referring to models and algorithms from the literature, please list the steps in detail.
+需要指出的是，实际应用的机组排班问题考虑因素非常繁杂。本题通过抽象合并，剔除非核心的琐碎概念和约束，但保留问题的核心复杂度。同时，学术界关于机组排班问题的各种文献只能作为对业界背景知识的了解。如果参赛者坚持参照文献中的模型及算法，敬请详列步骤。
 
-Note: Sabre was the first company in the world to use computer algorithms to solve large-scale crew scheduling problems, which were used at American Airlines. It was also the first to introduce augmentation and down-ranking functions for long-haul segments in pairing solutions, which were effectively used at Singapore Airlines. Air China has also been using Sabre's Aircrews crew scheduling and management system to this day.
+注：Sabre公司是全球第一次采用计算机算法求解大型机组排班问题并在AmericanAirline得以使用，也是全球第一家在任务环求解方案中对远程航段（Long Haul）引入机组增强（Augmentation）和降阶（Down Ranking）功能，并在 Singapore Airline 得到有效使用。中国国际航空公司（Air China）至今也一直在使用着Sabre的机组排班和管理系统 Aircrews。
 
-## 2. Problem Description
+# 二、问题描述
 
-Airline operations management is very complex, involving many processes that cycle through long-term, medium-term, and short-term phases. The crew scheduling problem assumes that the flight planning phase has been completed, the aircraft assignment is finalized, the requirements for crew numbers and qualifications are clear, and the available crew members are determined. The description of the crew optimization scheduling problem is presented through the following concepts.
+航空公司的运营管理非常复杂，很多过程需要经过长期-中期-短期等多层次的往复循环。机组排班问题假设航班规划阶段已经完成，机型分配已经结束，对机组人员数量及资格的需求已经明确，而且可用机组人员也已经确定。机组优化排班问题的描述通过以下概念的介绍展开。
 
-Time: Airline operations span both time and space. In this problem, time is expressed in terms of year, month, day, hour, and minute; precision below seconds is ignored. All times are defined based on a single designated time zone (e.g., Beijing time zone). The time division between consecutive days is midnight of the designated time zone.
+时间：航空公司的运营是跨时空的。本题时间的表达由年月日时分组成，秒以下的精度不计。所有时间均按单一指定时区定义（比如北京时区），相邻两天的时间分割点是给定时区的半夜零点。
 
-Airport: The departure and arrival of flights, as well as the departure and arrival of crew members, are all based on airports. Airport identifiers generally follow the IATA standard. For example, Beijing Capital Airport is PEK, and Shanghai Pudong International Airport is PVG.
+机场：航班的起飞和到达，及机组人员的出发和到达，都是以机场为节点。机场的标识一般按照国际民航组织IATA标准。比如北京首都机场PEK，上海浦东国际机场PVG。
 
-Crew: The description in this problem is only for pilots but is fully applicable to cabin crew and air marshals. Modern civil aircraft operation typically requires two types of qualified pilots: Captain (also called Pilot-in-Command or Captain) and First Officer (also called Co-pilot or First Officer).
+机组人员（Crew）：本题的描述只针对飞行员，但对乘务员和乘警完全适用。现代民航飞机的驾驶通常需要两种资格的飞行员：正机长（也叫机长或正驾驶，Captain）和副机长（也叫副驾驶，First Officer）。
 
-1. Each crew member has a fixed base, expressed by the airport where they are based.
+1. 每个机组人员都有一个固定的基地，用所在地机场表达。
 
-2. Each crew member has one and only one primary qualification but may also have other substitute qualifications. Crew scheduling prioritizes primary qualifications, but when primary qualifications are insufficient, substitute qualifications can be used. In this problem, it is assumed that pilots qualified as Captains have Captain as their primary qualification; otherwise, the primary qualification is First Officer. Some Captains can substitute as First Officers to perform flight tasks. Tasks performed by crew members under either primary or substitute qualifications are called flight tasks.
+2. 每个机组人员都具有一个且仅有一个主要资格，但也可以具备其它的替补资格。机组排班优先安排主要资格，但当主要资格不足时，可以安排替补资格。本题假定具备正机长资格的飞行员其主要资格是正机长，否则其主要资格是副机长。部分正机长可以替补副机长执行飞行任务。机组人员按主要资格或替补资格执行的任务都叫飞行任务。
 
-3. In addition to performing flight tasks, crew members can also perform deadhead tasks. Deadhead tasks refer to crew members traveling as passengers on regular flights from one airport to another to perform flight tasks. Note: The number of deadhead crew members is usually limited.
+3. 机组人员除了执行飞行任务外，还可以执行乘机（Deadhead）任务。乘机任务是指机组人员乘坐正常航班从一机场摆渡到另一机场去执行飞行任务。注：乘机人数一般会有限制。
 
-Flight: Refers to one takeoff and landing of an aircraft. In this problem, it is assumed that each flight is unique, although in practice flight numbers may repeat by day or week. Note: When applied to crew scheduling, a flight is also called a leg or sector.
+航班（Flight）：指飞机的一次起飞和降落。本题假定每个航班都是唯一的，虽然实际情况下的航班号可能按天或星期重复。注：当航班应用于机组人员排班时也叫航段（英文 Leg 或 Sector）。
 
-1. Each flight has given departure date, time, and arrival date, time.
+1. 每个航班都有给定的起飞日期、时间，和到达日期、时间。
 
-2. Each flight has given departure and arrival airports.
+2. 每个航班都有给定的起飞和到达机场。
 
-3. Each flight has a given minimum crew qualification composition, described in the format C<number> F<number>, where C<number> is the number of captains and F<number> is the number of first officers. A flight can only take off if the minimum crew qualification composition is met. Note: This problem assumes only one aircraft type and one composition; actual situations may differ.
+3. 每个航班都有给定的最低机组资格配置（Composition），用格式C<数> F<数> 描述，其中C<数>为正机长数，F<数>为副机长数。一个航班只有满足了最低机组资格配置才能起飞。注：本题假定只有一种机型一种配置，实际情况可以有所不同。
 
-The information in Figure 2 has been transcribed as text descriptions and no longer relies on the original image. See [figure_descriptions.md](figure_descriptions.md) for "Figure 2: Example diagram of flight legs and crew assignment flow."
+图 2 的信息已转写为文字说明，不再依赖原始图片。对应说明见 [figure_descriptions.md](figure_descriptions.md) 的“图 2 航段及机组分配流动示例图”。
 
-For example, flight FA121 has crew composition C1F2. After arriving at airport BBB, C1F1 transfers to serve flight FA231, and the remaining C0F1 transfers to serve flight FA232. Flight FA122 has crew composition C1F1, with an additional C1F2 deadheading to the airport.
+比如，航班 FA121 机组配置 C1F2，到达机场 BBB 后，其中 C1F1 转服务 FA231，剩余 C0F1 转服务 FA232。航班 FA122 机组配置 C1F1，另有 C1F2 乘机去机场执勤（Duty）：一次执勤由一连串航段（飞行或乘机）和间隔连接时间组成，相当于一次上班。同一次执勤的航段之间满足如下关系：
 
-Duty: A duty consists of a sequence of legs (flight or deadhead) and connection intervals, equivalent to one work shift. The legs within the same duty must satisfy the following relationships:
+1. 上一趟航段的到达和下一趟航段的出发机场一致。
 
-1. The arrival airport of the previous leg must be the same as the departure airport of the next leg.
+2. 上一趟航段的到达和下一趟航段的出发之间的间隔时间必须满足最短连接时间约束。
 
-2. The connection time between the arrival of the previous leg and the departure of the next leg must satisfy the minimum connection time constraint.
+3. 同一次执勤里的每个航段必须在同一天起飞，但到达时间不受此限制。按起飞时间，我们说这次执勤属于那一天。
 
-3. Each leg in the same duty must depart on the same day, but arrival time is not subject to this restriction. Based on departure time, we say the duty belongs to that day.
+航段之间的连接时间计入执勤时间，但不计入飞行时间。执勤起始时间从当天所执行的第一趟航班的起飞时间算起，结束时间按最后一趟航班的到达时间计算。因此，执勤结束时间可以不和该执勤开始时间在同一天。
 
-The connection time between legs is counted as duty time but not as flight time. The start time of a duty is calculated from the departure time of the first flight performed that day, and the end time is calculated based on the arrival time of the last flight. Therefore, the end time of a duty may not be on the same day as its start time.
+图 3 的信息已转写为文字说明，不再依赖原始图片。对应说明见 [figure_descriptions.md](figure_descriptions.md) 的“图 3 执勤示例”。
 
-The information in Figure 3 has been transcribed as text descriptions and no longer relies on the original image. See [figure_descriptions.md](figure_descriptions.md) for "Figure 3: Example of a duty."
+任务环（Pairing）：任务环由一连串的执勤和休息时间组成，从自己的基地出发并最终回到自己的基地，相当于一次出差。属于同一任务环的执勤之间满足如下关系：
 
-Pairing: A pairing consists of a sequence of duties and rest periods, starting from one's base and eventually returning to one's base, equivalent to a business trip. The duties within the same pairing must satisfy the following relationships:
+1. 上一次执勤的结束机场必须和下一次执勤的起始机场相一致；
 
-1. The end airport of the previous duty must match the start airport of the next duty;
+2. 两个相邻执勤之间的休息时间必须满足最少休息时间限制，但没有上限；
 
-2. The rest time between two consecutive duties must meet the minimum rest time limit, but there is no upper limit;
+3. 每个任务环里的第一次执勤必须从基地出发，最后一次执勤必须回到基地。
 
-3. The first duty in each pairing must start from the base, and the last duty must return to the base.
+图 4 的信息已转写为文字说明，不再依赖原始图片。对应说明见 [figure_descriptions.md](figure_descriptions.md) 的“图 4 任务环示例”。
 
-The information in Figure 4 has been transcribed as text descriptions and no longer relies on the original image. See [figure_descriptions.md](figure_descriptions.md) for "Figure 4: Example of a pairing."
+排班计划（Roster）及排班周期：每个机组人员在每个排班周期都有一个排班计划，这个计划由一系列的任务环和休假组成，任务环之间满足一定的休假天数。一个排班周期通常是两个星期（双周计划）或者一个月（月计划）。机组人员的排班计划按排班周期编排，每个周期开始前几天完成编排并向机组人员发布。
 
-Roster and Scheduling Period: Each crew member has a roster for each scheduling period, consisting of a series of pairings and vacation days, with certain vacation days between pairings. A scheduling period is typically two weeks (bi-weekly plan) or one month (monthly plan). The crew roster is scheduled by scheduling period, completed a few days before the start of each period and published to crew members.
+图 5 的信息已转写为文字说明，不再依赖原始图片。对应说明见 [figure_descriptions.md](figure_descriptions.md) 的“图 5 机组人员排班计划示例”。
 
-The information in Figure 5 has been transcribed as text descriptions and no longer relies on the original image. See [figure_descriptions.md](figure_descriptions.md) for "Figure 5: Example of a crew roster."
+排班周期之间有严格的时间分割，机组人员在给定排班周期内的最后一个任务环可能跨越这个时间分割点而进入下一个排班周期。为减少模型复杂度，本赛题假定所有机组人员的初始位置和排班周期结束时的终了位置都是在其基地，并把排班周期进行了适当的延展。
 
-Scheduling periods are strictly separated in time. The last pairing of a crew member in a given scheduling period may cross this time division point into the next scheduling period. To reduce model complexity, this problem assumes that all crew members' initial positions and final positions at the end of the scheduling period are at their bases, and the scheduling period has been appropriately extended.
+# 三、赛题
 
-## 3. Problem Statement
+本赛题由三个子问题组成，每个子问题都基于前一个子问题并与之相容。如果概念定义和过程描述与业界有所出入，皆以本赛题为准。凡是本赛题没有提及，均不在考虑之列。本题假定：
 
-This problem consists of three sub-problems, each based on and compatible with the previous one. If concept definitions and process descriptions deviate from industry standards, this problem statement shall prevail. Anything not mentioned in this problem statement is not considered. This problem assumes:
+1. 机组人员之间可以任意组合；
 
-1. Crew members can be combined arbitrarily;
+2. 允许存在因为无法满足最低机组资格配置而不能起飞的航班；
 
-2. It is allowed that some flights cannot take off due to inability to meet the minimum crew qualification composition;
+3. 不满足最低机组资格配置的航班不能配置任何机组人员；
 
-3. Flights that do not meet the minimum crew qualification composition cannot be assigned any crew members;
+4. 机组人员可以乘机摆渡，即实际机组配置可以超过最低配置要求，乘机机组人员的航段时间计入执勤时间，但不计入飞行时间。
 
-4. Crew members can be deadheaded; i.e., the actual crew composition can exceed the minimum requirement. The leg time of deadheaded crew members is counted as duty time but not as flight time.
+子问题1：基本题。要求建立线性规划模型给航班分配机组人员（或者说给机组人员分配航班），依编号次序满足目标
 
-### Sub-problem 1: Basic Problem
-Requires establishing a linear programming model to assign crew members to flights (or assign flights to crew members), satisfying the following objectives in order of priority:
+①. 尽可能多的航班满足机组配置;
 
-① Maximize the number of flights meeting the crew composition;
-④ Minimize the total number of deadhead trips;
-⑦ Minimize the use of substitute qualifications.
+④. 尽可能少的总体乘机次数；
 
-Constraints:
-1. Each crew member starts from their base and eventually returns to the base;
-2. The departure airport of each crew member's next leg must be the same as the arrival airport of the previous leg;
-3. The connection time between two consecutive legs for each crew member must be no less than MinCT minutes.
+⑦. 尽可能少使用替补资格。
 
-This sub-problem requires programming, running with the provided data, and output results as specified in Part 5.
+约束：
 
-### Sub-problem 2: Introduction of Duty Concept
-Assume each crew member has a given duty cost per hour (conceivably hourly wage). In addition to meeting all objectives of Sub-problem 1, this sub-problem must also satisfy the following objectives (in order of priority):
+1. 每个机组人员初始从基地出发并最终回到基地；
 
-② Minimize the total duty cost of crew members;
-⑤ Balance the duty durations among crew members as much as possible.
+2. 每个机组人员的下一航段的起飞机场必须和上一航段的到达机场一致；
 
-Furthermore, on top of the constraints of Sub-problem 1, additional constraints are:
+3. 每个机组人员相邻两个航段之间的连接时间不小于 MinCT分钟。
 
-1. Each crew member can perform at most one duty per day;
-2. The total flight time of each duty must not exceed MaxBlk minutes;
-3. The total duration of each duty must not exceed MaxDP minutes;
-4. The start airport of each crew member's next duty must be the same as the end airport of the previous duty;
-5. The rest time between two consecutive duties for each crew member must be no less than MinRest minutes.
+本子题要求编程，并按所给数据运行，输出结果要求见第五部分。
 
-This sub-problem requires programming, running with the provided data, and output results as specified in Part 5.
+子问题2：引进执勤概念。假定每个机组人员 的每单位小时执勤成本给定（可以设想为小时工资）。本子问题除了需要满足子问题1的所有目标外，还需满足如下目标（依编号次序）
 
-### Sub-problem 3: Roster Construction
-Assume each crew member has a given pairing cost per hour (note: does not include duty cost; can be considered as travel allowance). In addition to meeting all objectives of Sub-problems 1 and 2, this sub-problem must also satisfy the following objectives (in order of priority):
+②. 机组人员的总体执勤成本最低；
 
-③ Minimize the total pairing cost of crew members;
-⑥ Balance the pairing durations among crew members as much as possible.
+⑤. 机组人员之间的执勤时长尽可能平衡。
 
-Furthermore, on top of the constraints of Sub-problems 1 and 2, additional constraints are:
+同时在满足子问题 1 约束的基础上进一步要求：
 
-1. The total pairing duration for each crew member in each scheduling period must not exceed MaxTAFB minutes;
-2. There must be at least MinVacDay days of rest between two consecutive pairings for each crew member;
-3. The number of consecutive duty days for each crew member must not exceed MaxSuccOn days.
+1. 每个机组人员每天至多只能执行一个执勤；
 
-This sub-problem requires programming, running with the provided data, and output results as specified in Part 5.
+2. 每次执勤的飞行时间最多不超过MaxBlk分钟；
 
-## 4. Input Data Description
+3. 每次执勤的时长最多不超过 MaxDP 分钟；
 
-This problem has two sets of test data. Contestants are required to run Set A data first, then Set B data.
+4. 每个机组人员下一执勤的起始机场必须和上一执勤的结束机场一致；
 
-| Data | Number of Bases | Schedule Period Start | Schedule Period End | Number of Flights | Number of Crew | Number of Airports |
-|------|-----------------|----------------------|---------------------|-------------------|----------------|---------------------|
-| Set A | 1              | 2021-08-11          | 2021-08-25         | 206              | 21            | 7                   |
-| Set B | 2              | 2021-08-01          | 2021-08-31         | 13954            | 465           | 39                  |
+5. 每个机组人员的相邻两个执勤之间的休息时间不小于 MinRest分钟。
 
-Note: Some flight arrival times may be on the first day after the schedule period ends.
+本子题要求编程，并按所给数据运行，输出结果要求见第五部分。
 
-Each set of input data consists of three parts. The input parameters are given here; the flight schedule and crew data need to be downloaded separately. Only the format description is provided here.
+子问题3：编制排班计划。假定每个机组人员 的每单位小时任务环成本给定（注：不包括执勤成本，可以设想为出差补贴）。本子问题除了需要满足子问题 1 和 2 的所有目标外，还需满足如下目标（依编号次序）
 
-### 1. Input Parameters:
-- Minimum connection time between legs MinCT = 40 minutes
-- Maximum flight duration per duty MaxBlk = 600 minutes
-- Maximum duty duration MaxDP = 720 minutes
-- Minimum rest time between consecutive duties MinRest = 660 minutes
-- Maximum number of deadheads per flight MaxDH = 5
-- Maximum total pairing duration per crew member per scheduling period MaxTAFB = 14400 minutes
-- Maximum consecutive duty days MaxSuccOn = 4 days
-- Minimum rest days between two consecutive pairings MinVacDay = 2 days
+③. 机组人员的总体任务环成本最低；
 
-### 2. Flight Schedule Data Format
+⑥. 机组人员之间的任务环时长尽可能平衡。
 
-| Flight Number FltNum | Departure Date DptrDate | Departure Time DptrTime | Departure Station DptrStn | Arrival Date ArrvDate | Arrival Time ArrvTime | Arrival Station ArrvStn | Minimum Composition Comp |
-|----------------------|-------------------------|-------------------------|---------------------------|-----------------------|-----------------------|--------------------------|--------------------------|
-| FA865                | 8/14/2021               | 20:00                   | PXB                       | 8/14/2021             | 21:45                 | NKX                      | C1F1                     |
-| FB1100               | 8/18/2019               | 23:10                   | TUK                       | 8/19/2019             | 1:00                  | TGD                      | C1F1                     |
+同时在满足子问题 1 和 2 的约束的基础上进一步要求：
 
-### 3. Crew Information Data Format
+1. 每个机组人员每个排班周期的任务环总时长不超过 MaxTAFB 分钟；
 
-| Employee Number EmpNo | Captain | First Officer | Deadhead Allowed | Base | Duty Cost per Hour (¥) DutyCostPerHr | Pairing Cost per Hour (¥) ParingCostPerHr |
-|-----------------------|---------|---------------|------------------|------|--------------------------------------|-------------------------------------------|
-| A0005                 | Y       | Y             | Y                | NKX  | 640                                  | 20                                        |
-| B0200                 | Y       |               | Y                | TGD  | 680                                  | 20                                        |
-| B0050                 |         | Y             | Y                | HOM  | 600                                  | 20                                        |
+2. 每个机组人员相邻两个任务环之间至少有 MinVacDay 天休息。
 
-## 5. Submission Requirements
+3. 每个机组人员连续执勤天数不超过 MaxSuccOn 天
 
-Contestants must submit their paper report in the required format according to the competition rules. In addition, this problem has the following requirements:
+本子题要求编程，并按所给数据运行，输出结果要求见第五部分。
 
-### 1. Establish a Complete Mathematical Model
-a. All variables and parameters used in the model must be clearly explained. Variables should generally be represented by single lowercase English letters; parameters can be Greek letters or English strings starting with a capital letter, but should be as concise as possible; subscripts should be as simple as possible, preferably using single lowercase English letters. For simplicity and readability, variables may have auxiliary notations such as prime (') or overbar ( ̅ );
-b. All variables, parameters, and notations must be consistent throughout the entire paper.
+# 四、输入数据说明
 
-### 2. Design a Solution Algorithm Based on the Model
-a. The model and algorithm are two independent concepts. The submitted paper must analyze the characteristics of the mathematical model, including its scale and structure, difficulty of solution, etc.;
-b. The algorithm must be designed based on the characteristics of the mathematical model. The paper needs to explain the rationale of the algorithm, including the difficulty of implementation, complexity estimation, and runtime analysis. If a practical algorithm is used, the reasoning must be explained;
-c. The description of the model and algorithm must be logically rigorous, well-structured, and easy to understand.
+本题有两套检测数据，要求参赛者优先运行 A 套数据，然后再 B 套数据。
 
-### 3. Write a Program Algorithm and Conduct Experiments with the Given Data
-a. Programming can be done in a high-level language or scripting language, or a combination of methods, as per the contestant's expertise. The solver can be commercial, open-source, or self-developed, chosen by the contestant according to their situation.
-b. The program must be modular, goal-oriented in structure, and clearly commented;
-c. Contestants need to introduce the program and data structures in the appendix of the report.
+<table><tr><td>数据</td><td>基地数</td><td>计划周期开始</td><td>计划周期结束</td><td>航班数</td><td>机组人数</td><td>机场数</td></tr><tr><td>A 套</td><td>1</td><td>2021-08-11</td><td>2021-08-25</td><td>206</td><td>21</td><td>7</td></tr><tr><td>B 套</td><td>2</td><td>2021-08-01</td><td>2021-08-31</td><td>13954</td><td>465</td><td>39</td></tr></table>
 
-### 4. The Paper Report Must Clearly Include the Following Data. Authors are also welcome to use other chart forms to describe experimental results, but they should be designed to be simple and easy to understand, with clear lines, distinct colors, prominent highlights, and appropriate labeling.
 
-| Result Indicator [Note] | Sub-problem 1 | Sub-problem 2 | Sub-problem 3 |
-|--------------------------|---------------|---------------|---------------|
-| Number of flights not meeting crew composition | Required | Required | Required |
-| Number of flights meeting crew composition | Required | Required | Required |
-| Total number of deadhead trips by crew | Required | Required | Required |
-| Number of times substitute qualification used | Required | Required | Required |
-| Overall crew utilization rate | | Required | Required |
-| Minimum/Average/Maximum flight duration per duty | | Required | Required |
-| Minimum/Average/Maximum duty duration per duty | | Required | Required |
-| Minimum/Average/Maximum number of duty days per crew member | | Required | Required |
-| Distribution of pairings by length (1/2/3/4 days) | | | Required |
-| Total duty cost (10,000 ¥) | | Required | Required |
-| Total pairing cost (10,000 ¥) | | | Required |
-| Program runtime in minutes | Required | Required | Required |
+注：部分航班到达时间可能会在计划周期结束后的第一天。
 
-[Note 1]: Except for "Number of flights not meeting crew composition," all other statistical indicators are for flights that meet the crew composition.
-[Note 2]: Except for "Program runtime in minutes," all other time units are hours, e.g., 4.25.
-[Note 3]: Overall crew utilization rate = Total flight time at minimum composition / Total duty time, where Total flight time at minimum composition = Total duty time - Total connection time - Total deadhead time.
 
-### 5. This Problem Also Requires Submission of the Computational Results from the Program, and the Following Two Text Files:
-a. List flights without crew assignment, ordered by scheduled departure date and time, departure and arrival airports, along with their minimum composition requirements. This result should be exported from an Excel table in CSV format, with data item names simple and easy to understand, submitted under the filename "UncoveredFlights.csv".
-b. For each crew member, by date, and by leg order, list the flight assignments, including flight number, departure date/time/airport, arrival date/time/airport, and task type (Captain, First Officer, Substitute, Deadhead). Vacation days should also be noted if applicable. This result should be exported from an Excel table in CSV format, with data item names simple and easy to understand, submitted under the filename "CrewRosters.csv".
+每套输入数据由三部分组成，除输入参数在这里给出外，航班计划和机组人员数据需要另外下载，这里仅给出格式描述。
 
-## References
+# 1. 输入参数：
 
-1. Xiaodong Luo, Yogesh Dashora, Tina Shaw (2015) Airline Crew Augmentation: Decades of Improvements from Sabre. Interfaces 45(5): 409-424.
+• 航段之间最小连接时间 MinCT = 40 分钟
 
-2. Saeed Saemi, Alireza Rashidi Komijan, Reza Tavakkoli-Moghaddam and Mohammad Fallah, A new mathematical model to cover crew pairing and rostering problems simultaneously, Journal of Engg. Research Vol. 9 No. (2) June 2021 pp. 218-233
+• 一次执勤飞行时长最多不超过 MaxBlk = 600分钟
 
-3. Mohamed Haouari, Farah Zeghal Mansour, Hanif D. Sherali (2019) A New Compact Formulation for the Daily Crew Pairing Problem. Transportation Science 53(3): 811-828
+• 执勤时长最多不超过 MaxDP = 720 分钟
+
+• 相邻执勤之间的休息时间不少于 MinRest = 660 分钟
+
+• 每趟航班最多乘机人数 MaxDH = 5
+
+• 排班周期单个机组人员任务环总时长不超过 MaxTAFB = 14400 分钟
+
+• 连续执勤天数不超过 MaxSuccOn = 4 天
+
+• 相邻两个任务环之间至少有MinVacDay =2天休息
+
+# 2. 航班计划数据格式
+
+<table><tr><td>航班号FltNum</td><td>出发日期DptrDate</td><td>出发时间DptrTime</td><td>出发机场DptrStn</td><td>到达日期ArrvDate</td><td>到达时间ArrvTime</td><td>达到机场ArrvStn</td><td>最低资格配置Comp</td></tr><tr><td>FA865</td><td>8/14/2021</td><td>20:00</td><td>PXB</td><td>8/14/2021</td><td>21:45</td><td>NKX</td><td>C1F1</td></tr><tr><td>FB1100</td><td>8/18/2019</td><td>23:10</td><td>TUK</td><td>8/19/2019</td><td>1:00</td><td>TGD</td><td>C1F1</td></tr></table>
+
+# 3. 机组人员信息数据格式：
+
+<table><tr><td>员工号EmpNo</td><td>正机长Captain</td><td>副机长FirstOfficer</td><td>允许乘机Deadhead</td><td>基地Base</td><td>每单位小时执勤成本(¥)DutyCostPerHr</td><td>每单位小时任务环成本(¥)ParingCostPerHr</td></tr><tr><td>A0005</td><td>Y</td><td>Y</td><td>Y</td><td>NKX</td><td>640</td><td>20</td></tr><tr><td>B0200</td><td>Y</td><td></td><td>Y</td><td>TGD</td><td>680</td><td>20</td></tr><tr><td>B0050</td><td></td><td>Y</td><td>Y</td><td>HOM</td><td>600</td><td>20</td></tr></table>
+
+# 五、提交结果要求
+
+参赛选手必须按比赛规则提交规定格式的论文报告。此外，本赛题还有如下要求：
+
+# 1. 建立完整的数学模型
+
+a. 模型所用变量和参数都需要解释清楚。变量一般用单个小写英文字母表示；参数可以是希腊字母，也可以是第一个字母大写的英文字符串，但需要尽可能简洁；下标尽可能只用单个小写的英文字母表示。为简洁易读易懂起见，变量可以有上撇（’），上横（ ̅ ）等辅助记号；
+
+b. 所有变量、参数和记号都必须通篇前后一致。
+
+# 2. 根据模型设计求解算法
+
+a. 模型和算法是两个独立的概念。提交的论文必须对数学模型的特点进行分析，包括模型的规模和结构，求解的难易，等等；
+
+b. 算法必须针对数学模型的特点设计。论文需要解释算法的合理性，包括算法实现的难易，复杂度估计和运行时间分析。如果采用实用性算法，必须解释算法的思路；
+
+c. 模型算法描述必须逻辑严谨，条理清晰，同时简单易懂。
+
+3. 编写程序算法，并使用给定数据进行实验
+
+a. 程序编写可以按自己的专长选用高级语言或脚本语言，或多种方法的组合，求解器可以是商用、开源、自主开发，由参赛者根据自己的情况选择。
+
+b. 程序必须模块化，结构要面向目标，注释清晰；
+
+c. 参赛选手需要在报告附录中介绍程序和数据结构。
+
+4. 论文报告必须明确包括如下数据，同时欢迎作者采用其它图表形式对实验结果进行描述，但要求设计简单易懂，线条清晰，色彩分明，重点突出，标注恰到好处。
+
+<table><tr><td>结果指标【注】</td><td>子问题1</td><td>子问题2</td><td>子问题3</td></tr><tr><td>不满足机组配置航班数</td><td>要求</td><td>要求</td><td>要求</td></tr><tr><td>满足机组配置航班数</td><td>要求</td><td>要求</td><td>要求</td></tr><tr><td>机组人员总体乘机次数</td><td>要求</td><td>要求</td><td>要求</td></tr><tr><td>替补资格使用次数</td><td>要求</td><td>要求</td><td>要求</td></tr><tr><td>机组总体利用率</td><td></td><td>要求</td><td>要求</td></tr><tr><td>最小/平均/最大一次执勤飞行时长</td><td></td><td>要求</td><td>要求</td></tr><tr><td>最小/平均/最大一次执勤执勤时长</td><td></td><td>要求</td><td>要求</td></tr><tr><td>最小/平均/最大机组人员执勤天数</td><td></td><td>要求</td><td>要求</td></tr><tr><td>一/二/三/四天任务环数量分布</td><td></td><td></td><td>要求</td></tr><tr><td>总体执勤成本(万元)</td><td></td><td>要求</td><td>要求</td></tr><tr><td>总体任务环成本(万元)</td><td></td><td></td><td>要求</td></tr><tr><td>程序运行分钟数</td><td>要求</td><td>要求</td><td>要求</td></tr></table>
+
+【注 1】：除“不满足机组配置航班数”外，其它所有结果统计指标都是针对满足了机组配置的航班。
+
+【注 2】：除“程序运行分钟数”外，其它所有时长单位都是小时，比如 4.25.
+
+【注3】：机组总体利用率 = 最低配置总体飞行时长 / 总体执勤时长，其中，最低配置总体飞行时长 = 总体执勤时长 - 总体连接时长 - 总体乘机时长
+
+5. 本赛题还需提交程序实现的计算结果，及如下两个文本文件：
+
+a. 按拟起飞日期和时间，出发和到达机场的次序，罗列没有机组配置的航班号和其最低配置需求。此结果需从Excel 表格按CSV 格式导出，数据项名称简单易懂，用文件名 “UncoveredFlights.csv” 提交。
+
+b. 按机组人员，按日期，按航段次序，罗列该机组人员的航班分配，需注明航班号，起飞日期时间/机场和到达日期时间/机场，任务性质（机长，副机长，替补，乘机）等。如休假日也需注明。此结果需从 Excel 表格按 CSV 格式导出，数据项名称简单易懂，用文件名 “CrewRosters.csv” 提交。
+
+# 参考文献
+
+
+
+1. Xiaodong Luo, Yogesh Dashora, Tina Shaw (2015) Airline Crew Augmentation: Decades of Improvements from Sabre. Interfaces 45(5): 409-424. 
+
+
+
+
+
+2. Saeed Saemi, Alireza Rashidi Komijan, Reza Tavakkoli-Moghaddam and Mohammad Fallah, A new mathematical model to cover crew pairing and rostering problems simultaneously, Journal of Engg. Research Vol. 9 No. (2) June 2021 pp. 218-233 
+
+
+
+
+
+3. Mohamed Haouari, Farah Zeghal Mansour, Hanif D. Sherali (2019) A New Compact Frmulation Fr the Daily Crew Pairing Problem. Transportation Science 53(3): 811-828 

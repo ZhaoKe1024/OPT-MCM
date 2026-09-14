@@ -1,18 +1,18 @@
-# Problem B: Pricing of "Photo-for-Money" Tasks
+# B题 “拍照赚钱”的任务定价
 
-"Photo-for-Money" is a self-service model under the mobile Internet. Users download an APP, register as a member of the APP, and then take on tasks that require taking photos (e.g., going to a supermarket to check the shelf placement of a certain product) from the APP, earning the remuneration set by the APP for the tasks. This mobile Internet-based self-service crowdsourcing platform provides various business inspections and information collection for enterprises. Compared with traditional market survey methods, it can significantly reduce survey costs, effectively ensure the authenticity of survey data, and shorten the survey cycle. Therefore, the APP becomes the core of the platform's operation, and the task pricing in the APP is a core element. If the pricing is unreasonable, some tasks may be ignored, leading to the failure of product inspections.
+“拍照赚钱”是移动互联网下的一种自助式服务模式。用户下载APP，注册成为APP的会员，然后从APP上领取需要拍照的任务（比如上超市去检查某种商品的上架情况），赚取APP对任务所标定的酬金。这种基于移动互联网的自助式劳务众包平台，为企业提供各种商业检查和信息搜集，相比传统的市场调查方式可以大大节省调查成本，而且有效地保证了调查数据真实性，缩短了调查的周期。因此APP成为该平台运行的核心，而APP中的任务定价又是其核心要素。如果定价不合理，有的任务就会无人问津，而导致商品检查的失败。
 
-Attachment 1 contains task data from a completed project, including the location, pricing, and completion status of each task ("1" indicates completed, "0" indicates not completed). Attachment 2 contains member information data, including the member's location, credit value, the task pre-order start time and pre-order limit given based on their credit. In principle, the higher the member's credit, the earlier they can start selecting tasks, and the larger their quota (task allocation is actually based on the proportion of the pre-order limit). Attachment 3 contains task data for a new inspection project, with only the location information of the tasks.
+附件一是一个已结束项目的任务数据，包含了每个任务的位置、定价和完成情况（“1”表示完成，“0”表示未完成）；附件二是会员信息数据，包含了会员的位置、信誉值、参考其信誉给出的任务开始预订时间和预订限额，原则上会员信誉越高，越优先开始挑选任务，其配额也就越大（任务分配时实际上是根据预订限额所占比例进行配发）；附件三是一个新的检查项目任务数据，
 
-Please complete the following problems:
+只有任务的位置信息。请完成下面的问题:
 
-1. Study the task pricing rules in the project of Attachment 1 and analyze the reasons for uncompleted tasks.
-2. Design a new task pricing scheme for the project in Attachment 1 and compare it with the original scheme.
-3. In practice, multiple tasks may be concentrated in a location, leading to user competition. One consideration is to bundle these tasks together and publish them as a package. Under this consideration, how should the previous pricing model be modified, and what impact will it have on the final task completion?
-4. Provide your task pricing scheme for the new project in Attachment 3 and evaluate the implementation effect of this scheme.
+1. 研究附件一中项目的任务定价规律，分析任务未完成的原因。  
+2. 为附件一中的项目设计新的任务定价方案，并和原方案进行比较。  
+3. 实际情况下，多个任务可能因为位置比较集中，导致用户会争相选择，一种考虑是将这些任务联合在一起打包发布。在这种考虑下，如何修改前面的定价模型，对最终的任务完成情况又有什么影响？  
+4. 对附件三中的新项目给出你的任务定价方案，并评价该方案的实施效果。
 
-Attachment 1: Completed_project_task_data.xls
+附件一：已结束项目任务数据
 
-Attachment 2: Member_information_data.xlsx
+附件二：会员信息数据
 
-Attachment 3: New_project_task_data.xls
+附件三：新项目任务数据

@@ -1,13 +1,13 @@
-## Problem D: Planning and Design of Crowdfunding Housing Projects
+## D 题 众筹筑屋规划方案设计
 
-Crowdfunding housing is a new type of real estate model in the Internet era. There is a crowdfunding housing project covering an area of 102,077.6 square meters (see Attachment 1 for details). After the project was launched, tens of thousands of homebuyers registered to participate. The project stipulates that each participant can only purchase one housing unit.
+众筹筑屋是互联网时代一种新型的房地产形式。现有占地面积为 102077.6平方米的众筹筑屋项目（详情见附件1）。项目推出后，有上万户购房者登记参筹。项目规定参筹者每户只能认购一套住房。
 
-In the planning and design of housing construction, many factors need to be considered, such as floor area ratio, development cost, tax rate, expected return, etc. According to relevant national policies, different housing types have different requirements for floor area ratio, development cost, and development expenses in accounting. Relevant regulations and policies are given in Appendices 2 and 3.
+在建房规划设计中，需考虑诸多因素，如容积率、开发成本、税率、预期收益等。根据国家相关政策，不同房型的容积率、开发成本、开发费用等在核算上要求均不同，相关条例与政策见附件2和附件3。
 
-Please combine the specific requirements and relevant policies provided in the appendices of this problem to establish a mathematical model and answer the following questions:
+请你结合本题附件中给出的具体要求及相关政策，建立数学模型，回答如下问题：
 
-1. For the sake of information transparency and democratic decision-making, the costs, benefits, floor area ratio, value-added tax, and other information of the original plan (referred to as Plan I) of this crowdfunding housing project need to be disclosed. Please establish a model to conduct a comprehensive calculation of Plan I and help disclose the relevant information.
+1. 为了信息公开及民主决策，需要将这个众筹筑屋项目原方案（称作方案Ⅰ）的成本与收益、容积率和增值税等信息进行公布。请你们建立模型对方案I 进行全面的核算，帮助其公布相关信息。
 
-2. Through a sample survey of participants, the proportion of willingness to purchase 11 types of housing units has been obtained (see Attachment 1). In order to meet the purchase preferences of the participants as much as possible, please redesign the construction planning scheme (referred to as Plan II) and perform calculations for Plan II.
+2. 通过对参筹者进行抽样调查，得到了参筹者对 11 种房型购买意愿的比例（见附件1）。为了尽量满足参筹者的购买意愿，请你重新设计建设规划方案（称为方案Ⅱ），并对方案II 进行核算。
 
-3. Generally speaking, crowdfunding projects with an investment return rate of 25% or more will be successfully executed. Can the crowdfunding housing project Plan II you proposed be successfully executed? If so, please explain the reasons. If not, how should it be adjusted to enable the successful execution of this crowdfunding housing project?
+3. 一般而言，投资回报率达到 25%以上的众筹项目才会被成功执行。你们所给出的众筹筑屋方案Ⅱ能否被成功执行？如果能，请说明理由。如果不能，应怎样调整才能使此众筹筑屋项目能被成功执行？

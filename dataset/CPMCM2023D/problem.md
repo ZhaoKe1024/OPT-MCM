@@ -1,312 +1,306 @@
-<output>
-# 2023 China Postgraduate Mathematical Modeling Competition Problem D
+﻿# 2023 年中国研究生数学建模竞赛 D题
 
-# Regional Dual Carbon Targets and Pathway Planning Research
+# 区域双碳目标与路径规划研究
 
-# I. Background
+# 一、背景介绍
 
-On September 22, 2020, President Xi Jinping stated at the General Debate of the 75th Session of the United Nations General Assembly that China will enhance its nationally determined contributions, adopt more vigorous policies and measures, strive to peak carbon dioxide emissions by 2030, and work towards achieving carbon neutrality by 2060.
+2020年9月22日,习近平主席在第七十五届联合国大会一般性辩论上提出中国将提高国家自主贡献力度,采取更加有力的政策和措施,二氧化碳排放力争于2030年前达到峰值,努力争取2060年前实现碳中和。
 
-On September 22, 2021, the Central Committee of the Communist Party of China and the State Council officially released the "Opinions on Fully, Accurately, and Comprehensively Implementing the New Development Philosophy and Doing a Good Job in Carbon Peak and Carbon Neutrality" (hereinafter referred to as the "Opinions"), clarifying the top-level design of China's dual carbon actions.
+2021年9月22日,中共中央国务院正式发布《关于完整准确全面贯彻新发展理念做好碳达峰碳中和工作的意见》(以下简称《意见》),明确了中国双碳行动的顶层设计。
 
-As the world's largest developing country, in order to achieve the great rejuvenation of the Chinese nation, China has planned to basically achieve modernization by 2035 and realize Chinese-style modernization by 2050 as its economic and social development goals. Therefore, achieving the goal of carbon neutrality by 2060 requires resolving the contradiction between development and carbon emission reduction. Among them, promoting high-quality economic and social development is the primary aspect of the contradiction.
+我国是世界上最大的发展中国家,为实现中华民族伟大复兴,规划了在2035年基本实现现代化、在 2050年实现中国式现代化的经济社会发展目标。因此,实现2060 年碳中和的目标,必须破解发展与碳减排之间的矛盾。其中,推动经济社会高质量发展是矛盾的主要方面。
 
-There are correlations between economic growth and energy consumption, and between energy consumption and carbon emissions. To resolve the contradiction between development and emission reduction, a negative correlation between economic growth and carbon emissions must be sought. This can only be achieved by improving energy efficiency and increasing the proportion of non-fossil energy consumption.
+经济增长与能源消费量以及能源消费量与碳排放量之间存在关联关系,破解发展与减排的矛盾,只能寻求经济增长与碳排放量的负相关变化,必须从提高能源利用效率和提高非化石能源消费比重两个方面入手。
 
-Improving energy efficiency (i.e., reducing energy consumption per unit of GDP) can achieve a negative correlation between economic growth and energy consumption growth. The main approaches to improving energy efficiency are: first, implementing energy efficiency projects such as management energy conservation, technological energy conservation, and structural energy conservation to reduce energy consumption per unit of product and service; second, implementing industrial upgrading projects based on technological innovation to increase the technological added value per unit of product and service.
+提高能源利用效率(即降低单位 GDP能耗),可实现经济增长与能源消费量增长的负相关变化。提高能源利用效率的主要途径:一是开展管理节能、技术节能和结构节能等能效工程,降低单位产品与服务的能耗;二是开展以科技创新为基础的产业升级工程,增加单位产品与服务的科技附加值。
 
-Increasing the proportion of non-fossil energy consumption (i.e., reducing carbon emissions per unit of energy consumption) can achieve a negative correlation between energy consumption growth and carbon emission growth. The main approaches to increasing the proportion of non-fossil energy consumption are: first, implementing energy decarbonization projects such as new energy power generation, thermal power decarbonization, and new power grids to increase the share of non-fossil energy in power generation; second, implementing energy consumption electrification projects centered on replacing fossil energy with electricity to increase the proportion of electricity consumption.
+提高非化石能源消费比重(即降低单位能耗碳排放),可实现能源消费量与碳排放量增长的负相关变化。提高非化石能源消费比重的主要途径有:一是开展新能源发电、火电脱碳与新型电网等能源脱碳工程,提升非化石能源发电占比;二是开展以电能替代化石能源为核心的能源消费电气化工程,提升电力消费比重。
 
-Thus, resolving the contradiction between development and emission reduction requires implementing four key projects from the two aspects of improving energy efficiency and increasing the proportion of non-fossil energy consumption: energy efficiency improvement, industrial (product) upgrading, energy decarbonization, and electrification of energy consumption.
+可见,破解发展与减排的矛盾,需要从提高能源利用效率和提高非化石能源消费比重两个方面,实施能效提升、产业(产品)升级、能源脱碳和能源消费电气化等四大重点工程。
 
-This competition problem requires establishing and applying mathematical models to analyze, evaluate, and predict the impact of key projects such as energy efficiency improvement, industrial (product) upgrading, energy decarbonization, and electrification of energy consumption on carbon emissions.
+本赛题需要建立并运用数学模型,分析、评价和预测能效提升、产业(产品)升级、能源脱碳和能源消费电气化等重点工程对碳排放的影响。
 
-# II. Problems to Be Solved
+# 二、需要解决的问题
 
-Please combine mathematical modeling methods to solve the following problems:
+请你们结合数学建模的方法解决如下几个问题:
 
-**Problem 1: Current Situation Analysis of Regional Carbon Emissions, Economy, Population, and Energy Consumption**
+问题一:区域碳排放量以及经济、人口、能源消费量的现状分析
 
-(1) Establish indicators and an indicator system
+(1)建立指标与指标体系
 
-Requirement 1: Indicators should be able to describe the status of a region's economy, population, energy consumption, and carbon emissions;  
-Requirement 2: Indicators should be able to describe the carbon emission status of various sectors (energy supply sector, industrial consumption sector, building consumption sector, transportation consumption sector, residential consumption, and agricultural and forestry consumption sector);  
-Requirement 3: The indicator system should be able to describe the interrelationships among key indicators;  
-Requirement 4: Changes in some indicators (year-on-year or month-on-month) can serve as a basis for carbon emission forecasting.
+要求1:指标能够描述某区域经济、人口、能源消费量和碳排放量的状况;要求2:指标能够描述各部门(能源供应部门、工业消费部门、建筑消费部门、交通消费部门、居民生活消费、农林消费部门)的碳排放状况;
 
-(2) Analyze the current status of regional carbon emissions, economy, population, and energy consumption
+要求3:指标体系能够描述各主要指标之间的相互关系;  
+要求4、部分指标的变化(同比或环比)可以成为碳排放量预测的基础。
 
-Requirement 1: Taking 2010 as the base period, analyze the carbon emission status (e.g., total amount, trends) of a region during the 12th Five-Year Plan period (2011-2015) and the 13th Five-Year Plan period (2016-2020);  
-Requirement 2: Analyze the various factors affecting the region's carbon emissions and their contributions;  
-Requirement 3: Identify the main challenges facing the region in achieving carbon peak and carbon neutrality, providing a basis for differentiated pathway selection in the region's dual carbon (carbon peak and carbon neutrality) pathway planning.
+(2)分析区域碳排放量以及经济、人口、能源消费量的现状要求1:以2010年为基期,分析某区域十二五(2011-2015年)和十三五(2016-2020年)期间的碳排放量状况(如总量、变化趋势等);
 
-(3) Indicators and correlation models for regional carbon emissions, economy, population, and energy consumption
+要求2:分析对该区域碳排放量产生影响的各因素及其贡献;
 
-Requirement 1: Analyze changes in relevant indicators (month-on-month and year-on-year);  
-Requirement 2: Establish a correlation model among various indicators;  
-Requirement 3: Based on changes in relevant indicators, combined with multiple effects such as dual carbon policies and technological progress, determine the parameter values of the carbon emission prediction model (such as energy efficiency improvement and the proportion of non-fossil energy consumption).
+要求3:研判该区域实现碳达峰与碳中和需要面对的主要挑战,为该区域双碳(碳达峰与碳中和)路径规划中差异化的路径选择提供依据。
 
-**Problem 2: Forecasting Model for Regional Carbon Emissions, Economy, Population, and Energy Consumption**
+(3)区域碳排放量以及经济、人口、能源消费量各指标及其关联模型
 
-(1) Energy consumption forecasting model based on population and economic changes
+要求1:分析相关指标的变化(环比与同比);  
+要求2:建立各项指标间的关联关系模型;  
+要求3:基于相关指标的变化,结合双碳政策与技术进步等多重效应,确定碳排放预测模型参数(如能源利用效率提升和非化石能源消费比重等)取值。
 
-Requirement 1: Taking 2020 as the base period, forecast the changes in population, economy (GDP), and energy consumption for a region from the 14th Five-Year Plan period (2021-2025) to the 21st Five-Year Plan period (2056-2060), considering the two key time nodes of Chinese-style modernization (2035 and 2050).  
-Requirement 2: Energy consumption should be correlated with population forecasts.  
-Requirement 3: Energy consumption should be correlated with economic (GDP) forecasts.
+# 问题二:区域碳排放量以及经济、人口、能源消费量的预测模型
 
-(2) Regional carbon emission forecasting model
+(1)基于人口和经济变化的能源消费量预测模型
 
-Requirement 1: Carbon emissions should be correlated with forecasts of population, GDP, and energy consumption;  
-Requirement 2: Carbon emissions should be correlated with the energy consumption of various energy-consuming sectors (industrial consumption sector, building consumption sector, transportation consumption sector, residential consumption, agricultural and forestry consumption sector) and the energy supply sector (e.g., reflecting the impact of energy efficiency improvement on the distribution of total energy consumption among these energy-consuming sectors);  
-Requirement 3: Carbon emissions should be correlated with the types of energy consumed by each energy-consuming sector (same as above) (including fossil energy consumption and non-fossil energy consumption among primary energy, and secondary energy (electricity or heat) consumption) and the types of energy used by the energy supply sector (fossil fuel power generation and non-fossil energy power generation) (e.g., reflecting the impact of an increased proportion of non-fossil energy consumption on the energy mix or carbon emission factors of each sector).
+要求1:以2020年为基期,结合中国式现代化的两个时间节点(2035和2050),预测某区域十四五(2021-2025 年)至二十一五(2056-2060 年)期间人口、经济(GDP)和能源消费量变化。  
+要求2:能源消费量与人口预测相关联。  
+要求3:能源消费量与经济(GDP)预测相关联;
 
-**Problem 3: Regional Dual Carbon (Carbon Peak and Carbon Neutrality) Target and Pathway Planning Method**
+(2)区域碳排放量预测模型
 
-(1) Scenario design (no less than three scenarios, e.g., a natural scenario without human intervention, a baseline scenario for achieving carbon peak and carbon neutrality on time, and an ambitious scenario for pioneering carbon peak and carbon neutrality)
+要求1:碳排放量与人口、GDP和能源消费量预测相关联;要求2:碳排放量与各能源消费部门(工业消费部门、建筑消费部门、交通消费部门、居民生活消费、农林消费部门)以及能源供应部门的能源消费量相关联(如反映能效提升对总能耗在上述能源消费部门分布的影响);要求3:碳排放量与各能源消费部门(同上)的能源消费品种(一次能源中化石能源消费与非化石能源消费以及二次能源(电或热)消费)以及能源供应部门的能源消费品种(化石能源发电与非化石能源发电)相关联(如反映非化石能源消费比重提升对各部门能源消费品种或碳排放因子的影响)。
 
-Requirement 1: Should be associated with the time nodes of carbon peak and carbon neutrality;  
-Requirement 2: Should be associated with energy efficiency improvement and the increase in the proportion of non-fossil energy consumption.
+# 问题三:区域双碳(碳达峰与碳中和)目标与路径规划方法
 
-(2) Carbon emission accounting method under multiple scenarios
+(1)情景设计(不少于三种情景,如无人为干预的自然情景、按时碳达峰与碳中和的基准情景、率先碳达峰与碳中和的雄心情景等)。
 
-Basic assumptions:
+要求1:与碳达峰和碳中和的时间节点相关联;  
+要求2:与能效提升和非化石能源消费比重提升相关联。
 
-Assumption 1: GDP in 2035 will double compared to the base period (2020); GDP in 2060 will quadruple compared to the base period;  
-Assumption 2: In 2060, the carbon absorption from ecological carbon sinks will be 10% of the base period carbon emissions;  
-Assumption 3: In 2060, the carbon absorption from engineered carbon sinks or carbon trading will be 10% of the base period carbon emissions.
+(2)多情景下碳排放量核算方法
 
-Requirement 1: Regional carbon emissions should be consistent with the assumptions of multiple scenarios;  
-Requirement 2: Regional carbon emissions should be consistent with the sum of carbon emissions from various sectors;  
-Requirement 3: The carbon emission accounting model should be consistent with the forecasting model in Problem 2 (i.e., under the constraints of multiple scenario conditions, the forecasting methods for regional and sectoral energy consumption, energy types, and carbon emissions should be consistent).
+基本假设:
 
-(3) Determine the dual carbon (carbon peak and carbon neutrality) targets and pathways
+假设1、2035年的GDP比基期(2020年)翻一番;2060年比基期翻两番;
 
-Requirement 1: Determine target values for GDP, population, and energy consumption (for 2025, 2030, 2035, 2050, and 2060);  
-Requirement 2: Determine target values for improving energy efficiency and increasing the proportion of non-fossil energy consumption (for 2025, 2030, 2035, 2050, and 2060);  
-Requirement 3: Conduct qualitative and quantitative analysis of energy efficiency improvement, industrial (product) upgrading, energy decarbonization, and electrification of energy consumption.
+假设 2、2060 年生态碳汇的碳消纳量为基期碳排放量的 $1 0 \%$ ;
 
-# III. Terminology and Correlation Models
+假设 3、2060 年工程碳汇或碳交易的碳消纳量为基期碳排放量 $1 0 \%$ 。
 
-**1. Gross Domestic Product (GDP)**
+要求1:区域碳排放与多情景假设相一致;
 
-GDP is an important indicator of regional economic development. GDP originates from the primary, secondary, and tertiary industries. Typically, the gross output of the primary, secondary, and tertiary industries, sectors, enterprises, and even products is also called value added. Therefore, GDP equals the sum of the value added of the primary, secondary, and tertiary industries.
+要求 2:区域碳排放与各部门碳排放量的总和相一致;
 
-**2. Sector Classification**
+要求3:碳排放量核算模型与问题二中预测模型相一致(即在多情景条件约束下,区域与各部门能源消费量、能源消费品种及其碳排放量预测方法相一致)。
 
-The various sectors of the national economy can be divided into primary, secondary, and tertiary industries. In this competition problem, consistent with national economic statistics, the following sector classification is adopted: (1) The primary industry is the agricultural and forestry consumption sector; (2) The secondary industry is divided into the energy supply sector and the industrial consumption sector. The energy supply sector refers to secondary energy conversion industries such as electricity, heat, and petroleum products, while other sectors such as steel, building materials, and chemicals are energy-consuming industries; (3) The tertiary industry is divided into the building consumption sector and the transportation consumption sector. The building consumption sector refers to service industries mainly using building energy, and the transportation consumption sector refers to service industries mainly using transportation energy; (4) Residential consumption refers to energy consumption related to residential buildings and private cars. That is, in this competition problem, the various sectors of the national economy are divided into the energy supply sector, industrial consumption sector, building consumption sector, transportation consumption sector, residential consumption, and agricultural and forestry consumption sector.
+(3)确定双碳(碳达峰与碳中和)目标与路径
 
-**3. Energy Consumption (referred to as Energy Consumption)**
+要求 1:确定 GDP、人口和能源消费量的目标值(2025 年、2030 年、2035年、
 
-Energy consumption has three characteristics: sector distribution, energy type distribution, and processing and conversion processes.
+2050 年和 2060 年);
 
-From the perspective of sector distribution, it includes energy consumption by sectors within the primary, secondary, and tertiary industries, as well as residential energy consumption; from the perspective of energy type distribution, it includes fossil energy consumption (with carbon emissions) and non-fossil energy consumption (without carbon emissions); from the perspective of processing and conversion processes, it includes primary energy (energy that has not been processed or converted, such as coal, oil, natural gas, solar energy, wind energy, hydro energy, nuclear energy, biomass energy, geothermal energy, etc.) and secondary energy (energy that has been processed or converted, such as electric energy, thermal energy, cold energy, photovoltaic, wind power, hydropower, nuclear power, etc.).
+要求2:确定提高能源利用效率和提高非化石能源消费比重的目标值(2025年、2030 年、2035 年、2050 年和 2060 年);
 
-**4. Carbon Emissions**
+要求3:完成能效提升、产业(产品)升级、能源脱碳和能源消费电气化的定性与定量分析。
 
-Carbon emissions refer to the amount of carbon dioxide emitted along with energy consumption, mainly related to fossil energy consumption. It includes both direct carbon emissions from the consumption of fossil energy as primary energy and indirect carbon emissions from the consumption of secondary energy such as electricity and heat (cold) produced from fossil energy conversion.
+# 三、术语及关联模型
 
-**5. Kaya Model**
+1、地区生产总值(GDP)
 
-The Kaya model is often used to analyze the relationship between regional carbon emissions and the region's population, socio-economic development level, energy efficiency, and carbon emission factors. Its expression is:
+地区生产总值(以下简称 GDP)是区域经济发展的重要标志。GDP 来源于第
 
-Carbon dioxide emissions = Population * GDP per capita * Energy consumption per unit of GDP * Carbon dioxide emissions per unit of energy consumption
+一、第二和第三产业。通常第一、第二和第三产业、行业、企业甚至产品的生产总值又称为增加值,因此有:GDP等于第一、第二和第三产业增加值的总和。
 
-Where:
+# 2、部门的划分
 
-Population is an important indicator of regional social development level. Generally, a larger population indicates greater social vitality and higher social development, but residential energy consumption shows a rigid growth trend.
+国民经济各行业可以分为第一、第二和第三产业。在本赛题中,为了与国民经济统计数据一致,采用以下部门的划分方法:(1)第一产业为农林消费部门;(2)第二产业分为能源供应部门和工业消费部门,其中,能源供应部门是指电力热力以及石油制品等二次能源转换行业,其他如钢铁、建材、化工等能源消费行业;(3)第三产业分为建筑消费部门、交通消费部门,其中,建筑消费部门是指以建筑用能为主的服务业,交通消费部门是指以交通用能为主的服务业;(4)居民生活消费是指居民建筑以及私家车相关的能源消费。即本赛题将国民经济各行业分为能源供应部门、工业消费部门、建筑消费部门、交通消费部门、居民生活消费、农林消费部门等。
 
-GDP per capita is an important indicator of regional economic development level. A high GDP per capita indicates good economic development in the region.
+# 3、能源消费量(简称能耗量)
 
-Energy consumption per unit of GDP (also called energy intensity) is an important indicator of regional energy efficiency. Low energy consumption per unit of GDP indicates high energy efficiency.
+能源消费量具有部门分布和品种分布以及加工转换过程等三种特征。
 
-Carbon dioxide emissions per unit of energy consumption (also called the carbon emission factor of energy consumption) is an important indicator of low-carbon energy consumption in the region. Low carbon dioxide emissions per unit of energy consumption indicate a high proportion of non-fossil energy in energy consumption and low greenhouse gas emissions from energy consumption.
+从部门分布看,包含第一、第二和第三产业内各部门的能耗与生活能耗;从品种分布看,包含化石能源消费(有碳排放)和非化石能源消费(无碳排放);从加工转换过程看,包含一次能源(指未经加工转换的能源,如煤炭、石油、天
 
-**6. Proportion of Non-Fossil Energy Consumption**
+然气、太阳能、风能、水能、核能、生物质能、地热能等)和二次能源(指经过加工转换的能源,如电能、热能、冷能、光伏、风电、水电、核电等)。
 
-The proportion of non-fossil energy consumption refers to the ratio of non-fossil energy consumption to total energy consumption. Increasing the proportion of non-fossil energy consumption is fundamental and key to reducing carbon dioxide emissions per unit of energy consumption.
+# 4、碳排放量
 
-The "Opinions" clearly state that by 2025, the proportion of non-fossil energy consumption should reach about 20%; by 2030, about 25%; and by 2060, exceed 80%.
+碳排放量是指伴随着能源消费而产生的二氧化碳排放量,主要与化石能源消费量相关,既包含化石能源作为一次能源消费所产生的直接碳排放量,也包含由化石能源转换生产的电能、热(冷)能等二次能源消费所产生的间接碳排放。
 
-Since the main pathway for large-scale consumption of non-fossil energy is conversion to electricity (e.g., photovoltaic, wind power, hydropower, nuclear power, biomass power generation), the proportion of non-fossil energy consumption is roughly equivalent to the proportion of non-fossil fuel power generation. That is:
+# 5、Kaya 模型
 
-Proportion of non-fossil energy consumption ≈ Non-fossil energy consumption / Total energy consumption ≈ Non-fossil electricity generation / Total energy consumption = Proportion of non-fossil fuel power generation
+Kaya 模型常常用来分析区域碳排放量和该区域人口、社会经济发展水平、能源利用效率以及碳排放因子的关系。其表达式为:
 
-Proportion of non-fossil fuel power generation ≈ (Non-fossil electricity generation / Electricity consumption) * (Electricity consumption / Total energy consumption) = Share of non-fossil fuel power generation * Proportion of electricity consumption
+二氧化碳排放量 $=$ 人口\*人均 GDP\*单位GDP 能耗\*单位能耗二氧化碳排放量
 
-From the above analysis, increasing the proportion of non-fossil energy consumption is equivalent to increasing the share of non-fossil fuel power generation (an indicator of energy decarbonization) and increasing the proportion of electricity consumption (an indicator of electrification of energy consumption).
+式中:
 
-According to a scenario forecast for a fully electrified society, to achieve the goal of non-fossil energy consumption exceeding 80%, both the proportion of non-fossil fuel power generation and the proportion of electricity consumption should reach 90%.
+人口是区域社会发展水平的重要标志,一般而言,人口多,则社会活力强,社会发展水平高,但生活能耗呈刚需增长的趋势。
 
-Among them, the necessary condition for increasing the proportion of non-fossil energy consumption is to increase the share of non-fossil fuel power generation, which needs to be accomplished by energy production sectors such as new energy power generation, decarbonized thermal power, and new power grids including energy storage; the sufficient condition is to increase the proportion of non-fossil energy consumption, which needs to be accomplished by energy consumption sectors such as the industrial consumption sector, building consumption sector, transportation consumption sector, residential consumption, and agricultural and forestry consumption sector.
+人均GDP是区域经济发展水平的重要标志,人均GDP水平高,表明该区域经济发展状况好。
 
-**7. Energy Consumption per Unit of GDP**
+单位GDP能耗(又称为能源消费强度)是区域能源利用效率的重要标志,单位GDP能耗低,则能源利用效率高。
 
-Energy consumption per unit of GDP = Total energy consumption / GDP
+单位能耗二氧化碳排放(又称为能源消费的碳排放因子)是区域能源消费低碳排放的重要标志,单位能耗二氧化碳排放量低,表示能源消费中非化石能源消费比重大,能源消费产生的温室气体排放低。
 
-Numerator: Total energy consumption = Primary industry energy consumption + Secondary industry energy consumption + Tertiary industry energy consumption + Residential energy consumption
+# 6、非化石能源消费比重
 
-Where:
+非化石能源消费比重是指非化石能源消费量与能源消费量的比值,提高非化石能源消费比重是降低单位能耗二氧化碳排放量的根本和关键。
 
-Primary industry energy consumption = Primary industry value added * Energy consumption per unit of value added of primary industry;
+《意见》中明确指出,到2025年非化石能源消费比重达到 $2 0 \%$ 左右;到 2030年非化石能源消费比重达到 $2 5 \%$ 左右;到2060年非化石能源消费比重超过 $8 0 \%$ 。
 
-Secondary industry energy consumption = Secondary industry value added * Energy consumption per unit of value added of secondary industry;
+由于非化石能源规模化消费的主要途径是转化为电力(如光伏、风电、水电、核电、生物质能发电等)消费,所以,非化石能源消费比重基本等价于非化石能源发电比重。即:
 
-Tertiary industry energy consumption = Tertiary industry value added * Energy consumption per unit of value added of tertiary industry;
+非化石能源消费比重 $\underline { { \underline { { \mathbf { \Pi } } } } }$ 非化石能源消费量/能源消费量≈非化石能源发电量/能源消费量 $=$ 非化石能源发电比重
 
-Residential energy consumption = Total energy consumption * Proportion of residential energy consumption (Proportion of residential energy consumption = Residential energy consumption / Total energy consumption).
+非化石能源发电比重 $\underline { { \underline { { \mathbf { \Pi } } } } }$ (非化石能源发电量/电力消费量)\*(电力消费量/能源消费量) $=$ 非化石能源发电占比\*电力消费比重
 
-Then:
+由上述分析可知,提高非化石能源消费比重等效于提升非化石能源发电占比(表示能源脱碳的指标)和提升电力消费比重(表示能源消费电气化的指标)。
 
-Energy consumption per unit of GDP = (Primary industry value added * Energy consumption per unit of value added of primary industry + Secondary industry value added * Energy consumption per unit of value added of secondary industry + Tertiary industry value added * Energy consumption per unit of value added of tertiary industry + Total energy consumption * Proportion of residential energy consumption) / GDP = (Primary industry value added / GDP) * Energy consumption per unit of value added of primary industry + (Secondary industry value added / GDP) * Energy consumption per unit of value added of secondary industry + (Tertiary industry value added / GDP) * Energy consumption per unit of value added of tertiary industry + (Total energy consumption / GDP) * Proportion of residential energy consumption = Weight of primary industry value added * Energy consumption per unit of value added of primary industry + Weight of secondary industry value added * Energy consumption per unit of value added of secondary industry + Weight of tertiary industry value added * Energy consumption per unit of value added of tertiary industry + Energy consumption per unit of GDP * Proportion of residential energy consumption.
+根据一种全电气化社会的情景预测,为了实现非化石能源消费比重超过 $8 0 \%$ 的目标,非化石能源发电比重和电力消费比重均应达到 $9 0 \%$ 。
 
-Where:
+其中,提高非化石能源消费比重的必要条件是提高非化石能源发电占比,需要由新能源发电、脱碳火电和包含储能在内的新型电网等能源生产部门完成;而充分条件是提高非化石能源消费比重,需要由工业消费部门、建筑消费部门、交通消费部门、居民生活消费和农林消费部门等能源消费部门完成。
 
-Weight of primary industry value added = Primary industry value added / Total value added
+7、单位GDP能耗单位GDP能耗 $\left. . - \right.$ 总能耗/GDP
 
-Weight of secondary industry value added = Secondary industry value added / Total value added
+分子为:总能耗 $\underline { { \underline { { \mathbf { \Pi } } } } } =$ 第一产业能耗 $^ +$ 第二产业能耗 $^ +$ 第三产业能耗 $^ +$ 生活能耗
 
-Weight of tertiary industry value added = Tertiary industry value added / Total value added
+其中:
 
-The term "energy consumption per unit of GDP" appears on both sides of the equation. Rearranging, we get:
+第一产业能耗 $\underline { { \underline { { \mathbf { \Pi } } } } }$ 第一产业增加值\*第一产业单位增加值能耗;
 
-Energy consumption per unit of GDP = (Weight of primary industry value added * Energy consumption per unit of value added of primary industry + Weight of secondary industry value added * Energy consumption per unit of value added of secondary industry + Weight of tertiary industry value added * Energy consumption per unit of value added of tertiary industry) / (1 - Proportion of residential energy consumption).
+第二产业能耗 $\underline { { \underline { { \mathbf { \Pi } } } } }$ 第二产业增加值\*第二产业单位增加值能耗;
 
-The "Opinions" clearly state that by 2025, energy efficiency in key industries should be significantly improved, and energy consumption per unit of GDP should be reduced by 13.5% compared to 2020; by 2030, energy efficiency in key energy-consuming industries should reach internationally advanced levels; by 2060, energy efficiency should reach internationally advanced levels.
+第三产业能耗 $\cdot =$ 第三产业增加值\*第三产业单位增加值能耗;
 
-**8. GDP per Capita and Energy Consumption per Capita**
+生活能耗 $\cdot =$ 总能耗\*生活能耗比重(生活能耗比重 $=$ 生活能耗/总能耗)。
 
-Energy consumption per unit of GDP = Energy consumption per capita / GDP per capita.
+则:
 
-**9. Ecological Carbon Sinks and Engineered Carbon Sinks**
+单位GDP能耗 $=$ (第一产业增加值\*第一产业单位增加值能耗 $^ +$ 第二产业增加值\*第二产业单位增加值能耗 $^ +$ 第三产业增加值\*第三产业单位增加值能耗+总能耗\*生活能耗比重)/ GDP $^ { \prime } =$ 第一产业增加值/ GDP\*第一产业单位增加值能耗 $^ +$ 第二产业增加值/ GDP\*第二产业单位增加值能耗 $^ +$ 第三产业增加值/GDP\*第三产业单位增加值能耗 $^ +$ 总能耗/ GDP\*生活能耗比重 $\underline { { \underline { { \mathbf { \Pi } } } } }$ 第一产业增加值权重\*第一产业单位增加值能耗 $^ +$ 第二产业增加值权重\*第二产业单位增加值能耗 $^ +$ 第三产业增加值权重\*第三产业单位增加值能耗 $^ +$ 单位GDP能耗\*生活能耗比重。
 
-Carbon sinks refer to the capacity to absorb carbon dioxide. Carbon sinks include two types: ecological carbon sinks and engineered carbon sinks. Ecological carbon sinks refer to carbon sinks formed by natural resources such as forests and wetlands. Engineered carbon sinks refer to carbon sinks formed through engineering means such as carbon capture, utilization, and storage (CCUS).
+其中:
 
-**10. Carbon Peak and Carbon Neutrality**
+第一产业增加值权重 $=$ 第一产业增加值/总增加值第二产业增加值权重 $=$ 第二产业增加值/总增加值第三产业增加值权重 $\equiv$ 第三产业增加值/总增加值上式等号两侧均有“单位GDP能耗”项,移项整理后,得:
 
-Based on the Kaya model, the following relationship holds:
-CO2 = P * (GDP/P) * (E/GDP) * (CO2/E)
-Where CO2 is carbon dioxide emissions; P is population; GDP/P is GDP per capita; E/GDP is energy consumption per unit of GDP; CO2/E is carbon dioxide emissions per unit of energy consumption.
+单位GDP 能耗 $\underline { { \underline { { \mathbf { \Pi } } } } }$ (第一产业增加值权重\*第一产业单位增加值能耗 $^ +$ 第二产业增加值权重\*第二产业单位增加值能耗 $^ +$ 第三产业增加值权重\*第三产业单位增加值能耗)/(1-生活能耗比重)。
 
-Taking logarithms and partial derivatives with respect to time [1], we have:
-δ CO2 = δ P + δ (GDP/P) + δ (E/GDP) + δ (CO2/E)
-Where δX is the relative rate of change of parameter X with respect to a base year.
+《意见》中明确,到 2025 年,重点行业能源利用效率大幅提升,单位 GDP能耗比2020年下降 $1 3 . 5 \%$ ;到2030年,重点耗能行业能源利用效率达到国际先进水平;到2060 年,能源利用效率达到国际先进水平。
 
-Carbon peak means that carbon emissions no longer increase. The requirement for carbon peak is: δ CO2 = 0.
+8、人均GDP与人均能耗单位GDP能耗 $\cdot =$ 人均能耗/人均GDP。
 
-Carbon neutrality means that carbon emissions are balanced by carbon sinks (ecological carbon sinks + engineered carbon sinks + carbon trading). The requirement for carbon neutrality is: δ CO2 << 0. In the "Opinions," it is required that the proportion of non-fossil energy consumption be ≥ 80%.
+9、生态碳汇与工程碳汇
 
-**11. Indirect Carbon Emission Accounting Scope**
+碳汇是指消纳二氧化碳的能力,碳汇包含生态碳汇和工程碳汇两种类型。生态碳汇是指森林和湿地等自然资源形成的碳汇,工程碳汇是指通过二氧化碳捕集、利用与储存(CCUS)等工程手段形成的碳汇。
 
-Based on the principle that the consumer is responsible, carbon emissions generated by the energy supply sector will be apportioned to energy consumption sectors such as industry, buildings, transportation, residential, and agriculture according to the share of electricity and heat consumption. That is, carbon emissions from energy consumption sectors include both direct carbon emissions from fossil energy consumption and indirect carbon emissions from electricity and heat consumption. However, the energy supply sector still bears the responsibility for reducing carbon emissions from electricity and heat. Therefore, historical data analysis and future trend forecasting of carbon emissions are also required for the energy supply sector. While analyzing its carbon emission status, it also provides data support for indirect carbon emissions of energy consumption sectors.
+10、碳达峰与碳中和
 
-# IV. Deliverables
+基于Kaya模型,有如下关系:  
+$\mathrm { C O 2 { = } P \ * \ \mathrm { G D P / P * \ E / G D P * \ C O 2 / E } }$   
+式中,CO2是二氧化碳排放量;P是人口;GDP/P是人均GDP;E/GDP是单位GDP能耗;CO2/E是单位能耗二氧化碳排放量。  
+上式取对数对时间求偏导数[1],有:  
+$\delta ~ { \mathrm { C O 2 } } { = } ~ \delta ~ { \mathrm { P } } { + } ~ \delta ~ { \mathrm { G D P / P } } { + } ~ \delta ~ { \mathrm { E / G D P } } { + } ~ \delta ~ { \mathrm { C O 2 / E } }$   
+式中,δX是参量X对某基准年的相对变化率。  
+碳达峰是指碳排放量不再增长。碳达峰的要求是: $\delta ~ \mathrm { C O 2 = 0 }$   
+碳中和是指碳排放量与碳汇(生态碳汇 $^ +$ 工程碳汇 $^ +$ 碳交易)消纳量相平衡。碳中和的要求是: $\delta \ C 0 2 < < 0$ ,在《意见》中要求:非化石能源消费比重 $. 7 8 0 \%$ 。
 
-1. Establish a complete mathematical model
+11、间接碳排放统计口径
 
-All variables and parameters used in the model must be clearly explained. All variables, parameters, and notations must be consistent throughout the paper.
+依据谁消费谁负责的原则,能源供应部门产生的碳排放,将按照电力和热力的消费份额被折算至工业,建筑,交通,生活和农业等能源消费部门,即能源消费部门的碳排放既包含化石能源消费所产生的直接碳排放,也包含电力和热力消费所产生的间接碳排放。但能源供应部门依然负有电力和热力碳减排的责任,亦即,同样需要对能源供应部门做碳排放的历史数据分析和未来趋势预测,在分析其碳排放状况的同时,也为能源消费部门的间接碳排放提供数据支撑。
 
-2. Design a solution algorithm based on the model
+# 四、成果要求
 
-Models and algorithms are two independent concepts. The submitted paper must analyze the characteristics of the mathematical model, including the scale and structure of the model, the difficulty of solving it, etc.;
+1、建立完整的数学模型
 
-The algorithm must be designed according to the characteristics of the mathematical model. The paper needs to explain the steps and rationale of the algorithm, including the difficulty of implementation, complexity estimation, and runtime analysis. If a practical algorithm is used, the idea of the algorithm must be explained; The description of the model algorithm must be logically rigorous, clearly structured, and easy to understand.
+模型所用变量和参数都需要解释清楚。所有变量、参数和记号都必须通篇前后一致。
 
-3. Write the program algorithm and use the given data to solve it
+# 2、根据模型设计求解算法
 
-Participants can choose a high-level language or scripting language based on their expertise, or a combination of multiple methods. The solver can be commercial, open-source, or self-developed, and participants can choose according to their own situation.
+模型和算法是两个独立的概念。提交的论文必须对数学模型的特点进行分析,包括模型的规模和结构,求解的难易,等等;
 
-The program must be modular, goal-oriented in structure, and clearly commented.
+算法必须针对数学模型的特点设计。论文需要解释算法的步骤及合理性,包括算法实现的难易,复杂度估计和运行时间分析。如果采用实用性算法,必须解
 
-Participants need to introduce the program and data structure in the appendix of the main text. Cited programs must be marked with their sources.
+释算法的思路;模型算法描述必须逻辑严谨,条理清晰,同时简单易懂。
 
-# V. Data Description
+3、编写程序算法,并使用给定数据进行求解
 
-This competition problem assumes the region is located on the southeast coast of China, with flat terrain, convenient land and water transportation, dense population, developed economy, rich scientific and educational resources, but relatively scarce energy and ecological carbon sink resources.
+程序编写可以按自己的专长选用高级语言或脚本语言,或多种方法的组合,求解器可以是商用、开源、自主开发,由参赛者根据自己的情况选择。
 
-This competition problem provides the following historical data for a region:
+程序必须模块化,结构要面向目标,注释清晰。
 
-Time range: 2010-2020 (Base year for historical data is 2010, 12th Five-Year Plan period is 2011-2015; 13th Five-Year Plan period is 2016-2020).
+参赛选手需要在正文附录中介绍程序和数据结构,引用的程序必须标明出处。
 
-Data format: The original images/embedded table information has been organized into structured CSV files under `data_files/normalized/`, while the original Excel data files are retained for further processing.
+# 五、数据说明
 
-Data content:
+本赛题涉及区域假定位于中国东南沿海,地势平坦,水陆交通便利,人口密集,经济发达,科教资源丰富,但能源及生态碳汇资源相对匮乏。
 
-(1) Population;
+本赛题提供某区域历史数据如下:
 
-(2) Gross output (GDP) and the distribution of output value across three industries and sectors;
+时间范围:2010-2020 年(历史数据的基期是 2010 年,十二五时期为2011-2015 年;十三五时期为 2016-2020 年)。
 
-(3) Total energy consumption and the distribution of energy consumption across three industries and sectors;
+数据格式:原始图片/嵌入表格形式的附表信息已整理为 `数据文件/normalized/` 下的结构化 CSV，同时保留原 Excel 数据文件供进一步处理。
 
-(4) Total energy consumption and the distribution of fossil and non-fossil energy types;
+数据内容:
 
-(5) Energy type structure of the three industries and sectors;
+(1)人口;
 
-(6) Total carbon emissions and their distribution across industries and sectors;
+(2)总产值(GDP)及三次产业与部门的产值分布;
 
-(7) Energy type structure of carbon emissions across the three industries and sectors;
+(3)总能耗及三次产业与部门的能耗分布;
 
-(8) Carbon emission factors for various energy types related to carbon emissions.
+(4)总能耗及化石能源与非化石能源品种分布;
 
-# References
+(5)能源消费的三次产业与部门的品种结构;
 
-[1] Tang Jie et al., Empirical Study on Carbon Emission Peak Based on Kaya Model, Shenzhen Social Sciences, Vol. 5, No. 3, May 2022, pp. 50-59.
+(6)碳排放量总量及产业与部门的分布;
 
-**Appendix Table 1: Statistical Table of Population and Economic Data for a Certain Region**
+(7)碳排放量的三次产业与部门的能源品种结构;
 
-The original table has been converted to a structured CSV and no longer relies on embedded HTML tables. Corresponding data can be found in `data_files/normalized/appendix_1_population_and_economy.csv`.
+(8)碳排放量相关各类能源的碳排放因子。
 
-Note 1: In the "Sub-item" column, "Total" refers to the total value of the indicator in the corresponding "Item" column.
+# 参考文献
 
-Note 2: "Primary industry value added" refers to the value added of the primary industry; similarly, "secondary industry" and "tertiary industry" refer to the second and third industries, respectively.
+[1] 唐杰等,基于 Kaya 模型的碳排放达峰实证研究[J],深圳社会科学,第 5 卷第 3 期,2022年 5 月,第 50-59 页
 
-**Appendix Table 2: Statistical Table of Energy Consumption for a Certain Region**
+附表1、某区域人口与经济数据统计表
 
-The original table has been converted to a structured CSV and no longer relies on embedded HTML tables. Corresponding data can be found in `data_files/normalized/appendix_2_energy_consumption.csv`.
+原始表格已转换为结构化 CSV，不再依赖嵌入 HTML 表格。对应数据见 `数据文件/normalized/appendix_1_population_and_economy.csv`。
 
-Note 1: 10,000 tce means 10,000 tons of standard coal equivalent.
+注释 1:“子项”列中“总量”指对应“项目”列中指标的总值。
 
-Note 2: A negative sign before a value indicates output; a positive sign indicates consumption.
+注释2:一产增加值是指第一产业的增加值,二产和三产亦分别代表第二产业和第三产业。
 
-Note 3: Other processing and conversion includes energy conversion other than power generation and heat supply, such as coal washing, coking, oil refining, gas production, coal product processing, energy recovery, etc.
+# 附表2、某区域能源消费量统计表
 
-**Appendix Table 3: Statistical Table of Energy Consumption Structure by Industrial Sector for a Certain Region**
+原始表格已转换为结构化 CSV，不再依赖嵌入 HTML 表格。对应数据见 `数据文件/normalized/appendix_2_energy_consumption.csv`。
 
-The original table has been converted to a structured CSV and no longer relies on embedded HTML tables. Corresponding data can be found in `data_files/normalized/appendix_3_sector_energy_mix.csv`. The CSV is expanded by "Item-Sub-item-Unit-Detail item".
+注释1:万tce是指万吨标准煤注释2:数值前负号代表产出,数值前正号代表消费
 
-Note 1: Coal, oil products, natural gas, heat, electricity, and other energy sources are different energy categories. Among them, coal, oil products, and other energy sources each include many different subcategories. For example, coal includes raw coal, washed coal, coke, etc.; oil products include crude oil, diesel, gasoline, etc.; other energy sources include clean energy such as biomass, hydrogen, etc., for which the carbon emission factor is considered zero.
+注释3:其他加工转换包括除发电、供热外的能源转换,例如洗选煤、炼焦、炼油、制气、煤制品加工、回收能等。
 
-**Appendix Table 4: Statistical Table of Energy Consumption Structure by Energy Type for a Certain Region**
+附表 3、某区域产业部门能源消费品种结构统计表
 
-The original table has been converted to a structured CSV and no longer relies on embedded HTML tables. Corresponding data can be found in `data_files/normalized/appendix_4_energy_type_structure.csv`. The CSV is expanded by "Item-Sub-item-Unit-Detail item".
+原始表格已转换为结构化 CSV，不再依赖嵌入 HTML 表格。对应数据见 `数据文件/normalized/appendix_3_sector_energy_mix.csv`。CSV 按“项目-子项-单位-细分项”展开。
 
-Note 1: "Other consumption" refers to the consumption of energy consumption sectors outside the energy conversion sector, including the industrial consumption sector, building consumption sector, transportation consumption sector, residential consumption, and agricultural and forestry consumption sector.
+注释1:煤炭、油品、天然气、热力、电力、其他能源为不同的能源大类。其中煤炭、油品、其他能源分别包括了众多不同的能源小类,如煤炭包括原煤、洗精煤、焦炭等;油品包括原油、柴油、汽油等、其他能源包括生物质能、氢能等清洁能源,其碳排放因子视为 0。
 
-Note 2: "Imported electricity" refers to electricity transferred from outside the region, i.e., electricity produced outside the region and transmitted to the local area. It is an important way for provinces and cities with strong energy resource demand to ensure electricity supply within the region. Importing electricity from outside requires transmission line support. The imported electricity will exhibit corresponding emission characteristics based on the resource characteristics of the electricity-producing province.
+附表4、某区域能源消费品种结构统计表
 
-**Appendix Table 5: Statistical Table of Carbon Emissions for a Certain Region**
+原始表格已转换为结构化 CSV，不再依赖嵌入 HTML 表格。对应数据见 `数据文件/normalized/appendix_4_energy_type_structure.csv`。CSV 按“项目-子项-单位-细分项”展开。
 
-The original table has been converted to a structured CSV and no longer relies on embedded HTML tables. Corresponding data can be found in `data_files/normalized/appendix_5_carbon_emissions.csv`.
+注释1:其他消费是指能源转换部门之外,能源消费部门的消费量,包括工业消费部门、建筑消费部门、交通消费部门、居民生活消费和农林消费部门等。
 
-Note 1: Carbon emissions are calculated as the sum of the product of energy consumption by type and the corresponding carbon emission factor.
+注释2:外调电是指外地调入电力,指在外地生产,经过输送到达本地的电力,是能源资源需求旺盛省市保障区内电力供应的重要途径。外地电力调入需要输电线路支持。外地调入电力根据电力生产省份的资源特点会呈现出相应的排放特征。
 
-**Appendix Table 6: Statistical Table of Carbon Emission Factors for Energy Consumption Sectors (1,2) for a Certain Region**
+附表5、某区域碳排放量统计表
 
-The original table has been converted to a structured CSV and no longer relies on embedded HTML tables. Corresponding data can be found in `data_files/normalized/appendix_6_sector_emission_factors.csv`. The CSV is expanded by "Item-Sub-item-Unit-Detail item".
+原始表格已转换为结构化 CSV，不再依赖嵌入 HTML 表格。对应数据见 `数据文件/normalized/appendix_5_carbon_emissions.csv`。
 
-Note 1: Different sectors use different energy types, so the carbon emission factors for the same broad energy category may differ across sectors.
+注释1:碳排放量由各品种能源消费量与对应碳排放因子的乘积之和。
 
-Note 2: The carbon emission factor for a certain energy type ≈ Carbon emissions from consuming that energy / Consumption of that energy. A "-" in the value column indicates that the energy type was not used in that year, so the actual carbon emission factor cannot be calculated.
+附表 6、某区域能源消费部门碳排放因子 1,2统计表
 
-**Appendix Table 7: Statistical Table of Carbon Emission Factors for the Energy Supply Sector (1) for a Certain Region**
+原始表格已转换为结构化 CSV，不再依赖嵌入 HTML 表格。对应数据见 `数据文件/normalized/appendix_6_sector_emission_factors.csv`。CSV 按“项目-子项-单位-细分项”展开。
 
-The original table has been converted to a structured CSV and no longer relies on embedded HTML tables. Corresponding data can be found in `data_files/normalized/appendix_7_energy_supply_emission_factors.csv`. The CSV is expanded by "Item-Sub-item-Unit-Detail item".
+注释1:不同部门之间使用的能源品种不同,因此不同部门间同样大类能源的碳排放因子也有差别。
 
-Note 1: This item refers to the carbon emission factor for local energy processing and conversion.  
-Note 2: Energy losses (except for electricity and heat) do not generate carbon emissions.
+注释2:某种能源的碳排放因子 $\underline { { \cdot } } = \underline { { \cdot } }$ 消费该能源产生的碳排放/该能源的消费量。数值栏中“-”表示该年该项能源未使用,无法计算实际的碳排放因子。
 
-**Appendix Table 8: Statistical Table of Emission Factors for Imported Electricity (1) for a Certain Region**
+附表7、某区域能源供应部门碳排放因子 1统计表
 
-The original table has been converted to a structured CSV and no longer relies on embedded HTML tables. Corresponding data can be found in `data_files/normalized/appendix_8_imported_electricity_emission_factor.csv`.
+原始表格已转换为结构化 CSV，不再依赖嵌入 HTML 表格。对应数据见 `数据文件/normalized/appendix_7_energy_supply_emission_factors.csv`。CSV 按“项目-子项-单位-细分项”展开。
 
-Note 1: The carbon emissions from electricity consumption are related to the power generation method at the electricity's place of origin. The carbon emissions from imported electricity are calculated based on the carbon emission factor of the region where the electricity was produced.
-</output>
+注释1:此项为本地开展能源加工转换的碳排放因子。注释2:损失的能源除电力和热力外不产生碳排放
+
+# 附表8、区外来电排放因子 1统计表
+
+原始表格已转换为结构化 CSV，不再依赖嵌入 HTML 表格。对应数据见 `数据文件/normalized/appendix_8_imported_electricity_emission_factor.csv`。
+
+注释1:电力消费的碳排放与电力产地的发电方式有关。外地调入电力的碳排放按照该电力产地的碳排放因子计算。

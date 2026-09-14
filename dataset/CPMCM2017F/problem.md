@@ -1,155 +1,154 @@
-<output>
-# Construction of Underground Logistics System Network
+# 构建地下物流系统网络
 
-## Data Description
+## 数据说明
 
-For subsequent modeling in this task, only the file "Current_OD_Data_and_Other_Data.xls" will be retained and directly used.
+本题后续建模仅保留并直接依赖 `现状OD数据及其他数据.xls`。
 
-This file contains two core worksheets:
+该文件包含两个核心工作表：
 
-- "Current Full-Day OD"
-  - Provides the freight OD flow matrix between regions and between regions and the 4 logistics parks.
-  - Unit: tons.
-  - Data in the table represent the shipment volume from the horizontal-axis region to the vertical-axis region.
-- "Regional Centers and Areas"
-  - Provides region numbers.
-  - Provides region areas.
-  - Provides coordinates of regional center points, in meters.
-  - Provides regional traffic congestion indices.
+- `现状全天OD`
+  - 给出区域之间以及区域与 4 个物流园区之间的货运 OD 流量矩阵。
+  - 单位为吨。
+  - 表中数据表示横轴区域对纵轴区域的发货量。
+- `各区域中心点及面积`
+  - 给出区域编号。
+  - 给出区域面积。
+  - 给出区域中心点坐标，单位为米。
+  - 给出区域交通拥堵指数。
 
-Apart from the above structured data, no image-related descriptions are retained.
+除以上结构化数据外，不再保留图片相关说明。
 
-## Background and Modeling Object
+## 背景与建模对象
 
-Urban traffic congestion is closely related to the growth of freight vehicles. The Underground Logistics System (ULS) refers to a system that transports goods within and between cities through underground pipelines or tunnels similar to subways. Its main functions include:
+城市交通拥堵与货运车辆增长密切相关。地下物流系统（ULS，Underground Logistics System）是指通过类似地铁的地下管道或隧道，在城市内部及城市之间运输货物的系统。其主要作用包括：
 
-- Reducing the occupation of road space by surface freight vehicles, alleviating traffic congestion;
-- Using clean energy to reduce pollution and energy consumption;
-- Improving the stability and reliability of freight transport.
+- 减少地面货运车辆占道，缓解交通拥堵；
+- 使用清洁动力，降低污染与能耗；
+- 提高货运的稳定性与可靠性。
 
-This task requires building models for node selection, channel design, network improvement, and construction sequencing for a city-level underground logistics network based on data from the Xianlin area of Nanjing.
+本题要求在南京市仙林地区的数据基础上，为城市级地下物流网络建立节点选择、通道设计、网络改进和建设时序模型。
 
-## Basic Characteristics of the Underground Logistics System
+## 地下物流系统的基本特征
 
-1. High construction and operation costs; network forms can be ring, tree, mesh, etc., varying with regional characteristics.
-2. Underground logistics cannot fully replace surface logistics; "multimodal transport" is an important organizational method.
-3. Priority should be given to constructing lines in areas with single cargo types, large and stable flows, and poor surface traffic conditions.
-4. The underground logistics system can adapt to different cargo transport needs; channel dimensions can be designed as required; operating speeds can reach 20 to 60 km/h, with a minimum interval of 2 minutes between two trains in the same direction on the same line.
-5. The underground logistics network consists of primary nodes, secondary nodes, and underground channels between nodes. Nodes at all levels connect to the surface and enable multimodal transport:
-   - Primary nodes connect to logistics parks, using 10-ton large vehicles for underground transport, capable of cross-region cargo transfer;
-   - The total volume of cargo received and dispatched from the surface at a primary node is capped at 4,000 tons; primary nodes are interconnected;
-   - The total volume of cargo received and dispatched from the surface at a secondary node is capped at 3,000 tons; secondary nodes connect to primary nodes outside their own region only through the primary node within their region.
+1. 建造与运营成本高，网络形式可为环形、树形、网状等，并随区域特征变化。
+2. 地下物流无法完全替代地面物流，“多式联运”是重要组织方式。
+3. 货物单一、流量大且稳定、地面交通差的区域应优先建设线路。
+4. 地下物流系统可适应不同货物运输需求，通道尺寸可按需求设计；运行速度可达到 20 至 60 公里/小时，同一线路上同向两班车间隔不少于 2 分钟。
+5. 地下物流网络由一级节点、二级节点和节点间地下通道构成。各级节点均与地面衔接并实现多式联运：
+   - 一级节点与物流园区相连，采用 10 吨大型车辆地下运输，可跨区域调运货物；
+   - 一级节点从地面收发货物总量上限为 4000 吨，一级节点之间连通；
+   - 二级节点从地面收发货物总量上限为 3000 吨，与非本区域一级节点仅通过本区域一级节点连通。
 
-## Vehicle Parameters
+## 车辆参数
 
-- A train typically consists of 4 to 8 vehicles.
-- Two types of vehicles have design load capacities of 10 tons and 5 tons, respectively.
-- Operating speed: 13.5 m/s, approximately 49 km/h.
-- Acceleration and deceleration: 1 m/s².
-- Voltage: three-phase 380 V, frequency 50 Hz, single linear motor induction plate current: 460 A.
-- Turning radius: 70 to 80 meters.
-- Each node can dispatch one train every 12 minutes, including loading/unloading, startup, and waiting time; maximum of 5 trains per hour; operates 18 hours per day, with remaining time for maintenance.
-- Bidirectional double-track (double tunnel) form should be adopted where possible; lines with particularly high freight volumes may be designed with bidirectional four-track (double tunnel).
+- 一班车一般由 4 至 8 节车辆组成。
+- 两种车型的设计载重分别为 10 吨、5 吨。
+- 运行速度为 13.5 米/秒，约 49 公里/小时。
+- 加速度与减速度按 1 米/秒^2 计。
+- 电压为三相 380 伏，频率 50 赫兹，单个直线电机感应板电流 460 安。
+- 转弯半径为 70 至 80 米。
+- 每个节点每 12 分钟可发车一班，含装卸货、启动和等待时间；每小时最多发车 5 班；每天运营 18 小时，其余时间用于检修。
+- 尽量采用双向双轨（双洞）隧道形式；货运量特别大的线路可设双向四轨（双洞）。
 
-## Provided Data
+## 已给数据
 
-The modeling input given in the problem is based on "Current_OD_Data_and_Other_Data.xls", which mainly includes:
+题目给出的建模输入以 `现状OD数据及其他数据.xls` 为准，主要包括：
 
-- Freight OD flows between regions and logistics parks;
-- Coordinates of regional center points;
-- Regional areas;
-- Regional traffic congestion coefficients.
+- 区域与物流园区之间的货运 OD 流量；
+- 各区域中心点坐标；
+- 各区域面积；
+- 各区域交通拥堵系数。
 
-Other relevant data may be obtained independently, but only data that genuinely aids in establishing the underground logistics network for this region should be retained.
+其他相关数据可自行查找，只保留对建立该区域地下物流网络确有帮助的数据。
 
-## Task 1: Selection of Underground Logistics Nodes
+## 任务 1：地下物流节点选择
 
-Objective: Under the dual goals of "alleviating traffic congestion to at least a basic smooth level" and "reducing logistics costs", establish a node selection model to determine the set of nodes for the underground logistics network.
+目标：在“缓解交通拥堵，至少达到基本畅通”和“降低物流成本”两项目标下，建立节点选择模型，确定地下物流网络的节点群。
 
-Results should at least include:
+结果至少应包含：
 
-- Number and locations of primary and secondary nodes;
-- Service area of each node;
-- Actual freight volume of each node;
-- Transfer rate of each primary node.
+- 一级、二级节点的数量及位置；
+- 各节点的服务范围；
+- 各节点的实际货运量；
+- 各一级节点的转运率。
 
-Constraints and Explanations:
+约束与说明：
 
-1. The traffic congestion index ranges from 0 to 10, with every 2 points representing one level:
-   - `0-2`: Smooth
-   - `2-4`: Basically smooth
-   - `4-6`: Mild congestion
-   - `6-8`: Moderate congestion
-   - `8-10`: Severe congestion
-2. It can be approximately assumed that the regional traffic congestion index is proportional to the total freight volume (sum of inflow and outflow) in that region; after proportional conversion, the maximum index can exceed 10. For simplicity, the congestion index is calculated based solely on freight volume.
-3. The transfer rate φ of a primary node is defined as the percentage of goods transported from a logistics park via the nearest primary node to all other primary nodes, relative to the total outbound volume of that logistics park. When transport requirements are met, a lower transfer rate is better.
-4. If a node covers the center point of a region, it is considered to cover that region.
-5. The service radius of all nodes can be freely chosen within a range of 3 km; distances between nodes are unrestricted.
-6. The final transport of goods from secondary nodes to the surface after delivery uses manual or small vehicles and can be considered not to affect traffic.
-7. Goods entering and leaving the four logistics parks should be incorporated into underground transport as much as possible; goods within a region may be decided whether to enter the underground system based on congestion conditions.
+1. 交通拥堵指数取值范围为 0 至 10，每 2 个数为一等级，分别对应：
+   - `0-2` 畅通
+   - `2-4` 基本畅通
+   - `4-6` 轻度拥堵
+   - `6-8` 中度拥堵
+   - `8-10` 严重拥堵
+2. 可近似认为区域交通拥堵指数与该区域总货运量（流入与流出之和）成正比；按比例换算后，指数最大值可以大于 10。为简化计算，拥堵指数仅按货运量计算。
+3. 一级节点转运率 `φ` 的定义为：从物流园区经由最近一级节点转运至其他所有一级节点的货物量，占该物流园区总出货量的百分比。满足运输要求时，转运率越低越好。
+4. 若节点覆盖某区域中心点，则视为覆盖该区域。
+5. 所有节点的服务半径可在 3 公里范围内自由选择，节点间距离不受限制。
+6. 货物从二级节点到地面后的末端运输采用人力或小型车辆，可认为不影响交通。
+7. 进出 4 个物流园区的货物应尽可能纳入地下运输；区域内部货物可根据拥堵情况自行决定是否进入地下系统。
 
-## Task 2: Design of Underground Channel Network
+## 任务 2：地下通道网络设计
 
-Based on the node set, select underground routes to establish the ULS network for the region. If the overall network can be optimized with little change in the transfer rate, the positions of primary and secondary nodes may be adjusted appropriately.
+在节点群基础上选择地下路线，建立该区域的 ULS 网络。若在转运率变化不大的前提下可以优化整体网络，可适当调整一、二级节点位置。
 
-Except for the underground channels from logistics parks to primary nodes, all other underground channels use 5-ton underground transport vehicles.
+除物流园区到一级节点的地下通道外，其余地下通道均采用 5 吨地下运输车辆。
 
-Results should at least include:
+结果至少应包含：
 
-- Network composition, i.e., locations of nodes and channels;
-- Actual freight volume at each node;
-- Locations and actual traffic volumes of channels at each level.
+- 网络构成，即节点与通道的位置；
+- 各节点实际货运量；
+- 各级通道的位置与实际流量。
 
-Constraints and Explanations:
+约束与说明：
 
-1. All goods stored at underground nodes and in channels must be cleared daily.
-2. For any pair of adjacent nodes, the underground logistics channel dimensions are the same in both directions, with the direction having the larger one-way flow used as the design basis.
-3. The objective is to minimize total daily cost. The total daily cost consists of:
-   - Freight transport cost;
-   - Depreciation cost of underground tunnels and nodes.
-4. The average transport cost is calculated as `1 yuan / ton·km`, which already includes vehicle and equipment depreciation and is independent of tunnel dimensions.
-5. Construction costs:
-   - Bidirectional four-track (double tunnel, 10-ton) tunnel: `500 million yuan / km`
-   - Bidirectional double-track (double tunnel, 10-ton) tunnel: `400 million yuan / km`
-   - Bidirectional four-track (double tunnel, 5-ton) tunnel: `350 million yuan / km`
-   - Bidirectional double-track (double tunnel, 5-ton) tunnel: `300 million yuan / km`
-   - Primary node: `150 million yuan / unit`
-   - Secondary node: `100 million yuan / unit`
-6. The design life of both channels and nodes is 100 years, with an annual comprehensive depreciation rate of 1%.
-7. Construction costs for logistics parks themselves and underground nodes within the parks are not considered, but the length of channels starting from the parks must be included in the total cost.
+1. 地下节点和通道内的货物每天必须清仓。
+2. 任意相邻节点之间的地下物流通道，双向尺寸保持一致，以单向流量较大的方向作为设计依据。
+3. 目标为总成本最小。每天总成本由：
+   - 货物运输成本；
+   - 地下物流隧道与节点的折旧成本；
+   两部分构成。
+4. 平均运输成本按 `1 元 / 吨·公里` 计，已计入车辆和设备折旧，与所经隧道尺寸无关。
+5. 建设成本：
+   - 双向四轨（双洞，10 吨）隧道：`5 亿元 / 公里`
+   - 双向双轨（双洞，10 吨）隧道：`4 亿元 / 公里`
+   - 双向四轨（双洞，5 吨）隧道：`3.5 亿元 / 公里`
+   - 双向双轨（双洞，5 吨）隧道：`3 亿元 / 公里`
+   - 一级节点：`1.5 亿元 / 个`
+   - 二级节点：`1 亿元 / 个`
+6. 通道与节点的设计年限均为 100 年，年综合折旧率均为 1%。
+7. 不考虑物流园区自身建设及园区内部地下节点建设，但从园区出发的通道长度需要计入总成本。
 
-## Task 3: Network Improvement
+## 任务 3：网络改进
 
-The first two tasks produce a stepwise designed network, which is not globally optimal. Based on simulation or analysis, determine whether the network needs modification, and consider:
+前两问得到的是分步设计网络，并非全局最优。请根据仿真或分析，判断是否需要修改网络，并考虑：
 
-- Increasing or decreasing the number of nodes;
-- Adjusting node positions or levels;
-- Adding, removing, or changing channel routes;
+- 增加或减少节点数量；
+- 调整节点位置或级别；
+- 增加、减少或改变通道路径；
 
-To reduce the total freight transport mileage, save transport time, and lower transport costs.
+以缩短货物总运输里程、节省运输时间并降低运输成本。
 
-Additionally, discuss from a risk resistance perspective: if a certain channel is interrupted, or if the freight volume in one direction surges, how should the ULS network obtained in Task 2 be adjusted.
+还需要从抗风险角度讨论：若某条通道中断，或某一方向货运量激增，第二问得到的 ULS 网络应如何调整。
 
-## Task 4: Construction Sequencing and Dynamic Optimization
+## 任务 4：建设时序与动态优化
 
-The underground logistics system has high cost, high risk, and is difficult to modify, so top-level design is necessary. Assume:
+地下物流系统造价高、风险大、改建困难，因此需要顶层设计。假设：
 
-- Demand grows at 5% per year over the next 30 years;
-- The underground logistics network system will be completed in 8 years;
-- The length of roads constructed each year is roughly equal;
+- 未来 30 年需求量按每年 5% 增长；
+- 地下物流网络系统按 8 年建设完成；
+- 每年可建设道路长度大致相等；
 
-Provide the construction sequence and evolution process for each route in the network, and compare with the network from Task 3.
+请给出网络各线路的建设时序与演进过程，并与任务 3 中的网络进行比较。
 
-Questions to be answered include:
+需要回答的问题包括：
 
-1. In what order should each route be built, and how should the network evolve year by year.
-2. Compared with the network set in Task 3, what are the differences, advantages, and disadvantages.
-3. As demand grows, is the network designed in Task 3 still feasible?
-4. When do train frequencies and the number of carriages per train reach full capacity, and how to expand capacity, e.g., by increasing network capacity, adding nodes, etc.
+1. 各线路应按什么顺序建设，网络如何逐年演进。
+2. 与任务 3 中设置的网络相比，有哪些差异及优劣。
+3. 随需求增长，任务 3 设计的网络是否仍可行。
+4. 何时班次和每班车厢节数达到满载，以及如何扩容，例如增加线网容量、增设节点等。
 
-## Appendices
+## 附件
 
-- "Current_OD_Data_and_Other_Data.xls"
-  - "Current Full-Day OD": Freight OD flow matrix, in tons; data represent shipments from horizontal-axis region to vertical-axis region.
-  - "Regional Centers and Areas": Regional areas, center point coordinates (in meters), and traffic congestion coefficients.
-</output>
+- `现状OD数据及其他数据.xls`
+  - `现状全天OD`：货运 OD 流量矩阵，单位为吨，表中数据表示横轴区域对纵轴区域的发货量。
+  - `各区域中心点及面积`：区域面积、中心点坐标（单位为米）和交通拥堵系数。

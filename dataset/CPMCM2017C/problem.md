@@ -1,196 +1,162 @@
-# Flight Recovery Problem
+# 航班恢复问题
 
-## 1. Background
+# 1. 背景
 
-With economic development, air travel has become the choice of more and more travelers. However, it is well known that if aircraft flights cannot operate as originally planned, it not only causes huge economic losses to airlines but also brings great inconvenience to travelers. Among the various factors causing flight irregularities, some are unavoidable natural factors such as blizzards, hurricanes, etc., some are unpredictable emergencies such as sudden terrorist attacks, aircraft mechanical failures, etc., and some are due to outdated management methods, such as pilot absence, air traffic control, etc. The table below shows a comparison of on-time rates for major airlines worldwide and some Chinese airlines in February of this year, as published by FlightStats. It can be seen that although China's flight on-time rate is very low, other countries and regions are not optimistic either; for example, the average on-time rate for domestic US flights is only 77%.
+随着经济的发展，航空出行已成为越来越多旅客的选择。但众所周知，飞机航班如果不能按原计划执行，不仅会给航空公司造成巨大的经济损失，同时还会给旅客出行带来极大的不便。在造成航班不正常的种种因素中，有些是不可抗阻的自然因素，如暴风雪、飓风等，有些是不可预测的突发事件，如突发恐怖袭击、飞机机械故障等等，还有些是因为管理手段的落后，比如飞行员缺位、空中管制，等等。下表是FlightStats 网站公布的今年二月份世界主要航空公司和部分中国航空公司航班准点率的比较。可以看出，虽然中国的航班准点率很低，但其他国家和地区也不乐观，比如美国本土的平均航班准点率也只有77%。
 
-| Airline | Rank | On-time % | Airline | Rank | On-time % |
-|---|---|---|---|---|---|
-| Iberia | 1 | 92.45 | United | 19 | 81.99 |
-| Singapore Airlines | 2 | 88.14% | Cathay Pacific | 30 | 75.03 |
-| Delta | 3 | 87.54 | Air China | 38 | 66.55 |
-| American | 6 | 86.2 | China Eastern | 39 | 61.74 |
+<table><tr><td>航空公司</td><td>名次</td><td>准点率%</td><td>航空公司</td><td>名次</td><td>准点率%</td></tr><tr><td>Iberia</td><td>1</td><td>92.45</td><td>United (美联航)</td><td>19</td><td>81.99</td></tr><tr><td>Singapore (新航)</td><td>2</td><td>88.14%</td><td>Cathy Pacific (国泰)</td><td>30</td><td>75.03</td></tr><tr><td>Delta (美三角)</td><td>3</td><td>87.54</td><td>Air China (国航)</td><td>38</td><td>66.55</td></tr><tr><td>American (美航)</td><td>6</td><td>86.2</td><td>China Eastern (东航)</td><td>39</td><td>61.74</td></tr></table>
 
-It should be noted that because Chinese airlines currently have relatively dense flight schedules on major domestic routes, once a flight fails, it can cause a series of chain reactions, affecting the travel of thousands of passengers. Some airlines have not prioritized flight delays as an important matter and lack effective response measures. Adopting a passive "wait and see" attitude may not only cause more unnecessary delays but also ultimately lead to a failed decision. For example, after waiting for 3 hours, an airline finally decides to cancel the flight, and some passengers are rebooked on a flight departing 2 hours later. Such an outcome is obviously worse than announcing the cancellation at the beginning and rebooking passengers on a later flight.
+需要指出的是，由于目前中国航空公司在国内主要航线上航班安排已经比较稠密，一旦某个航班出现故障，就有可能造成一系列的连锁反应，影响成千上万旅客的出行。一些航空公司没有把航班延误作为要事来抓，缺乏有效应对手段。如果抱着“等着瞧”的消极态度，不仅可能造成更多的没有必要的延误，而且还会导致最终产生一个失败的决策。例如航空公司在等待 3 个小时后，最终决定取消该航班，部分旅客被安置到此后 2 小时以后的某航班上。这样的结局显然不如一开始就宣布取消该航班，把旅客延迟到某航班上。
 
-Worldwide, the rapid growth in the number of air travelers in recent years has exceeded the capacity of many major airports. Coupled with abnormal climate changes and an increase in security emergencies in recent years, the flight recovery problem has received increasing attention from civil aviation authorities and major airlines around the world. Major Chinese airlines have also put the automation of flight recovery on their agendas.
+世界范围内，近年来快速增长的航空旅客数量已超过了很多主要机场的容量，加上近年气候的反常变化和安全突发事件的增多，航班恢复问题越来越受到各国民航管理机构和各大航空公司的重视，中国主要航空公司也已经把航班恢复的自动化提到了议事日程上了。
 
-The recent incident of a United Airlines passenger being forcibly removed is superficially a passenger service management issue, but in essence, it is the result of poor flight recovery management. To avoid the absence of crew members from an outstation flight, United urgently dispatched a crew from its Chicago base. Because the flight disruption caused by crew absence could spread throughout the network, United gave them a very high boarding priority. These were all correct decisions and were executed correctly, but in the final step, United staff failed to "auction" the seat until the last moment, leading to this major incident in world aviation history and causing irreparable major losses to United.
+最近发生的美国联航乘客被打事件，表面上是一个旅客服务管理问题，但本质上是航班恢复管理不慎造成的结果。联航为了避免外地航班机组人员缺位，紧急从芝加哥基地调遣机组前往。由于机组缺位造成的航班中断有扩散到整个网络的可能，联航赋予了他们很高的登机优先级。这些都是正确的决策并且被正确地执行了，但在最后环节，联航工作人员没有能把座位“拍卖”坚持到最后时刻，从而导致了世界民航史上的这一重大事件的发生，给联航造成了不可挽回的重大损失。
 
-In fact, the "difficulty" of the flight recovery problem lies not only in the complexity of related factors but more importantly in the timeliness of the recovery plan. After a flight disruption occurs, the sooner the recovery plan is decided and implemented, the better. In the case of manual adjustment, dispatchers can only consider basic factors affecting flight safety; it is difficult to consider the optimization of the global network, let alone passenger itinerary planning or determining the priority of flight recovery based on passenger value information. To take a simple example, if an aircraft in the flight network needs maintenance due to a malfunction, the number of affected flights may not exceed 10. A dispatcher with many years of scheduling experience may need several tens of minutes or even 1-2 hours to manually adjust the flights. It is easy to imagine that if there is a large-scale disruption in the flight network, with dozens or even hundreds of affected flights, expecting a dispatcher to manually adjust the entire network within ten-plus minutes or even a few minutes is definitely wishful thinking. However, solving mathematical optimization models with the help of computers is feasible.
+其实，航班恢复问题的“难”除了相关因素的复杂，更主要的原因在于恢复方案的即时性。航班紊乱发生后，恢复方案的决定和实施是越早越好。在手工调整的情况下，调度员只能考虑到影响飞行安全的一些基本因素，很难考虑到全局网络的优化，更别说旅客的行程规划或根据旅客价值信息确定航班恢复的优先级了。举个最简单的例子，假如飞行网络中有一架飞机出现故障需要检修，受影响的航班可能不超过 10 个，具有多年调度经验的调度员大概需要几十分钟甚至 1~2 小时进行航班手工调整。可以想象，如果飞行网络出现大面积紊乱，受影响的航班可能有几十个甚至上百个，期望调度员手工在十几分钟甚至几分钟内完成整个网络的调整一定是异想天开，但借助于计算机求解数学优化模型却是可行的。
 
-For the final feasibility, two key factors must be addressed: 1. How to create an appropriate mathematical model; 2. How to use a suitable algorithm to quickly solve this mathematical model. Academia has studied the flight recovery problem for a long time and has made good progress, but there are still few practical application solutions in the industry. This is because theoretical research is generally limited to finite time and space, and operational constraints are only a subset of actual constraints. Such methods are difficult for airline operations control departments to adopt directly for production practice. Currently, there are very few products worldwide that provide solutions to the flight recovery problem. Only Sabre has a product with complete functionality that meets various practical needs. This contest problem is designed for these two issues. Sabre conducts academic competitions in universities to increase academic attention on irregular flight recovery research.
+要最终可行，还有两个关键因素必须解决：1. 如何创建合适的数学模型；2. 如何用合适的算法快速求解这个数学模型。学术界研究航班恢复问题已经很久，取得了很好的进展，但业界至今还很少有实际的应用解决方案。因为理论研究一般都局限于有限的时间和空间，运行约束也仅仅是实际约束的部分子集，这样的方法很难被航空公司的运控部门采纳而直接用于生产实践。目前世界上提供解决航班恢复问题的产品寥寥无几，具有完整功能、满足各种实际需求的产品还只有Sabre一家。本赛题就是针对以上这两个问题而设计的。Sabre 公司通过在高校开展学术竞赛来提高学术界对不正常航班的恢复研究的关注度。
 
-In summary, creating appropriate mathematical models and using effective algorithms to solve them are the keys to solving the flight recovery problem. Currently, academia generally uses decomposition methods (e.g., Bender's Decomposition or Column Generation) to solve this type of integer programming model [1][4]. Better algorithms remain to be discovered.
+总而言之，创建合适的数学模型和采用行之有效的算法求解是解决航班恢复问题的关键。目前，学术界一般采用 decomposition（例如 Bender’s Decomposition 或者Column Generation）的方法来求解这一类整数规划模型【1】【4】，更好的算法还有待于发现.
 
-## 2. Problem Introduction
+# 2. 问题介绍
 
-The flight recovery problem is essentially part of the operations recovery problem. Or broadly speaking, flight recovery is operations recovery, including (narrowly defined) flight recovery, crew recovery, and passenger re-accommodation. These three parts are mutually constrained and constitute an overall large-scale operations research optimization problem. This optimization problem has unimaginable complexity and is beyond the computational capacity of current industrial computers. In actual operations, airlines consider flight recovery first in sequential order, then crew recovery on that basis, and finally re-plan passenger itineraries to send them to their respective destinations. Correspondingly, using operations research optimization methods to solve the operations recovery problem also decomposes the overall large problem into sub-problems in sequential stages [1]: first solve the flight recovery problem, then solve the crew recovery problem and the passenger re-accommodation problem on that basis.
+航班恢复问题本质上是运营恢复问题的一部分。或者说，广义的航班恢复就是运营恢复，包括（狭义的）航班恢复（Flight Recovery）、机组恢复（Crew Recovery）和旅客行程重新规划（Passenger Re-accommodation）三部分，它们相互约束，构成一个整体上超大规模的运筹优化问题。这个优化问题具有难以想象的复杂度，不是工业界目前已有计算机的计算能力所及。在实际运营过程中，航空公司是按流程次序先考虑航班恢复，然后在此基础上机组恢复，最后重新规划旅客的行程，把他们送往各自的目的地。相应地，采用运筹优化方法解决运营恢复问题也是按这三步把整个大问题按阶段次序分解成子问题【1】，即首先求解航班恢复问题，在此基础上求解机组恢复问题和旅客行程再规划问题。
 
-It should be noted that due to a lack of information interaction, although each sub-problem can be solved to local optimality, the global optimum is not guaranteed, and infeasible solutions may even appear. Some scholars have proven that integrating two or three sub-problems into a single mathematical model can yield better quality solutions [4]. Therefore, this contest problem on flight recovery consists of four sub-questions, starting from the most basic single fleet type flight recovery, to multi-fleet type recovery, and finally to flight recovery considering passenger itinerary re-planning. To avoid over-complication, this contest problem does not consider crew recovery or passenger re-accommodation.
+需要指出的是，由于缺少信息交互，虽然每个子问题的求解可以达到局部最优，但整体最优却得不到保证，甚至有出现不可行解的可能。已经有学者证明，整合两个或者三个子问题成一个单一数学模型，可以得到更好质量的解【4】。所以本赛题作为航班恢复问题由四个子题目组成，从最基本的单一机型的航班恢复，多机型恢复，最后到考虑旅客行程重新规划的航班恢复。为了避免过于复杂化，本赛题不考虑机组人员的恢复，也不考虑旅客行程重新规划。
 
-For the flight recovery problem, there are typically three methods of flight adjustment: flight delays, aircraft swaps, and flight cancellations. Flight delays and aircraft swaps can occur simultaneously.
+针对航班恢复问题，通常有三种航班调整方法：航班延误、飞机置换和航班取消。航班延误和飞机置换可以同时发生。
 
-### Flight Delays
+# 航班延误
 
-If a flight delay is chosen, the specific delay time (in minutes) must be given. Usually, airlines have a maximum delay time constraint. This contest problem stipulates that the maximum flight delay is 5 hours; i.e., if the delay exceeds 5 hours, the flight must be canceled. With a decision unit of 10 minutes, a flight has 30 delay options. The cost of flight delays, besides reduced passenger satisfaction, is more importantly that connecting passengers may miss their next flight.
+如果选择航班延误，还需要给出具体的延误时间（以分钟为单位）。通常航空公司对延误都有最大延误时间约束，本赛题规定航班最大延误时间为5小时，即延误超过5小时时一定取消该航班。以间隔 10 分钟为一个决策单位，那么一个航班就有 30 个延误决策可选。航班延误的代价除了旅客满意度降低外，更重要的是联程旅客可能赶不上下趟航班。
 
-This contest problem stipulates that a flight's flying time is not affected by delays.
+本赛题规定，飞机的飞行时间不会因延误而受影响。
 
-### Aircraft Swaps
+# 飞机置换
 
-Aircraft swapping means assigning a flight to a different aircraft than originally planned. As shown in the figure below, according to the plan, Flight 1 connecting to Flight 3 is operated by Aircraft A, and Flight 2 connecting to Flight 4 is operated by Aircraft B. However, due to a delay, after Aircraft A finishes Flight 1, there is insufficient ground time to perform Flight 3 in time. Therefore, the dispatcher assigns Flight 3 to Aircraft B and Flight 4 to Aircraft A for execution.
+飞机置换就是将航班安排给不同于原计划执行飞机的其他飞机去执行。如下图所示，按计划，航班 1连接航班 3由飞机 A执行，航班 2连接航班 4由飞机 B执行。但由于延误，飞机A执行完航班1后没有足够时间间隔，无法及时执行航班3。于是，调度员将航班3安排给飞机B，航班4安排给飞机A去执行。
 
-[Figure 1 description: Aircraft Swap]
+图一的信息已转写为文字说明，不再依赖原始图片。对应说明见 [figure_descriptions.md](figure_descriptions.md) 的“图一：飞机置换”。
 
-Aircraft swaps do not necessarily have to be between identical aircraft; airlines can assign flights to any other aircraft that meets the constraints. In practice, it is generally assigned to any aircraft within the same fleet family (e.g., A320) or the same sub-type (e.g., A320-200). Aircraft swapping is usually the best flight recovery solution, as long as the minimum aircraft turnaround time can be met. However, such opportunities are not always available.
 
-Aircraft turnaround time refers to the ground time between an aircraft completing one flight and starting the next flight. This problem stipulates a minimum aircraft turnaround time of 45 minutes.
+飞机置换并不需要在完全相同的飞机之间进行，航空公司可以安排给满足约束条件的任何其它飞机。实际操作中，一般安排给同机型家族（比如 A320 ），或者同子机型（比如 A320-200）的任何一架飞机。飞机置换通常是最佳航班恢复方案，只要能满足最小飞机间隔时间就行。但这种机会不总是存在。
 
-### Flight Cancellations
+飞机间隔时间是指同一架飞机在执行完上一趟航班到执行下一趟航班前的地面停留时间。本题规定最小飞机间隔时间是45分钟。
 
-The meaning of flight cancellation is well known, so the explanation is omitted here. The cost of flight cancellation is obviously the most severe.
+# 航班取消
 
-## 3. Mathematical Model Example
+众所周知航班取消的含义，这里就省略解释。航班取消的代价显然是最严重的。
 
-Below is a simplified linear programming model for the flight recovery problem, provided for contestants to understand this contest problem. Contestants can build upon this model and introduce the specific objectives and constraints of this contest problem, such as minimum aircraft turnaround time, flight connections at the start of the recovery period, etc. However, it should be noted that there are many modeling methods (e.g., the models in the references are different), and there can be many algorithms for the same mathematical model. The specific model and algorithm used, aiming for a balance among algorithm complexity, solution quality, and model conciseness, is up to the contestants.
+# 3. 数学模型示例
 
-[Figure 2 description: Time-Space Network (symbols refer to mathematical model)]
+下面给出一个充分简化了的航班恢复问题的线性规划模型，供参赛者理解本赛题。参赛者可以在本模型的基础上完善并引入本赛题的具体目标和约束，比如最小飞机间隔时间，恢复期开始时航班的衔接，等等。但需要指出的是，建模方法很多（比如参考文献里模型就不一样），针对同一数学模型的算法也可以很多，具体采用什么模型和算法，以期在算法复杂度、解的质量和模型简洁方面达到平衡，由参赛者自己决定。
 
-| Minimize | \(\sum_{f \in F} CancelCost_f \cdot (1 - x_f) + \sum_{f \in F} DelayCost_f \cdot \sum_{t \in T_f} (t - Dpt_f) \cdot x_{ft}\) |
-|---|---|
-| Constraints | \(x_f = \sum_{t \in T_f} x_{ft}, \forall f \in F\) |
-| | \(x_{ft} = \sum_{p \in P} x_{ftp}, \forall t \in T, \forall f \in F\) |
-| | \(y_{atp} = \sum_{f \in F_a^I} \sum_{Dpt_f \leq s < t - Fly_f} x_{fsp} - \sum_{f \in F_a^O} \sum_{Dpt_f \leq s < t} x_{fsp}, \forall a \in A, \forall t \in T, \forall p \in P, s \in T_f\) |
-| Variable Definitions | \(x_f: 0-1 \text{ variable indicating whether flight } f \text{ is operated.}\) |
-| | \(x_{ft}: 0-1 \text{ variable indicating whether flight } f \text{ departs at time } t.\) |
-| | \(x_{ftp}: 0-1 \text{ variable indicating whether flight } f \text{ departs at time } t \text{ by aircraft } p.\) |
-| | \(y_{atp}: 0-1 \text{ variable indicating whether aircraft } p \text{ is at airport } a \text{ at time } t.\) |
-| Parameter Symbols | \(T: \text{ set of time points considered on the time axis}\) |
-| | \(F: \text{ set of all flights}\) |
-| | \(A: \text{ set of all airports}\) |
-| | \(P: \text{ set of all aircraft}\) |
-| | \(T_f \subseteq T: \text{ set of all allowable departure time points for flight } f.\) |
-| | \(Dpt_f: \text{ earliest allowable departure time point for flight } f, Dpt_f = \min\{s: s \in T_f\}.\) |
-| | \(Fly_f: \text{ flight time of flight } f\) |
-| | \(F_a^I \subseteq F: \text{ set of all flights arriving at airport } a.\) |
-| | \(F_a^O \subseteq F: \text{ set of all flights departing from airport } a.\) |
-| | \(CancelCost_f: \text{ cost of canceling flight } f.\) |
-| | \(DelayCost_f: \text{ cost per minute of delay for flight } f.\) |
+图二的信息已转写为文字说明，不再依赖原始图片。对应说明见 [figure_descriptions.md](figure_descriptions.md) 的“图二：时空网络（符号参照数学模型）”。
 
-The following example illustrates the complexity of this linear programming model. Assume a sub-fleet network with \(|A| = 100\) aircraft needs to execute 600 flights. Maximum delay is 5 hours, each flight has \(|T_f| = 30\) delay options, and each delay option can be assigned to any of the 100 aircraft. This roughly yields \(|F| \cdot |T_f| \cdot |P| = 600 * 30 * 100 = 1.8 * 10^6\) choice variables \(x_{ftp}\). It is absolutely impossible to guarantee an optimal solution within the allowed time limit if such a 0-1 integer programming problem with millions of choice variables is directly solved using commercial solvers (e.g., CPLEX or GUROBI). In fact, such a problem could potentially run for days or even years to finish. If our flight recovery problem considers multiple sub-fleets, or reduces the delay decision interval from 10 minutes to 1 minute (completely flexible delay adjustments), the problem becomes even more complex.
 
-In addition to the above time-space network mathematical model, all flights assigned to an aircraft can also be considered as a valid path, and solved using column generation. This can reduce the large number of decision variables generated due to delay times [2].
+<table><tr><td>最小化</td><td><eq>\sum_{f \in F} CancelCost_f \cdot (1 - x_f) + \sum_{f \in F} DelayCost_f \cdot \sum_{t \in T_f} (t - Dpt_f) \cdot x_{ft}</eq></td></tr><tr><td>约束条件</td><td><eq>x_f = \sum_{t \in T_f} x_{ft}, \forall f \in F</eq><eq>x_{ft} = \sum_{p \in P} x_{ftp}, \forall t \in T, \forall f \in F</eq><eq>y_{atp} = \sum_{f \in F_a^I} \sum_{Dpt_f \leq s &lt; t - Fly_f} x_{fsp} - \sum_{f \in F_a^O} \sum_{Dpt_f \leq s &lt; t} x_{fsp}, \forall a \in A, \forall t \in T, \forall p \in P, s \in T_f</eq></td></tr><tr><td>变量定义</td><td><eq>x_f: 0-1 \text{ 变量,用来表示航班 } f \text{ 是否运营.}</eq><eq>x_{ft}: 0-1 \text{ 变量,用来表示航班 } f \text{ 是否在时间点 } t \text{ 起飞.}</eq><eq>x_{ftp}: 0-1 \text{ 变量,用来表示航班 } f \text{ 是否在时间点 } t \text{ 由飞机 } p \text{ 起飞.}</eq><eq>y_{atp}: 0-1 \text{ 变量,用来表示飞机 } p \text{ 在时间点 } t \text{ 是否停在机场 } a.</eq></td></tr><tr><td>参数符号</td><td><eq>T: \text{ 时间轴上所考虑时间点的集合}</eq><eq>F: \text{ 所有航班的集合}</eq><eq>A: \text{ 所有机场的集合}</eq><eq>P: \text{ 所有飞机的集合}</eq><eq>T_f \subseteq T: \text{ 航班 } f \text{ 的所有允许起飞时间点集合.}</eq><eq>Dpt_f: \text{ 航班 } f \text{ 的最早允许起飞时间点, } Dpt_f = \min\{s: s \in T_f\}</eq>.<eq>Fly_f: \text{ 航班 } f \text{ 的飞行时间}</eq><eq>F_a^I \subseteq F: \text{ 所有到达机场为 } a \text{ 的航班集合.}</eq><eq>F_a^O \subseteq F: \text{ 所有起飞机场为 } a \text{ 的航班集合.}</eq><eq>CancelCost_f: \text{ 取消航班 } f \text{ 的成本.}</eq><eq>DelayCost_f: \text{ 航班 } f \text{ 的每分钟的延误成本.}</eq></td></tr></table>
 
-## 4. Contest Questions
+下面举例说明这个线性规划模型的复杂度。假设一个拥有|????| = 100架飞机的子机型网络有 600 个航班需要执行。最大延误时间 5 小时，每个航班有 $\left. T _ { f } \right. = 3 0$ 个延误选择，每个延误选择可以安排给 100 架飞机里的任意一架。这样大致估计共有 | |$\left| T _ { f } \right| \cdot \left| P \right| = 6 0 0 * 3 0 * 1 0 0 = 1 . 8 * 1 0 ^ { 6 }$ 个选择变量 $x _ { f t p }$ 。如果把这样一个有几百万个选择变量的 0-1整数规划问题采用商用求解器（如 CPLEX或 GUROBI）直接求解，绝无可能保证在允许的时间限制内求得最优解。实际上，这样的问题完全有可能运行几天甚或几年才能结束。如果我们的航班恢复问题考虑到多个子机型，或者将 10 分钟的延误决策间隔降低至1分钟（完全灵活地调整延误时间），这个问题将变得更加复杂。
 
-This contest problem has the following requirements and regulations:
+除了上述时空网络的数学模型外，也可以将安排给某架飞机的所有航班考虑为一个有效路径，用列生成的方法去求解。这样可以减少因为延误时间而产生的大量决策变量【2】。
 
-1. All times in the attachments are in Unix format, i.e., the number of seconds since January 1, 1970, 00:00:00 UTC. For conversion from Unix time format to general time format, refer to the conversion formula in the Excel table in the attachment, e.g., (((B2/60)/60)/24) + DATE(1970,1,1). Additionally, all times are assumed to be UTC international standard time.
+# 4. 赛题
 
-2. All flights can only be delayed, not advanced; the earliest departure time cannot be earlier than the originally planned departure time.
+本赛题有如下几个要求和规定：
 
-3. The flight time of each flight is a constant, i.e., the arrival time minus the departure time in the flight data.
+1. 附件里时间的表达均为Unix格式，即从1970年1月1日0时0分0秒算起的秒数。从 Unix 时间格式到一般时间格式的转换可参考附件中 Excel 表格里的转换公式，比如 (((B2/60)/60)/24) + DATE(1970,1,1)。另外，所有时间均假设为 UTC国际标准时间。
 
-4. Ensure that consecutive flights for each aircraft are connected end-to-end, i.e., the arrival airport of the previous flight must be the same as the departure airport of the next flight, and the minimum interval between the arrival time of the previous flight and the departure time of the next flight is 45 minutes.
+2. 所有航班只能延误，不能提前，最早起飞时间不能早于原计划的起飞时间。
 
-5. The first flight of each aircraft must satisfy the following two conditions: (1) The departure airport of the flight must be the same as the aircraft's starting airport; (2) The departure time of the flight must not be earlier than the aircraft's earliest available time.
+3. 各航班的飞行时间是常量，即航班数据中的到达时间减去起飞时间。
 
-6. The arrival time of the last flight of each aircraft must not be later than the aircraft's latest available time.
+4. 保证每架飞机的连续航班能首尾相连，即前一航班的到达机场与后一航班的起飞机场必须相同，而且前一航班到达时间与后一航班起飞时间之间的最小间隔时间为45分钟。
 
-7. The decision time points for flight delays are at 10-minute intervals (e.g., assigned to Aircraft X and departing as planned, assigned to Aircraft X with a 10-minute delay, assigned to Aircraft X with a 20-minute delay, assigned to Aircraft X with a 30-minute delay, etc.). If contestants have the ability to find more flexible delay times through other mathematical models, they may disregard this assumption.
+5. 所有飞机的第一个航班要满足如下两个条件：（1）航班的起飞机场与飞机的起点机场一致，（2）航班的起飞时间不早于飞机的最早可用时间。
 
-8. The capacity of aircraft parking at airports is not considered. All airports are theoretically operational 24 hours a day.
+6. 所有飞机的最后一个航班的到达时间不能晚于飞机的最晚可用时间。
 
-9. Traveling companions refer to passengers who book tickets together and have exactly the same itinerary. They share the same passenger ID and are considered as a whole, i.e., they cannot be split onto different flights.
+7. 航班延误的决策时间点间隔为10分钟（比如，安排给X飞机并按计划起飞，安排给 X飞机并延误 10分钟，安排给 X飞机并延误 20分钟，安排给 X飞机并延误 30 分钟，以此类推）。如果参赛者有能力通过其他的数学模型找出更灵活的延误时间可以不考虑这一假设。
 
-10. All flights, including those during the OVS airport closure period, need to have their delay times considered. To maximize flight protection, try not to cancel flights.
+8. 不考虑机场可停留飞机的容量。理论上所有机场可以全天24小时工作。
 
-11. Format requirements for submitting results: In addition to explaining how to interpret the results in the paper, contestants must also submit the complete new flight schedule as an attachment along with the paper to the designated email. The submitted new flight schedule must meet the following format requirements:
+9. 同行旅客是指一起订票并且行程完全一致的旅客，他们共享同一个旅客号，并作为一个整体考虑，即不能分乘不同的航班。
 
-(1) Although the input data times are in Unix format, all output data times must be in general format, e.g., 4/22/16 16:15 means April 22, 2016, 16:15.
+10. 所有航班，包括机场 OVS 关闭时段内的航班，它们的延误时间都需要被考虑到。为了最大可能保护航班，尽量不取消航班。
 
-(2) Based on the original flight data format (see below), add "New Aircraft Type", "New Aircraft Tail Number", "New Departure Time", "New Arrival Time", and "Delay Time". The column order is as shown in the example below. If necessary, contestants can add new columns after these. If the new departure time and new arrival time differ from the original times, highlight them in bright color.
+11. 数据结果提交的格式要求：参赛者除了在论文中必须叙述如何解读结果外，还
 
-(3) Place the new flight plan results for Questions 1, 2, 3, and 4 in Sheet1, Sheet2, Sheet3, and Sheet4 of the overall output Excel file. The overall Excel file name is "C_team_number.xls". The format of each sheet is as shown in the example below:
+必须提交完整的新航班计划并作为附件与论文一起发送指定邮箱。提交的新航班计划有如下格式要求：
 
-| Unique Flight ID | Departure Time | New Departure Time | Arrival Time | New Arrival Time | Departure Airport | Arrival Airport | Aircraft Type | New Aircraft Type | Aircraft Tail Number | New Aircraft Tail Number | Delay Time | …… |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| | | | | | | | | | | | | …… |
+（1）虽然输入数据的时间都是Unix格式，所有输出数据的时间必须都是一般格式，比如，4/22/16 16:15 表示 2016 年 4 月 22 日 16 时 15 分。
 
-(4) Special note: Except for the external file name, the Excel file content must not contain any information about the contest team; otherwise, the submission will be treated as invalid.
+（2）可以在原航班数据（见后）格式的基础上，添加“新机型号”、“新飞机尾号”、“新起飞时间”、“新到达时间”和“延误时间”。列的次序按下表示例。如有需要，参赛者还可在后面添加新列。新起飞时间和新到达时间与原时间如有不同，请用亮色标出。
 
-Additionally, it should be noted that although a good algorithm design should consider various possibilities of input data, this contest problem is limited to solving the specific cases in the attachment.
+（3）将问题一、问题二、问题三、问题四的新航班计划结果分别放在输出 Excel总表格的 Sheet1、Sheet2、Sheet3、Sheet4 中。该 Excel 总表格的文件名为“C参赛队号.xls”。表格各页的格式如下示例：
 
-Due to the impact of a blizzard, the management has decided to close OVS airport from 18:00 to 21:00 on April 22, 2016. During this period, no flights can take off or land at this airport. All flights before this period are in normal status, and the airport can resume normal operations immediately after this period. Therefore, all flights originally scheduled to take off or land between 18:00 and 21:00 (excluding the times 18:00 and 21:00) on that day need to be rescheduled, and their rescheduling may cause further rescheduling of other flights after the closure. Due to runway limitations at OVS airport, a maximum of 5 aircraft can take off and 5 aircraft can land every 5 minutes. For example, between 21:00 - 21:05 (excluding the time point 21:05), a maximum of 5 departing flights and 5 arriving flights are allowed; their takeoff and landing times can be counted as 21:00. Between 21:05 - 21:10 (excluding the time point 21:10), a maximum of 5 departing flights and 5 arriving flights are allowed; their takeoff and landing times can be counted as 21:05, and so on. Runway limitations do not need to be considered for other airports.
+<table><tr><td>航班唯一编号</td><td>起飞时间</td><td>新起飞时间</td><td>到达时间</td><td>新到达时间</td><td>起飞机场</td><td>到达机场</td><td>飞机型号</td><td>新飞机型号</td><td>飞机尾号</td><td>新飞机尾号</td><td>延误时间</td><td>......</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
 
-The attachment provides all flight schedules, aircraft, and passenger information for the relevant time period for this airline. Excerpts are provided below for understanding.
+（4）特别注意在该 Excel 总表格除外部文件名外，表格内容中不能有参赛队的任何信息，否则会当废卷处理。
 
-### Flight Data (Schedules) Example
+另外需要指出，虽然好的算法设计应该考虑到输入数据的各种不同可能性，本赛题局限于求解附件里的具体案例。
 
-| Unique Flight ID | Departure Time | Arrival Time | Departure Airport | Arrival Airport | Aircraft Type | Aircraft Tail Number | …… |
-|---|---|---|---|---|---|---|---|
-| 174774150 | 1461341700 | 1461348120 | OVS | LEH | 9 | 41098 | |
-| 174774124 | 1461351000 | 1461356760 | LEH | OVS | 9 | 41098 | |
-| 174777506 | 1461393900 | 1461399900 | OVS | FUK | 9 | 41098 | |
-| 174777482 | 1461403200 | 1461409500 | FUK | OVS | 9 | 41098 | |
-| 174777574 | 1461413400 | 1461422400 | OVS | KMM | 9 | 41098 | |
-| 174773996 | 1461325560 | 1461335280 | GAZ | OVS | 9 | 51098 | |
-| ... | ... | ... | ... | ... | ... | ... | |
+由于受到暴风雪的影响，管理部门决定在 2016年 4月 22 日的 18:00到 21:00之间关闭机场 OVS。在该时间段内该机场不能起飞或降落任何航班，而该时间段之前的所有航班都处于正常状态，该时间段之后机场可立即恢复正常起降。因此，原定在该日18:00 至 21:00 之间（不包括 18：00 和 21：00 这两个时刻）起降的所有航班都需要重新安排，而且它们的重新安排可能造成关闭后其它航班的重新安排。由于 OVS 机场的跑道限制，该机场每 5 分钟最多能起飞 5 架飞机，同时降落 5 架飞机。例如在 21:00 -21:05 之间（不包括 21:05 时间点）最多有 5 个起飞航班和 5 个降落航班，其起飞和降落时间都可以按 21:00计算；在 21:05 - 21:10之间（不包括 21:10时间点）最多有 5个起飞航班和5个降落航班，其起飞和降落时间都可以按21:05计算；以此类推。其它机场不需要考虑跑道限制。
 
-### Aircraft Data (Aircraft) Example
+附件中给出了该航空公司在相关时间段内所有航班计划、飞机和旅客信息。摘录部分如下以便理解。
 
-| Aircraft Tail Number | Aircraft Type | Earliest Available Time | Latest Available Time | Starting Airport | Seat Capacity | …… |
-|---|---|---|---|---|---|---|
-| 41098 | 9 | 1461333600 | 1461426000 | OVS | 87 | |
-| 51098 | 9 | 1461325560 | 1461426000 | GAZ | 87 | |
-| 32098 | 9 | 1461330660 | 1461445800 | VOR | 87 | |
-| 42098 | 9 | 1461302220 | 1461424200 | OVS | 87 | |
-| 82098 | 9 | 1461326400 | 1461428400 | OVS | 87 | |
-| 23098 | 9 | 1461330000 | 1461444600 | QSM | 87 | |
-| 14098 | 9 | 1461326820 | 1461428700 | OVS | 87 | |
-| 44098 | 9 | 1461325620 | 1461423900 | OVS | 87 | |
-| 64098 | 9 | 1461323880 | 1461482400 | OVS | 87 | |
-| 15098 | 9 | 1461326220 | 1461510000 | OVS | 87 | |
-| 75098 | 9 | 1461323700 | 1461445800 | OVS | 87 | |
-| ... | ... | ... | ... | ... | ... | |
 
-### Passenger Data (Paxinfo) Example
+航班数据（Schedules）示例
 
-| Passenger ID | Unique Flight ID | Number of Traveling Companions |
-|---|---|---|
-| 1 | 174777880 | 14 |
-| 1 | 174781120 | 14 |
-| 2 | 174773867 | 7 |
-| 2 | 174778110 | 7 |
-| 3 | 174778406 | 10 |
-| 3 | 174777718 | 10 |
-| 4 | 174777706 | 11 |
-| 4 | 174777942 | 11 |
-| ... | ... | ... |
 
-If a passenger ID corresponds to multiple records, it means that passenger ID is taking multiple connecting flights. For example, Passenger ID 1 takes flights 174777880 and 174781120. If a passenger ID corresponds to only one record, it means that passenger ID is taking only one direct flight. This data is only used for solving Question 4.
+<table><tr><td>航班唯一编号</td><td>起飞时间</td><td>到达时间</td><td>起飞机场</td><td>到达机场</td><td>飞机型号</td><td>飞机尾号</td><td>......</td></tr><tr><td>174774150</td><td>1461341700</td><td>1461348120</td><td>OVS</td><td>LEH</td><td>9</td><td>41098</td><td></td></tr><tr><td>174774124</td><td>1461351000</td><td>1461356760</td><td>LEH</td><td>OVS</td><td>9</td><td>41098</td><td></td></tr><tr><td>174777506</td><td>1461393900</td><td>1461399900</td><td>OVS</td><td>FUK</td><td>9</td><td>41098</td><td></td></tr><tr><td>174777482</td><td>1461403200</td><td>1461409500</td><td>FUK</td><td>OVS</td><td>9</td><td>41098</td><td></td></tr><tr><td>174777574</td><td>1461413400</td><td>1461422400</td><td>OVS</td><td>KMM</td><td>9</td><td>41098</td><td></td></tr><tr><td>174773996</td><td>1461325560</td><td>1461335280</td><td>GAZ</td><td>OVS</td><td>9</td><td>51098</td><td></td></tr><tr><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td></td></tr></table>
 
-### Flow Control Data (Airport Closures) Example
 
-| Airport | Closure Start Time | Closure End Time |
-|---|---|---|
-| OVS | 1461348000 | 1461358800 |
+飞机数据（Aircrafts）示例
 
-**Question 1:** Without considering passenger information, how to re-plan the flight schedule for aircraft type 9 (ignoring other aircraft types), and develop a departure timetable (giving delay minutes) such that all flights originally assigned to type 9 are as little canceled as possible, while ensuring the overall delay time for all type 9 flights is minimized? This question can refer to reference [3].
 
-**Question 2:** Without considering passenger information, assume that all aircraft of the same type have the same passenger capacity, and there is no cost for flight adjustments within the same type, but there is a cost for adjustments between different types. For example, aircraft DIBPV belongs to the 320 type, aircraft COBPV belongs to the 321 type. Flight 174774110 was originally scheduled to be operated by aircraft DIBPV. If flight 174774110 is assigned to aircraft COBPV, an additional cost is incurred. Assume this additional cost is equivalent to a flight delay of half an hour (swaps and delays may occur simultaneously, so costs are cumulative). Under this assumption, how to re-plan the aircraft flights (including all flights of all types), and develop a departure timetable (giving delay minutes) so that the original flights are as little canceled as possible, while ensuring the overall delay time for all flights is minimized?
+<table><tr><td>飞机尾号</td><td>飞机型号</td><td>最早可用时间</td><td>最晚可用时间</td><td>起点机场</td><td>座位数</td><td>......</td></tr><tr><td>41098</td><td>9</td><td>1461333600</td><td>1461426000</td><td>OVS</td><td>87</td><td></td></tr><tr><td>51098</td><td>9</td><td>1461325560</td><td>1461426000</td><td>GAZ</td><td>87</td><td></td></tr><tr><td>32098</td><td>9</td><td>1461330660</td><td>1461445800</td><td>VOR</td><td>87</td><td></td></tr><tr><td>42098</td><td>9</td><td>1461302220</td><td>1461424200</td><td>OVS</td><td>87</td><td></td></tr><tr><td>82098</td><td>9</td><td>1461326400</td><td>1461428400</td><td>OVS</td><td>87</td><td></td></tr><tr><td>23098</td><td>9</td><td>1461330000</td><td>1461444600</td><td>QSM</td><td>87</td><td></td></tr><tr><td>14098</td><td>9</td><td>1461326820</td><td>1461428700</td><td>OVS</td><td>87</td><td></td></tr><tr><td>44098</td><td>9</td><td>1461325620</td><td>1461423900</td><td>OVS</td><td>87</td><td></td></tr><tr><td>64098</td><td>9</td><td>1461323880</td><td>1461482400</td><td>OVS</td><td>87</td><td></td></tr><tr><td>15098</td><td>9</td><td>1461326220</td><td>1461510000</td><td>OVS</td><td>87</td><td></td></tr><tr><td>75098</td><td>9</td><td>1461323700</td><td>1461445800</td><td>OVS</td><td>87</td><td></td></tr><tr><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td></td></tr></table>
 
-**Question 3:** Further considering aircraft passenger capacity, assume that the cost of adjusting flights between different types not only includes the half-hour delay itself but also the cost of passengers who cannot board (still not considering passenger connecting information; i.e., assume all passenger itineraries are direct, and assume all flights have 100% load factor). For example, aircraft DIBPV has a capacity of 140 passengers, and aircraft COBPV has a capacity of 170 passengers. If a flight originally operated by COBPV is assigned to DIBPV, 30 passengers will not be able to board due to lack of seats. However, if the original flight of DIBPV is assigned to COBPV, this situation does not occur. Assume that one passenger unable to board is equivalent to a 2-hour delay for that passenger. How should flights be re-planned to ensure the overall passenger delay time is minimized?
 
-**Question 4:** Based on Question 2, assume that adjusting flights between different types does not incur any cost. We provide passenger itinerary information in the passenger data, including passenger ID, number of traveling companions, and corresponding flights. A minimum interval of 45 minutes is required for connections between consecutive flights in a passenger's itinerary. For example, flight 174778458 on the 23rd (02:05 JOG—03:00 OVS) and flight 174777524 on the 23rd (05:50 OVS – 08:10 XVS) have an interval of 2 hours 50 minutes. Passenger delay is calculated based on the passenger's planned arrival time at the final destination. For example, in the case of passenger ID 6, the planned arrival time at XVS is 08:10 on the 23rd. If the passenger arrives no later than that time, the delay is 0. If the arrival time at XVS is 08:40 on the 23rd, the delay is 30 minutes. Considering the number of traveling companions for passenger ID 6 is 8, the total delay is \(8 * 30 = 240\) minutes. Assume that if passenger ID 6 ultimately cannot reach the destination, it is equivalent to a total delay of \(8 * 24\) hours. How should flights be re-planned to ensure the overall passenger delay time is minimized? If a flight number corresponding to a passenger ID is not found in the flight schedule, that passenger does not need to be considered. If a flight has no corresponding passenger information, it can be assumed that the flight currently has no passengers, so delaying that flight has no cost.
+旅客数据（Paxinfo）示例
 
-## References
 
-[1] Jon D. Petersen, Gustaf Sölveling, John-Paul Clarke, Ellis L. Johnson, and Sergey Shebalov (2012). An Optimization Approach to Airline Integrated Recovery. Transportation Science, 46(4), 482-500
+<table><tr><td>旅客号</td><td>航班唯一编号</td><td>同行旅客数量</td></tr><tr><td>1</td><td>174777880</td><td>14</td></tr><tr><td>1</td><td>174781120</td><td>14</td></tr><tr><td>2</td><td>174773867</td><td>7</td></tr><tr><td>2</td><td>174778110</td><td>7</td></tr><tr><td>3</td><td>174778406</td><td>10</td></tr><tr><td>3</td><td>174777718</td><td>10</td></tr><tr><td>4</td><td>174777706</td><td>11</td></tr><tr><td>4</td><td>174777942</td><td>11</td></tr><tr><td>...</td><td>...</td><td>...</td></tr></table>
 
-[2] J. M. Rosenberger, E. L. Johnson, G. L. Nemhauser (2003). Rerouting Aircraft for Airline Recovery. Transportation Science, 37(4), 408–421.
+如果一个旅客号对应多个记录表示该旅客号搭乘多个联程航班，例如旅客号1搭乘了航班174777880和航班174781120。如果一个旅客号只对应一个记录则表示该旅客号只搭乘一个直飞航班。该数据只用于求解第四问。
 
-[3] Ahmad I. Z. Jarrah, Gang Yu, Nirup Krishnamurthy, and Ananda Rakshit (1993). A Decision Support Framework for Airline Flight Cancellations and Delays. Transportation Science, 27(3), 266-280.
+流控数据（Airportclosures）示例
 
-[4] Stephen J. Maher (2015). Solving the Integrated Airline Recovery Problem Using Column-and-Row Generation. Transportation Science, 50(1), 216-237
+<table><tr><td>机场</td><td>关闭开始时间</td><td>关闭结束时间</td></tr><tr><td>OVS</td><td>1461348000</td><td>1461358800</td></tr></table>
+
+第一问：不考虑旅客信息，如何重新规划机型 9（不考虑其他机型）的航班计划，制定起飞时间表（给出延误分钟），使得所有原计划安排给机型 9 的航班尽可能不被取消，同时保证机型9的所有航班总体延误时间最短？此题可参考文献【3】。
+
+第二问：不考虑旅客信息，假定同一机型的所有飞机的载客量相同，其间航班调整没有成本，但在不同机型间调整有成本。比方说飞机 DIBPV 属于 320 机型，飞机COBPV 属于 321 机型，航班 174774110 原计划是安排给飞机 DIBPV 执行，如果将174774110分配给飞机 COBPV 执行则需要产生额外的成本。假设此额外成本等价于航班延误半小时（置换和延误有可能会同时发生，则成本叠加）。在这样的假设下如何重新规划飞机航班（包括所有机型的所有航班），制定起飞时间表（给出延误分钟）使原计划航班尽可能不被取消，同时保证所有航班总体延误时间最短？
+
+第三问：进一步考虑飞机的载客量，假设在不同机型间调整航班的成本除了航班本身延误半小时外，还要加上不能登机旅客的成本（这里仍不考虑旅客的联程信息，即假定旅客行程都是直达的，并假设所有航班都是 100%的上座率）。比如飞机 DIBPV的载客量是140人，COBPV的载客量是170人。如果将飞机COBPV的航班分给DIBPV去执行，将会有 30 名旅客因没有座位而无法登机。但如果将 DIBPV 的原计划航班分配给COBPV去执行则没有这种情况。假设一名旅客无法登机与该旅客延误2小时的成本相当，该如何重新规划航班以保证旅客总体延误时间最短？
+
+第四问：在第二题的基础上，假设在不同机型间调整航班不考虑成本。我们在旅客数据中提供了旅客的行程信息，包括旅客号，同行旅客数量，和相应的航班。每个旅客行程中的相连航班间最少需要 45 分钟间隔时间用于中转，如 23 日的航班174778458（02:05 JOG—03:00 OVS）与 23 日的航班 174777524 (05:50 OVS – 08:10 XVS)的间隔时间为 2小时 50分钟。旅客的延误按照旅客计划到达最终目的地时间为基准计算。例如在案例中旅客号为 6的旅客计划到达 XVS时间是 23日 08:10，如果不晚于该时间到达则延误为 0，如果到达 XVS 时间是 23 日 08:40 则延误时间是 30 分钟，考虑旅客号为 6 的同行旅客数量为 8，则总体延误时间是 $8 ^ { * } 3 0 { = } 2 4 0$ 分钟。假定旅客号为 6 的旅客最终不能到达目的地相当于总体延误了 8*24 小时。该如何重新规划航班以保证旅客总体延误时间最短？如果某旅客号对应的航班号在航班表里找不到相应记录则不需要考虑该旅客。如果某航班没有对应的旅客信息，可认为该航班目前没有乘客，则延误该航班没有成本代价。
+
+# 参考文献
+
+
+
+[1] Jon D. Petersen, Gustaf Sölveling, John-Paul Clarke, Ellis L. Johnson, and Sergey Shebalov (2012). An Optimization Approach to Airline Integrated Recovery. Transportation Science, 46(4), 482-500 
+
+
+
+
+
+[2] J. M. Rosenberger, E. L. Johnson, G. L. Nemhauser(2003). Rerouting Aircraft for Airline Recovery. Transportation Science, 37(4), 408–421. 
+
+
+
+
+
+[3] Ahmad I. Z. Jarrah, Gang Yu, Nirup Krishnamurthy, and Ananda Rakshit (1993). A Decision Support Framework for Airline Flight Cancellations and Delays. Transportation Science, 27(3), 266-280. 
+
+
+
+
+
+[4] Stephen J. Maher (2015). Solving the Integrated Airline Recovery Problem Using Column-and-Row Generation. Transportation Science, 50(1), 216-237 
+

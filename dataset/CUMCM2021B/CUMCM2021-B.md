@@ -1,34 +1,32 @@
-<output>
-# Problem B: Preparation of C4 Olefins via Ethanol Coupling
+# B 题 乙醇偶合制备 C4 烯烃
 
-C4 olefins are widely used in the production of chemical products and pharmaceuticals. Ethanol is the raw material for the preparation of C4 olefins. In the preparation process, the catalyst combination (i.e., the combination of Co loading, Co/SiO2 to HAP loading ratio, and ethanol concentration) and temperature will affect the selectivity of C4 olefins and the yield of C4 olefins (see appendix for terminology explanations). Therefore, it is of great significance and value to explore the process conditions for the catalytic coupling of ethanol to produce C4 olefins through the design of catalyst combinations.
+C4 烯烃广泛应用于化工产品及医药的生产，乙醇是生产制备 C4 烯烃的原料。在制备过程中，催化剂组合（即：Co 负载量、Co/SiO2 和 HAP 装料比、乙醇浓度的组合）与温度对 C4 烯烃的选择性和 C4 烯烃收率将产生影响（名词解释见附录）。因此通过对催化剂组合设计，探索乙醇催化偶合制备 C4 烯烃的工艺条件具有非常重要的意义和价值。
 
-A chemical laboratory conducted a series of experiments with different catalysts at different temperatures, and the results are shown in Appendices 1 and 2. Please use mathematical modeling to solve the following problems:
+某化工实验室针对不同催化剂在不同温度下做了一系列实验，结果如附件1和附件2所示。请通过数学建模完成下列问题：
 
-(1) For each catalyst combination in Appendix 1, study the relationship of ethanol conversion rate and C4 olefin selectivity with temperature, and analyze the test results at different times for a given catalyst combination at 350°C in one experiment as given in Appendix 2.  
-(2) Investigate the effects of different catalyst combinations and temperatures on the ethanol conversion rate and the selectivity of C4 olefins.  
-(3) How to choose the catalyst combination and temperature to maximize the yield of C4 olefins under the same experimental conditions? If the temperature is required to be below 350°C, how should the catalyst combination and temperature be chosen to maximize the yield of C4 olefins?  
-(4) If it is allowed to add 5 more experiments, how should they be designed? Provide detailed reasoning.
+(1) 对附件 1 中每种催化剂组合，分别研究乙醇转化率、C4 烯烃的选择性与温度的关系，并对附件 2 中 350 度时给定的催化剂组合在一次实验不同时间的测试结果进行分析。  
+(2) 探讨不同催化剂组合及温度对乙醇转化率以及 C4 烯烃选择性大小的影响。  
+(3) 如何选择催化剂组合与温度，使得在相同实验条件下 C4 烯烃收率尽可能高。若使温度低于 350 度，又如何选择催化剂组合与温度，使得 C4 烯烃收率尽可能高。  
+(4) 如果允许再增加 5 次实验, 应如何设计, 并给出详细理由。
 
-# Appendix: Terminology Explanations and Appendix Descriptions
+# 附录：名词解释与附件说明
 
-Temperature: Reaction temperature.
+温度：反应温度。
 
-Selectivity: The proportion of a particular product among all products.
+选择性：某一个产物在所有产物中的占比。
 
-Time: The reaction time of the catalyst under the ethanol atmosphere, in minutes (min).
+时间：催化剂在乙醇氛围下的反应时间，单位分钟（min）。
 
-Co loading: The weight ratio of Co to SiO2. For example, "Co loading of $1\mathrm{wt}\%$" indicates a weight ratio of Co to SiO2 of 1:100, denoted as "$1\mathrm{wt}\% \mathrm{Co} / \mathrm{SiO2}$", and so on.
+Co 负载量：Co 与 SiO2 的重量之比。例如，“Co 负载量为  $1\mathrm{wt}\%$ ”表示 Co 与 SiO2 的重量之比为 1:100，记作“ $1\mathrm{wt}\% \mathrm{Co} / \mathrm{SiO2}$ ”，依次类推。
 
-HAP: A catalyst support, with the Chinese name hydroxyapatite.
+HAP: 一种催化剂载体, 中文名称羟基磷灰石。
 
-Co/SiO2 to HAP loading ratio: The mass ratio of Co/SiO2 to HAP. For example, the catalyst combination labeled A14 in Appendix 1, "33mg 1wt%Co/SiO2-67mg HAP-ethanol concentration 1.68ml/min", indicates a mass ratio of Co/SiO2 to HAP of 33mg:67mg, with ethanol added at a rate of 1.68 ml per minute, and so on.
+Co/SiO2和HAP装料比：指Co/SiO2和HAP的质量比。例如附件1中编号为A14的催化剂组合“33mg 1wt%Co/SiO2-67mg HAP-乙醇浓度1.68ml/min”指Co/SiO2和HAP质量比为33mg：67mg且乙醇按每分钟1.68毫升加入，依次类推。
 
-Ethanol conversion rate: The single-pass conversion rate of ethanol per unit time, calculated as $100\% \times$ (ethanol feed volume - ethanol residual volume) / ethanol feed volume.
+乙醇转化率：单位时间内乙醇的单程转化率，其值为  $100\% \times$  （乙醇进气量-乙醇剩余量)/乙醇进气量。
 
-C4 olefin yield: This value is ethanol conversion rate $\times$ C4 olefin selectivity.
+C4 烯烃收率：其值为乙醇转化率  $\times$  C4 烯烃的选择性。
 
-Appendix 1: Performance data table. In the table, ethylene, C4 olefins, acetaldehyde, and fatty alcohols with carbon numbers 4–12 are all reaction products; for catalyst experiments numbered A1–A14, loading method I was used; for those numbered B1–B7, loading method II was used.
+附件1：性能数据表。表中乙烯、C4烯烃、乙醛、碳数为4-12脂肪醇等均为反应的生成物；编号A1~A14的催化剂实验中使用装料方式I，B1～B7的催化剂实验中使用装料方式II。
 
-Appendix 2: Test data for a given catalyst combination at 350°C.
-</output>
+附件2：350度时给定的某种催化剂组合的测试数据。

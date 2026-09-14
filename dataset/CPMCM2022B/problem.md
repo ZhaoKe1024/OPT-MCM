@@ -1,136 +1,139 @@
-<output>
-**Problem B of the 2022 China Graduate Mathematical Contest in Modeling (Huawei Problem)**
+2022年中国研究生数学建模竞赛**B**题（华为题目）
 
-# **Square Component Batch Optimization Problem**
+# **方形件组批优化问题**
 
-## **I. Background**
+# **一、背景介绍**
 
-Smart manufacturing has been designated as the main direction of "Made in China 2025". Personalized customization, shorter product and system life cycles, and interconnected service models have become key competitive points for enterprises undergoing smart manufacturing transformation. Taking products in discrete industries as examples, such as electronic devices, automobiles, aerospace components, etc., these products rely on mechanical design, can be processed separately, flexibly assembled, and come in a wide variety of similar product types. For such products, customer demands are difficult to enumerate, order scales are hard to predict, and product quality requirements are extremely high. The "personalized customization" service model thus requires enterprises to have efficient and fast demand analysis and product design capabilities, flexible and lean production processes, and complete and refined full-process production management and control capabilities.
+智能制造被“中国制造2025”列为主攻方向, 而个性化定制、更短的产品及系统生命周期、互联互通的服务模式等成为目前企业在智能制造转型中的主要竞争点。以离散行业中的产品为例，如电子器件、汽车、航空航天零部件等，这些产品均是依赖于机械设计、可分散加工、可灵活组装且同类产品款式极多。对于此类产品，客户可能提出的产品需求难以穷举、订单规模难以预测且产品质量要求极高。此时“个性化定制”的服务需求则要求企业具有高效快速的需求分析及产品设计能力、具有柔性且精益的生产流程、具有完整且精细的全流程生产管控能力。
 
-Square component products (also known as panel-type products) are a category of products assembled from several panel-type fittings after flat processing, with板材 (panel/board) as the primary raw material. Common manufacturers of square component products, such as those in 3C (computing, communication, consumer electronics), panel furniture, glass, sheet metal parts, etc., mostly adopt "multi-variety, small-batch" personalized customized production. Due to the large number of orders, production organization usually adopts a mode of "order batching + batch production + order sorting". Order batching is used to achieve batch cutting, improving raw material utilization, and after processing, products are sorted according to different customer orders.
+方形件产品（也称板式类产品）是以板材为主要原片、通过平面加工后的几种板式配件装配而形成的一类产品。常见方形件产品制造企业，如3C(计算、通讯、消费电子)、板式家具、玻璃、钣金件等行业，多采用“多品种小批量”的个性化定制生产，由于企业订单数量庞大，生产组织通常采用“订单组批+批量生产+订单分拣”的模式，通过使用订单组批来实现批量切割，提高原材料的利用率，加工完成后再按不同客户订单进行分拣。
 
-In the above personalized customization production mode, **order batching** and **layout optimization** are crucial. **Order batching** involves combining different orders into several batches to realize batch production. When batching mass orders of small quantity, many varieties, and large scale, if the batch size is too small, material utilization is low and production efficiency is low; if the batch size is too large, material utilization may increase, but order delivery times cannot be guaranteed, order sorting difficulty increases, production efficiency decreases, and buffer capacity may be insufficient causing congestion, etc. The contradiction between personalization and production efficiency needs to be resolved.
+上述个性化定制生产模式中的**订单组批**与**排样优化**至关重要，**订单组批**是将不同订单组成若干批次,实现订单的批量化生产。在对小批量、多品种、大规模的订单进行组批生产时，如果组批批次太小，材料利用率低，生产效率低；如果组批批次太大，材料利用率会提高，但订单交货期得不到保证，订单分拣难度提高，生产效率降低，缓冲区容量不足而造成堵塞等，需要解决个性化与生产高效性之间的矛盾。
 
-Layout optimization is essentially a cutting stock problem (also called a cutting and packing problem). The optimization objective is to rationally plan the layout of square components on the sheet to reduce material waste during cutting and simplify the cutting process. This problem is a combinatorial optimization problem with high computational complexity and an important branch of operations research. Cutting, as the first step in the production chain of products and parts in many manufacturing enterprises, consumes considerable materials and resources. How to improve material utilization and reduce raw material consumption is a key issue enterprises must address to reduce resource and energy waste and fulfill environmental responsibilities.
+排样优化本质上一个下料问题（也称切割填充问题），优化的目的是合理规划方形件在板材上的布局，以减少下料过程中存在板材浪费，简化切割过程。此问题是一种计算复杂度很高的组合优化问题，也是运筹学中的一个重要分支。下料作为众多制造企业生产链中产品及零部件生产的第一道工序，消耗的材料和资源不容小视，如何提高材料利用率，降低原材料消耗，是企业减少资源和能源浪费，承担环境责任所要解决的关键问题。
 
-## **II. Problem Description**
+# **二、问题描述**
 
-**Order Batching Problem**: Considering constraints such as order delivery dates, equipment capacity load, storage capacity, material utilization, production efficiency, and production process constraints, perform batching optimization on production orders. Orders with the same material, similar delivery dates, and similar processes are arranged in the same production batch. Through order batching optimization, delivery dates are guaranteed, raw material utilization is improved, and equipment production efficiency is increased. For ease of data processing and to reflect the essence of the problem, all orders in this competition have the same delivery date, so no distinction is made. A batch is defined as a set of orders that completes all tasks of several orders and contains no incomplete order tasks.
+**订单组批问题**:在考虑订单交货期、设备产能负荷、仓储容量、材料利用率、生产效率、生产工艺约束等因素下,对生产订单进行组批优化。使具有相同材质、交货期相近、工艺相似的订单安排在同一个生产批次, 通过订单组批优化来保证交货期, 提高原材料的利用率，提高设备生产效率等。为便于统一处理数据和体现问题本质，本次赛题所有订单的交货期均相同，不做区分。批次的定义为完成若干订单全部任务且不含任何不完整订单任务的订单集合。
 
-**Cutting Stock Optimization Problem (also called Layout Optimization Problem)**: Based on the dimensions and quantities of square components within the same production batch, select the specifications and quantities of raw sheets for cutting layout optimization to maximize sheet raw material utilization. According to the process requirements of the cutting operation, the layout plan must satisfy the "guillotine cut" constraint (any straight cut must ensure the sheet can be separated; in other words, each straight cut divides the sheet into two pieces). The cutting stock optimization problem is a square component layout optimization problem on panels under the "guillotine cut" constraint.
+**下料优化问题（也称排样优化问题）**:根据同一生产批次内方形件的尺寸与数量,选择原片的规格和数量,进行下料排样优化,最大化板材原片利用率。依据切割工序的工艺要求,排样方案必须满足“一刀切”（也称齐头切，Guillotine cut)约束(任何一次直线切割都要保证板材可分离，换言之，每次直线切割使得板材分成两块)。下料优化问题属于具有“一刀切”约束的板型材方形件排样优化问题。
 
-Considering different cutting process methods, there are guillotine cuts and non-guillotine cuts. Guillotine cuts can be further subdivided into exact and non-exact methods (involving the number of cutting stages). There are three main types of three-stage layout patterns: three-stage non-exact (3NE), three-stage exact (3E), and three-stage homogeneous (3H). Among these, 3E and 3H layout patterns can cut square components to exact dimensions within three stages, so both are exact layout patterns. In the 3NE layout pattern, some square components require an additional fourth stage of cutting to meet specification size requirements.
+考虑切割工艺的方式不同，分齐头切（guillotine cut）和非齐头切；齐头切又可以细分精确方式和非精确方式（涉及到切割的阶段数）。三阶段排样方式主要有三种不同的类型：三阶段非精确(3NE)排样方式、三阶段匀质排样方式(3E)、三阶段同质排样方式(3H)。其中 3E 和 3H 排样方式可在三个阶段内切割出准确尺寸的方形件，因此都属于精确排样方式。3NE 排样方式中，部分方形件还需要额外的第四阶段切割才能得到满足规格尺寸要求。
 
-The information from Figures 1 to 3 has been converted into text descriptions and no longer relies on image files. See [Illustration_Description.md](Illustration_Description.md). It includes:
-- The difference between guillotine and non-guillotine cuts;
-- The meanings of the three three-stage layout patterns: `3NE`, `3E`, `3H`;
-- Definitions of the three cutting modules: `stripe`, `stack`, `item`.
+图1至图3的信息已转写为文字说明，不再依赖图片文件，见 [图示说明.md](图示说明.md)。其中包含：
 
-Due to different numbers of stages, different literature may use different terms for each cutting stage. For ease of understanding and unified expression, English terms are used to describe key stage modules. In actual cutting, the first cut may be perpendicular to the long edge or perpendicular to the short edge; the illustration description provides a hierarchy definition under one direction.
+- 齐头切与非齐头切的区别；
+- `3NE`、`3E`、`3H` 三种三阶段排样方式的含义；
+- `stripe`、`stack`、`item` 三层切割模块的定义。
 
-Since common stages are at most 3-4, take the three-stage cutting method as an example (Figure 3). The first stage horizontal cut generates modules called stripes (e.g., Stripe1, Stripe2); the second stage vertical cut generates modules called stacks (e.g., Stripe1 is further cut into Stack1, Stack2, Stack3); the third stage horizontal cut generates modules called items (e.g., Stack1 is further cut into Item1, Item2, Item3).
+由于涉及到阶段数不同，不同文献对于切割每个阶段的称呼不一样，为了便于理解和统一表述形式，采用英文的方式形容关键阶段模块的描述。实际切割过程中，第一刀可能垂直于长边，也可能垂直于短边；图示说明中给出的是其中一种方向下的层级定义。
 
-## **III. Problems**
+因为常见的阶段最多为3-4个，因此以3阶段的切割方式为例（如图3），第1阶段的横向切割生成模块称之为stripe（条带），如Stripe1和Strip2；第2阶段纵向切割生成模块称之为stack（栈），如Strip1继续被切割分成Stack1、Stack2和Stack3；第三阶段横向切割生成模块称之为item（产品项），如Stack1继续被切割分成Item1、Item2和Item3。
 
-This competition consists of two sub-problems. The constraints of the second sub-problem are based on and compatible with those of the first sub-problem, but the data provided for the two sub-problems are independent. If concept definitions and process descriptions differ from industry practice, the definitions in this competition shall prevail. This problem assumes:
+# **三、问题**
 
-1. Only guillotine cuts (straight cuts, cutting direction perpendicular to one edge of the sheet, ensuring each straight cut separates the sheet into two pieces) are considered.
-2. The number of cutting stages does not exceed 3, and the cutting direction within the same stage is the same.
-3. The layout pattern is exact.
-4. It is assumed that there is only one specification of raw sheet and the quantity is sufficient.
-5. The layout plan does not need to consider the kerf width (i.e., the width of the cutting gap) effect.
+本赛题由两个子问题组成，第二个子问题的约束都基于第一个子问题并与之相容，但两个子问题所提供的数据不相关。如果概念定义和过程描述与业界有所出入，皆以本赛题为准。本题假定：
 
-**<u>Sub-problem 1</u>**: Layout optimization problem. A mixed integer programming model is required to minimize the amount of sheet material used while satisfying production order requirements and relevant constraints.
+1. 只考虑齐头切的切割方式（直线切割、切割方向垂直于板材一条边，并保证每次直线切割板材可分离成两块）；
+2. 切割阶段数不超过3，同一个阶段切割方向相同；
+3. 排样方式为精确排样；
+4. 假定板材原片仅有一种规格且数量充足；
+5. 排样方案不用考虑锯缝宽度（即切割的缝隙宽度）影响。
 
-Constraints:
-1. The width (or length) of items within the same stack should be the same.
-2. The final cut items are complete and not spliced.
+<strong><u>子问题1</u></strong>：排样优化问题。要求建立混合整数规划模型，在满足生产订单需求和相关约束条件下，尽可能减少板材用量。
 
-This sub-problem requires programming. Use Dataset A as input. Output requirements are specified in Section V.
+约束：
 
-**<u>Sub-problem 2</u>**: Order batching problem. A mixed integer programming model is required to batch all orders in Dataset B, then perform independent layout for each batch, while satisfying order requirements and relevant constraints to minimize the amount of raw sheet material used.
+1. 在相同栈（stack）里的产品项（item）的宽度（或长度）应该相同；
+2. 最终切割生成的产品项是完整的，非拼接而成。
 
-Based on the constraints of Sub-problem 1, further requirements:
-1. Each order appears in exactly one batch.
-2. Only items of the same material in each batch can be laid out on the same raw sheet.
-3. To ensure rapid processing flow, the total number of items in each batch cannot exceed a limit.
-4. Due to factory capacity constraints, the total area of items in each batch cannot exceed a limit.
+本子问题要求编程，以数据集A为输入，输出结果要求见第五部分。
 
-This sub-problem requires programming. Use Dataset B as input. Output requirements are specified in Section V.
+<strong><u>子问题2</u></strong>：订单组批问题。要求建立混合整数规划模型，对数据集B中全部的订单进行组批，然后对每个批次进行独立排样，在满足订单需求和相关约束条件下，使得板材原片的用量尽可能少。
 
-## **IV. Input Data Description**
+在满足子问题1约束的基础上进一步要求：
 
-Each set of input data consists of two parts: input parameters (see below) and item data (to be downloaded separately). Only the format description is provided here.
+1. 每份订单当且仅当出现在一个批次中；
+2. 每个批次中的相同材质的产品项（item）才能使用同一块板材原片进行排样；
+3. 为保证加工环节快速流转，每个批次产品项（item）总数不能超过限定值；
+4. 因工厂产能限制，每个批次产品项（item）的面积总和不能超过限定值；
 
-1. Input parameters:
+本子题要求编程，以数据集B为输入，输出结果要求见第五部分。
 
-- Maximum number of items per batch: max\_item\_num = 1000
-- Maximum total area of items per batch: max\_item\_area = 250 (m²)
-- Plate length: plate\_length = 2440 (mm)
-- Plate width: plate\_width = 1220 (mm)
+# **四、输入数据说明**
 
-2. Item data format
+每套输入数据由两部分组成，一部分是输入参数（参见后文），另一部分是产品项（item）数据（需要另外下载），这里仅给出格式描述。
 
-| Field Name | Meaning | Example |
+1. 输入参数：
+
+1. 单个批次产品项（item）总数上限 max\_item\_num = 1000
+2. 单个批次产品项（item）的面积总和上限max\_item\_area = 250（m<sup>2</sup>）
+3. 原片长度plate\_length = 2440（mm）
+4. 原片宽度plate\_width = 1220 (mm)
+
+2. 产品项数据格式
+
+字段含义如下：
+
+| 字段名 | 含义 | 示例 |
 | --- | --- | --- |
-| `item_id` | Item serial number | `0` |
-| `item_material` | Material | `JL-18-E0` |
-| `item_num` | Quantity | `1` |
-| `item_length` | Length (mm) | `553` |
-| `item_width` | Width (mm) | `60` |
-| `item_order` | Order number | `CR02707168` |
+| `item_id` | 产品项序号 | `0` |
+| `item_material` | 材质 | `JL-18-E0` |
+| `item_num` | 数量 | `1` |
+| `item_length` | 长度（mm） | `553` |
+| `item_width` | 宽度（mm） | `60` |
+| `item_order` | 订单号 | `CR02707168` |
 
-3. Datasets:
+3. 数据集：
 
-- Dataset A: Located in `Data_Files/Subproblem1-DatasetA/`, including `dataA1.csv` to `dataA5.csv`.
-- Dataset B: Located in `Data_Files/Subproblem2-DatasetB/`, including `dataB1.csv` to `dataB5.csv`.
+1. 数据集A：位于 `数据文件/子问题1-数据集A/`，包含 `dataA1.csv` 至 `dataA5.csv`；
+2. 数据集B：位于 `数据文件/子问题2-数据集B/`，包含 `dataB1.csv` 至 `dataB5.csv`。
 
-## **V. Submission Requirements**
+# **五、提交结果要求**
 
-Contestants must submit a paper report in the required format according to the competition rules. Additionally, this problem has the following requirements:
+参赛选手必须按比赛规则提交规定格式的论文报告。此外，本赛题还有如下要求：
 
-1. Establish a complete mathematical model
+1. 建立完整的数学模型
 
-1. All variables and parameters used in the model must be clearly explained. Variables are generally represented by a single lowercase English letter; parameters can be Greek letters or English strings with the first letter capitalized, but should be as concise as possible; subscripts should only use single lowercase English letters where possible. For simplicity and readability, variables may have auxiliary notations such as prime ( ′ ), overbar ( ̄ ), etc.
-2. All variables, parameters, and notations must be consistent throughout the text.
+1. 模型所用变量和参数都需要解释清楚。变量一般用单个小写英文字母表示；参数可以是希腊字母，也可以是第一个字母大写的英文字符串，但需要尽可能简洁；下标尽可能只用单个小写的英文字母表示。为简洁易读易懂起见，变量可以有上撇（ $\textquoteright$ ），上横（ $\overbar{ }$  ）等辅助记号；
+2. 所有变量、参数和记号都必须通篇前后一致。
 
-2. Design a solution algorithm based on the model
+2. 根据模型设计求解算法
 
-1. Model and algorithm are two independent concepts. The submitted paper must analyze the characteristics of the mathematical model, including model scale, structure, ease of solution, etc.
-2. The algorithm must be designed based on the characteristics of the mathematical model. The paper needs to explain the rationality of the algorithm, including ease of implementation, complexity estimation, and runtime analysis. If a practical algorithm is used, its rationale must be explained.
-3. The description of the model algorithm must be logically rigorous, clearly structured, and easy to understand.
+1. 模型和算法是两个独立的概念。提交的论文必须对数学模型的特点进行分析，包括模型的规模和结构，求解的难易，等等；
+2. 算法必须针对数学模型的特点设计。论文需要解释算法的合理性，包括算法实现的难易，复杂度估计和运行时间分析。如果采用实用性算法，必须解释算法的思路；
+3. 模型算法描述必须逻辑严谨，条理清晰，同时简单易懂。
 
-3. Write program algorithm and solve using given data
+3. 编写程序算法，并使用给定数据进行求解
 
-1. Programming can be done using high-level languages or scripting languages according to one's expertise, or a combination of multiple methods. Solvers can be commercial, open-source, or self-developed, chosen by the contestant based on their own situation.
-2. The program must be modular, goal-oriented, and clearly commented.
-3. Contestants need to introduce the program and data structure in the appendix of the report.
+1. 程序编写可以按自己的专长选用高级语言或脚本语言，或多种方法的组合，求解器可以是商用、开源、自主开发，由参赛者根据自己的情况选择。
+2. 程序必须模块化，结构要面向目标，注释清晰；
+3. 参赛选手需要在报告附录中介绍程序和数据结构。
 
-4. The paper report must explicitly include the following data and layout effect diagrams (if two layout plans are the same, only an additional quantity description is needed). Authors are also welcome to use other charts to describe experimental results, but they should be simple, clear, well-lined, distinct in color, focused, with appropriate annotations.
+4. 论文报告必须明确包括如下数据以及排样方案效果图（如果两个排样方案相同，只需增加一个数量说明即可），同时欢迎作者采用其它图表形式对实验结果进行描述，但要求设计简单易懂，线条清晰，色彩分明，重点突出，标注恰到好处。
 
-| Result Indicator [Note] | Sub-problem 1 | Sub-problem 2 |
+| 结果指标【注】 | 子问题1 | 子问题2 |
 | --- | --- | --- |
-| Sheet utilization rate | Required | Required |
+| 板材利用率 | 要求 | 要求 |
 
-[Note]: Sheet utilization rate = sum of item areas / sum of used raw sheet areas
+【注】：板材利用率 = 产品项面积之和 / 使用原片面积之和
 
-5. This problem also requires submitting the calculated results from the program, as well as the following two text files:
+5. 本赛题还需提交程序实现的计算结果，及如下两个文本文件：。
 
-1. Layout plan: Using the lower-left corner of the raw sheet as the coordinate origin, describe the position distribution of items in a coordinate system to reproduce the layout plan. Submit as a file named `cut_program.csv`. Output data format is as follows:
+1. 排版方案：以原片左底点位坐标原点，以坐标系形式描述产品项的位置分布，还原排版方案，用文件名“cut\_program.csv”提交，输出结果数据格式如下：
 
-| Sheet Material | Sheet Sequence No. | Item ID | Item X Coordinate | Item Y Coordinate | Item X Dimension | Item Y Dimension |
+| 原片材质 | 原片序号 | 产品id | 产品x坐标 | 产品y坐标 | 产品x方向长度 | 产品y方向长度 |
 | --- | --- | --- | --- | --- | --- | --- |
 | `5-0218S` | `0` | `3` | `0` | `0` | `646.5` | `148` |
 
-2. Batching plan: Output batching results (including the layout plan for each batch). Add a batch number column to the item data. Submit as a file named `sum_order.csv`. Output data format is as follows:
+2. 组批方案：输出组批结果（包含每个批次的排版方案），在产品项数据的基础上增加一列批次号属性，用文件名“sum\_order.csv”提交，输出结果数据格式如下：
 
-| Batch Sequence No. | Sheet Material | Sheet Sequence No. | Item ID | Item X Coordinate | Item Y Coordinate | Item X Dimension | Item Y Dimension |
+| 批次序号 | 原片材质 | 原片序号 | 产品id | 产品x坐标 | 产品y坐标 | 产品x方向长度 | 产品y方向长度 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `0` | `5-0218S` | `0` | `3` | `0` | `0` | `646.5` | `148` |
 
-## **References**
+# **参考文献**
 
-1. Silva E, Alvelos F, Valério de Carvalho J M. An integer programming model for two-and three-stage two-dimensional cutting stock problems [J]. European Journal of Operational Research, 2010, 205(3): 699-708.
+1. Silva  E,  Alvelos  F,  Valério  de  Carvalho  J  M.  An  integer  programming  model  for two-and three-stage two-dimensional cutting stock problems [J]. European Journal of Operational Research, 2010, 205(3): 699-708.
 2. Cui Y D, Huang B X. Reducing the number of cuts in generating three-staged cutting patterns [J]. European Journal of Operational Research, 2012, 218: 358-365.
 3. Puchinger J, Raidl G R. Models and algorithms for three-stage two-dimensional bin packing [J]. European Journal of Operational Research, 2007, 183(3): 1304-1327.
-</output>

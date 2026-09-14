@@ -1,18 +1,16 @@
-# Problem C: Airport Taxi Problem
+# 问题C 机场的出租车问题
 
-Most passengers need to travel to their destinations in the city (or surrounding areas) after landing, and taxis are one of the main modes of transportation. Most domestic airports separate the departure (sending off) and arrival (picking up) channels. Taxi drivers who drop off passengers at the airport face two choices:
+大多数乘客下飞机后要去市区（或周边）的目的地，出租车是主要的交通工具之一。国内多数机场都是将送客（出发）与接客（到达）通道分开的。送客到机场的出租车司机都将会面临两个选择：
 
-(A) Go to the arrival area and queue up to wait for passengers back to the city. Taxis must line up in the designated "holding pool" and enter the boarding area in order of arrival. The waiting time depends on the number of queued taxis and passengers, incurring a certain time cost.  
-(B) Return to the city empty to pick up passengers. Taxi drivers will incur the cost of an empty trip and may lose potential passenger revenue.
+(A)前往到达区排队等待载客返回市区。出租车必须到指定的“蓄车池”排队等候，依“先来后到”排队进场载客，等待时间长短取决于排队出租车和乘客的数量多少，需要付出一定的时间成本。  
+(B) 直接放空返回市区拉客。出租车司机会付出空载费用和可能损失潜在的载客收益。
 
-The number of flights arriving in a given time period and the number of vehicles already in the "holding pool" are deterministic information observable by drivers. Usually, a driver's decision is related to their personal experience and judgment, such as the number of flights arriving in a certain season and time period, and the expected number of passengers. When passengers want to take a taxi after landing, they go to the designated "boarding area" and queue up in order. Airport taxi management personnel are responsible for releasing taxis into the "boarding area" in batches and quantities, while arranging a certain number of passengers to board. In practice, there are many deterministic and uncertain factors that affect taxi drivers' decisions, with different interrelationships and varying impacts.
+在某时间段抵达的航班数量和“蓄车池”里已有的车辆数是司机可观测到的确定信息。通常司机的决策与其个人的经验判断有关，比如在某个季节与某时间段抵达航班的多少和可能乘客数量的多寡等。如果乘客在下飞机后想“打车”，就要到指定的“乘车区”排队，按先后顺序乘车。机场出租车管理人员负责“分批定量”放行出租车进入“乘车区”，同时安排一定数量的乘客上车。在实际中，还有很多影响出租车司机决策的确定和不确定因素，其关联关系各异，影响效果也不尽相同。
 
-Your team is required to build mathematical models based on actual conditions to study the following problems:
+请你们团队结合实际情况，建立数学模型研究下列问题：
 
-(1) Analyze the influencing mechanisms of factors related to taxi drivers' decisions, comprehensively consider the changing patterns of airport passenger numbers and taxi drivers' earnings, establish a decision-making model for taxi drivers, and provide the drivers' selection strategy.
+(1) 分析研究与出租车司机决策相关因素的影响机理，综合考虑机场乘客数量的变化规律和出租车司机的收益，建立出租车司机选择决策模型，并给出司机的选择策略。  
+(2)收集国内某一机场及其所在城市出租车的相关数据，给出该机场出租车司机的选择方案，并分析模型的合理性和对相关因素的依赖性。
 
-(2) Collect relevant data from a domestic airport and taxis in its city, provide a selection scheme for taxi drivers at that airport, and analyze the rationality of the model and its dependence on related factors.
-
-(3) At certain times, situations often arise where taxis queue for passengers and passengers queue for taxis. An airport's "boarding area" currently has two parallel lanes. How should the management set up "boarding points" and reasonably arrange taxis and passengers to maximize overall boarding efficiency while ensuring vehicle and passenger safety?
-
-(4) The revenue from airport taxi trips is related to the distance traveled. Passenger destinations vary in distance, and taxi drivers cannot choose passengers or refuse fares, but they are allowed to make multiple round trips. The management intends to grant certain "priority" to taxis that return after short-distance trips, aiming to balance their earnings as much as possible. Propose a feasible "priority" arrangement scheme.
+(3) 在某些时候，经常会出现出租车排队载客和乘客排队乘车的情况。某机场“乘车区”现有两条并行车道，管理部门应如何设置“上车点”，并合理安排出租车和乘客，在保证车辆和乘客安全的条件下，使得总的乘车效率最高。  
+(4) 机场的出租车载客收益与载客的行驶里程有关，乘客的目的地有远有近，出租车司机不能选择乘客和拒载，但允许出租车多次往返载客。管理部门拟对某些短途载客再次返回的出租车给予一定的“优先权”，使得这些出租车的收益尽量均衡，试给出一个可行的“优先”安排方案。

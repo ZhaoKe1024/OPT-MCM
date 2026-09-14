@@ -1,29 +1,32 @@
-Problem B: Crossing the Desert
+# B题 穿越沙漠
 
-The images and tables in the appendix have been standardized separately and can be viewed directly in [`data_files/normalized/Attachment_Standardized.md`](./data_files/normalized/Attachment_Standardized.md).
+考虑如下的小游戏：玩家凭借一张地图，利用初始资金购买一定数量的水和食物（包括食品和其他日常用品），从起点出发，在沙漠中行走。途中会遇到不同的天气，也可在矿山、村庄补充资金或资源，目标是在规定时间内到达终点，并保留尽可能多的资金。
 
-Consider the following mini-game: A player, equipped with a map, uses initial funds to purchase a certain amount of water and food (including food and other daily necessities), starts from the starting point, and walks in the desert. Along the way, the player encounters different weather conditions and can replenish funds or resources at mines or villages. The goal is to reach the end point within a specified time limit while retaining as much funds as possible.
+游戏的基本规则如下：
 
-The basic rules of the game are as follows:
+(1) 以天为基本时间单位，游戏的开始时间为第0天，玩家位于起点。玩家必须在截止日期或之前到达终点，到达终点后该玩家的游戏结束。  
+(2) 穿越沙漠需水和食物两种资源，它们的最小计量单位均为箱。每天玩家拥有的水和食物质量之和不能超过负重上限。若未到达终点而水或食物已耗尽，视为游戏失败。  
+(3) 每天的天气为“晴朗”、“高温”、“沙暴”三种状况之一，沙漠中所有区域的天气相同。  
+(4) 每天玩家可从地图中的某个区域到达与之相邻的另一个区域，也可在原地停留。沙暴日必须在原地停留。  
+(5) 玩家在原地停留一天消耗的资源数量称为基础消耗量，行走一天消耗的资源数量为基础消耗量的2倍。  
+(6) 玩家第 0 天可在起点处用初始资金以基准价格购买水和食物。玩家可在起点停留或回到起点，但不能多次在起点购买资源。玩家到达终点后可退回剩余的水和食物，每箱退回价格为基准价格的一半。  
+(7) 玩家在矿山停留时，可通过挖矿获得资金，挖矿一天获得的资金量称为基础收益。如果挖矿，消耗的资源数量为基础消耗量的3倍；如果不挖矿，消耗的资源数量为基础消耗量。到达矿山当天不能挖矿。沙暴日也可挖矿。  
+(8) 玩家经过或在村庄停留时可用剩余的初始资金或挖矿获得的资金随时购买水和食物，每箱价格为基准价格的2倍。
 
-(1) The basic unit of time is one day. The game starts at day 0, and the player is at the starting point. The player must reach the end point on or before the deadline. Once the player reaches the end point, the game ends for that player.  
-(2) Crossing the desert requires two types of resources: water and food. The smallest unit of measurement for both is a box. The total weight of water and food the player carries each day must not exceed the maximum load capacity. If the player fails to reach the end point and either water or food runs out, the game is considered a failure.  
-(3) The weather each day is one of three conditions: "Sunny," "Hot," or "Sandstorm." All regions in the desert experience the same weather on a given day.  
-(4) Each day, the player can move from one region on the map to an adjacent region or stay in place. On sandstorm days, the player must stay in place.  
-(5) The amount of resources consumed when staying in place for one day is called the base consumption. The amount consumed when walking for one day is twice the base consumption.  
-(6) On day 0, the player can purchase water and food at the starting point using the initial funds at the base price. The player can stay at the starting point or return to it, but cannot purchase resources at the starting point multiple times. Upon reaching the end point, the player can refund any remaining water and food at half the base price per box.  
-(7) When staying at a mine, the player can obtain funds by mining. The amount of funds obtained from mining for one day is called the base income. If the player mines, the amount of resources consumed is three times the base consumption; if not mining, the amount consumed is the base consumption. Mining is not allowed on the day the player arrives at the mine. Mining is allowed on sandstorm days.  
-(8) When passing through or staying at a village, the player can purchase water and food at any time using remaining initial funds or funds obtained from mining, at a price twice the base price per box.
+请根据游戏的不同设定，建立数学模型，解决以下问题。
 
-Based on different settings of the game, establish mathematical models to solve the following problems.
+1. 假设只有一名玩家，在整个游戏时段内每天天气状况事先全部已知，试给出一般情况下玩家的最优策略。求解附件中的“第一关”和“第二关”，并将相应结果分别填入 Result.xlsx。  
+2. 假设只有一名玩家，玩家仅知道当天的天气状况，可据此决定当天的行动方案，试给出一般情况下玩家的最佳策略，并对附件中的“第三关”和“第四关”进行具体讨论。  
+3. 现有  $^{n}$  名玩家, 他们有相同的初始资金, 且同时从起点出发。若某天其
 
-1. Assume there is only one player, and the weather conditions for each day throughout the entire game period are known in advance. Provide the player's optimal strategy under general conditions. Solve "Level 1" and "Level 2" in the appendix, and fill the corresponding results into Result.xlsx.  
-2. Assume there is only one player, and the player only knows the weather condition of the current day, based on which the player decides the action plan for that day. Provide the player's optimal strategy under general conditions, and specifically discuss "Level 3" and "Level 4" in the appendix.  
-3. There are now \( n \) players, all with the same initial funds and starting from the starting point at the same time. If on a certain day, any \( k \) (\(2 \leq k \leq n\)) of the players walk from region A to region B (B ≠ A), then the amount of resources consumed by each of them is \( 2k \) times the base consumption. If on a certain day, any \( k \) (\(2 \leq k \leq n\)) of the players mine at the same mine, then the amount of resources consumed by each of them is 3 times the base consumption, and the funds each player can obtain from mining in one day is \( \frac{1}{k} \) of the base income. If on a certain day, any \( k \) (\(2 \leq k \leq n\)) of the players purchase resources at the same village, the price per box is 4 times the base price. In other cases, the resource consumption and resource prices are the same as in the single-player game.
+中的任意  $k(2 \leq k \leq n)$  名玩家均从区域 A 行走到区域 B（ $\mathrm{B} \neq \mathrm{A}$ ），则他们中的任  
+一位消耗的资源数量均为基础消耗量的  $2k$  倍；若某天其中的任意  $k(2 \leq k \leq n)$  名玩家在同一矿山挖矿，则他们中的任一位消耗的资源数量均为基础消耗量的  
+3倍，且每名玩家一天可通过挖矿获得的资金是基础收益的  $\frac{1}{k}$ ；若某天其中的  
+任意  $k(2 \leq k \leq n)$  名玩家在同一村庄购买资源，每箱价格均为基准价格的 4 倍。其他情况下消耗资源数量与资源价格与单人游戏相同。
 
-(1) Assume that the weather conditions for each day throughout the entire game period are known in advance, and each player's action plan must be determined on day 0 and cannot be changed thereafter. Provide the strategy that players should adopt under general conditions, and specifically discuss "Level 5" in the appendix.  
-(2) Assume that all players only know the weather condition of the current day. Starting from day 1, each player knows the other players' action plans and remaining resource quantities for the current day after the day's actions are completed, and then determines their own action plan for the next day. Provide the strategy that players should adopt under general conditions, and specifically discuss "Level 6" in the appendix.
+(1) 假设在整个游戏时段内每天天气状况事先全部已知，每名玩家的行动方案需在第  $0$  天确定且此后不能更改。试给出一般情况下玩家应采取的策略，并对附件中的“第五关”进行具体讨论。  
+(2) 假设所有玩家仅知道当天的天气状况，从第1天起，每名玩家在当天行动结束后均知道其余玩家当天的行动方案和剩余的资源数量，随后确定各自第二天的行动方案。试给出一般情况下玩家应采取的策略，并对附件中的“第六关”进行具体讨论。
 
-Note 1: In the map provided in the appendix, two regions sharing a common boundary are considered adjacent. Two regions that share only a common vertex but not a common boundary are not considered adjacent.
+注1：附件所给地图中，有公共边界的两个区域称为相邻，仅有公共顶点而没有公共边界的两个区域不视作相邻。
 
-Note 2: In Result.xlsx, the remaining funds (remaining water, remaining food) refer to the funds (water, food) after all resources required for that day have been fully consumed. If there is any purchase on that day, it refers to the funds (water, food) after the purchase is completed.
+注2：Result.xlsx中剩余资金数（剩余水量、剩余食物量）指当日所需资源全部消耗完毕后的资金数（水量、食物量）。若当日还有购买行为，则指完成购买后的资金数（水量、食物量）。

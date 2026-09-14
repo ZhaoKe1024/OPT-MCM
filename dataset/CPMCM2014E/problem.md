@@ -1,47 +1,51 @@
-<output>
-## Vehicle Logistics Transportation Planning Problem
+## 乘用车物流运输计划问题
 
-Complete vehicle logistics refers to the entire process of rapid delivery of complete vehicles according to customer orders. With the rapid development of China's automobile industry, the volume of complete vehicle logistics, especially for passenger cars, has grown rapidly. Figures 1, 2, and 3 were originally photo illustrations of three types of car carriers, and their modeling-related information has been rewritten in [carrier_layouts.md](carrier_layouts.md).
+整车物流指的是按照客户订单对整车快速配送的全过程。随着我国汽车工业的高速发展，整车物流量，特别是乘用车的整车物流量迅速增长。图 1、2、3 原为三类轿运车的照片示意，其建模相关信息已转写为 [carrier_layouts.md](carrier_layouts.md)。
 
-Passenger car manufacturers issue tasks to logistics companies to transport passenger cars to various parts of the country based on customer purchase orders nationwide. The logistics company then formulates a transportation plan and delivers these passenger cars according to the assigned tasks. To this end, the logistics company must first select a number of "car carriers" from those currently available, and then determine the loading plan and destination for each car carrier to ensure the completion of the transportation task. "Car carriers" are specialized transport vehicles that transport complete passenger cars by road. Depending on the model, there are single-deck and double-deck types. Since single-deck car carriers are rarely used in practice, this problem only considers double-deck car carriers. Double-deck car carriers are further divided into three subtypes: loading one row of passenger cars on both the upper and lower decks, hence denoted as Type 1-1 (Figure 1); loading one row on the lower deck and two rows on the upper deck, denoted as Type 1-2 (Figure 2); and loading two rows on both decks, denoted as Type 2-2 (Figure 3). The maximum number of passenger cars that each car carrier can carry ranges from 6 to 27.
+乘用车生产厂家根据全国客户的购车订单，向物流公司下达运输乘用车到全国各地的任务，物流公司则根据下达的任务制定运输计划并配送这批乘用车。为此，物流公司首先要从他们当时可以调用的“轿运车”中选择出若干辆轿运车，进而给出其中每一辆轿运车上乘用车的装载方案和目的地，以保证运输任务的完成。“轿运车”是通过公路来运输乘用车整车的专用运输车，根据型号的不同有单层和双层两种类型，由于单层轿运车实际中很少使用,本题仅考虑双层轿运车。双层轿运车又分为三种子型：上下层各装载1列乘用车，故记为1-1型（图1）；下、上层分别装载1、2列，记为1-2型（图2）；上、下层各装载2列，记为2-2型（图3），每辆轿运车可以装载乘用车的最大数量在6到27辆之间。
 
-On the premise of ensuring the completion of the transportation task, the logistics company aims to reduce transportation costs. However, due to various specifications of car carriers and passenger cars, many logistics companies currently rely on the experience of dispatchers when formulating transportation plans. When faced with complex transportation tasks, this approach is often inefficient and the transportation costs are not ideal.
+在确保完成运输任务的前提下，物流公司追求降低运输成本。但由于轿运车、乘用车有多种规格等原因，当前很多物流公司在制定运输计划时主要依赖调度人员的经验，在面对复杂的运输任务时，往往效率低下，而且运输成本不尽理想。
 
-## Please establish a mathematical model for the logistics company, and provide a general algorithm and program (to be reviewed during evaluation).
+## 请你们为物流公司建立数学模型，给出通用算法和程序（评审时要查）。
 
-The specific loading requirements are as follows: The loading areas of the upper and lower decks of each car carrier can be equivalently considered as rectangles. All rows of passenger cars are placed longitudinally. The longitudinal and lateral safety distances between adjacent passenger cars must be at least 0.1 meters. The lower deck should be filled as much as possible, and the two rows on the upper deck should be symmetrical to ensure stable driving of the car carrier. Due to deck height limitations, passenger cars with a height exceeding 1.7 meters can only be loaded on the lower deck of Type 1-1 and Type 1-2 car carriers. The specifications of car carriers and passenger cars (see attachment for Question 5) are as follows:
+装载具体要求如下：每种轿运车上、下层装载区域均可等价看成长方形，各列乘用车均纵向摆放，相邻乘用车之间纵向及横向的安全车距均至少为0.1米，下层力争装满，上层两列力求对称，以保证轿运车行驶平稳。受层高限制，高度超过 1.7 米的乘用车只能装在 1-1、1-2 型下层。轿运车、乘用车规格（第五问见附件）如下：
 
-Table 1: Passenger Car Specifications
-| Passenger Car Model | Length (m) | Width (m) | Height (m) |
+表1 乘用车规格
+| 乘用车型号 | 长度(米) | 宽度(米) | 高度(米) |
 | --- | --- | --- | --- |
 | I | 4.61 | 1.7 | 1.51 |
 | II | 3.615 | 1.605 | 1.394 |
 | III | 4.63 | 1.785 | 1.77 |
 
-Table 2: Car Carrier Specifications
-| Car Carrier Type | Upper/Lower Deck Length (m) | Upper Deck Width (m) | Lower Deck Width (m) |
+表2 轿运车规格
+| 轿运车类型 | 上下层长度(米) | 上层宽度(米) | 下层宽度(米) |
 | --- | --- | --- | --- |
 | 1-1 | 19 | 2.7 | 2.7 |
 | 1-2 | 24.3 | 3.5 | 2.7 |
 
-The calculation of transportation costs for complete vehicle logistics is quite complicated. Here it is simplified as follows: The primary factor affecting cost is the number of car carriers used. Second, when the number of car carriers used is the same, Type 1-1 car carriers have lower usage costs, Type 2-2 have higher costs, and Type 1-2 is slightly lower than the average of the first two. However, the logistics company has a small number of Type 1-2 car carriers. For the convenience of subsequent task arrangements, the number of Type 1-2 car carriers used each time should not exceed 20% of the number of Type 1-1 car carriers used. Third, when the number and type of car carriers used are the same, lower mileage leads to lower costs. Note that since the logistics company is a national company and has complete vehicle logistics operations in various locations, the car carriers remain at the destination after arrival and do not need to return empty. Finally, the cost of unloading each time is almost negligible.
 
-Please arrange the following five transportation tasks for the logistics company, and develop a detailed plan, including the required number of each type of car carrier, the loading plan for each car carrier, and the driving route. (For the first three questions, there is only one destination, and a general program can be provided; for the last two questions, a heuristic algorithm program is also required, and an optimization model is even better.)
+整车物流的运输成本计算较为繁杂,这里简化为：影响成本高低的首先是轿运车使用数量；其次，在轿运车使用数量相同情况下，1-1 型轿运车的使用成本较低，2-2型较高，1-2型略低于前两者的平均值，但物流公司1-2型轿运车拥有量小，为方便后续任务安排，每次 1-2型轿运车使用量不超过1-1型轿运车使用量的20%；再次，在轿运车使用数量及型号均相同情况下，行驶里程短的成本低，注意因为该物流公司是全国性公司，在各地均会有整车物流业务，所以轿运车到达目的地后原地待命，无须放空返回。最后每次卸车成本几乎可以忽略。
 
-1. The logistics company needs to transport 100 passenger cars of Model I and 68 passenger cars of Model II.
-2. The logistics company needs to transport 72 passenger cars of Model II and 52 passenger cars of Model III.
-3. The logistics company needs to transport 156 passenger cars of Model I, 102 passenger cars of Model II, and 39 passenger cars of Model III.
-4. The logistics company needs to transport 166 passenger cars of Model I (with destinations A, B, C, D being 42, 50, 33, and 41 respectively) and 78 passenger cars of Model II (with destinations A and C being 31 and 47 respectively). The specific route is shown in Figure 4, with segment lengths: OD=160, DC=76, DA=200, DB=120, BE=104, AE=60.
-5. Table 1 in the attachment gives the types (including serial numbers), dimensions, quantities, and destinations of the passenger cars to be transported by the logistics company. Table 2 in the attachment gives the types (including serial numbers), quantities, and loading area sizes of the available car carriers (the data in the table are the length and width of the lower loading area; for Type 1-1 and Type 2-2 car carriers, the upper and lower loading areas are the same; for Type 1-2 car carriers, the upper and lower loading areas have the same length, but the upper deck is 0.8 meters wider than the lower deck. In addition, due to the low deck height of Type 2-2 car carriers, neither the upper nor lower decks can load passenger cars with a height exceeding 1.7 meters.
+请为物流公司安排以下五次运输，制定详细计划，含所需要各种类型轿运车的数量、每辆轿运车的乘用车装载方案、行车路线。（前三问目的地只有一个，可提供一个通用程序；后两问也要给出启发式算法的程序，优化模型则更佳）：
 
-Since there are too many loading and transportation plans for Question 5, graduate students are reminded that it is impractical to find the optimal solution. Instead, heuristic algorithms can be used, similar to the ideas of experienced dispatchers to arrange tasks, simplifying the objective function to be easy to solve and obtaining a relatively good solution to the original problem. For this purpose, the simplification must be problem-specific, with insight into the main contradictions or key points of the problem. Broaden your thinking and be bold in innovation. In general, feasible solutions are easy to obtain, and continuously improving feasible solutions is also a common method. Finally, design the expression of the transportation plan yourself.
+1．物流公司要运输Ⅰ车型的乘用车100辆及Ⅱ车型的乘用车68辆。
 
-Note: The electronic version of the executable program is named: e_team_number.exe. If it cannot be completed with one program, it can be divided into several programs, but the usage method and steps should be explained in detail. The input interface of the initial executable file should be an Excel file, as shown in Table 3; the output format of the final executable file should be an Excel file, with specific field contents shown in Table 4. Finally, count the number of each type of car carrier used (still in the order of the car carrier serial numbers, with unused types recorded as 0) and output it as a separate Excel file.
+2．物流公司要运输Ⅱ车型的乘用车 72 辆及Ⅲ车型的乘用车 52 辆。
 
-Figures 1 to 3 have been rewritten as [carrier_layouts.md](carrier_layouts.md). This file only retains the number of decks, number of rows, symmetry, and height restrictions of the three types of car carriers, and no longer relies on photos.
+3．物流公司要运输Ⅰ车型的乘用车 156 辆、Ⅱ车型的乘用车 102 辆及Ⅲ车型的乘用车39辆。
 
-Table 3: Input Format
-| Passenger Car Serial Number (i.e., Type) | Quantity of Passenger Cars to be Transported (fill in 0 if none) |
+4．物流公司要运输166 辆Ⅰ车型的乘用车（其中目的地是A、B、C、D 的分别为42、50、33、41辆）和78辆Ⅱ车型的乘用车（其中目的地是A、C的，分别为 31、47 辆），具体路线见图 4，各段长度：OD=160，DC=76，DA=200，DB=120，BE=104，AE=60。
+
+5．附件的表1给出了物流公司需要运输的乘用车类型（含序号)、尺寸大小、数量和目的地，附件的表 2 给出可以调用的轿运车类型（含序号)、数量和装载区域大小（表里数据是下层装载区域的长和宽,1-1型及2-2型轿运车上、下层装载区域相同；1-2型轿运车上、下层装载区域长度相同，但上层比下层宽0.8米。此外2-2型轿运车因为层高较低，上、下层均不能装载高度超过1.7米的乘用车。
+
+因为第五问的装载、运输方案太多，提醒研究生，再找最优解是不切实际的，可以改用启发式算法，就是类似有经验的调度人员的思想去安排任务，简化目标函数为容易求解，并且得到原来问题可能比较好的解。为此目标的简化一定要做到具体问题具体分析，洞察问题的主要矛盾或关键。一定要开阔思路，大胆创新。其实一般情况可行解容易获得，不断设法改进可行解也是常用方法。最后自行设计运输方案的表达。
+
+注：程序可执行文件的电子版名：e队号.exe，如果无法用一个程序来完成，可以分几个程序，但应详细说明使用方法与步骤，最初可执行文件输入接口为EXCEL 文件，见表 3；最后可执行文件输出格式是一个 EXCEL 文件，具体字段内容见表4。最后统计各型号轿运车使用数量（仍然按轿用车的序号顺序排列，没有使用的类型记为0），单列一个EXCEL文件。
+
+图 1 至图 3 已转写为 [carrier_layouts.md](carrier_layouts.md)。该文件只保留三类轿运车的层数、列数、对称性和高度限制，不再依赖照片。
+
+表3 输入格式
+| 乘用车序号(即类型) | 需要运输的乘用车数量(如果没有,对应位置填0) |
 | --- | --- |
 | 1 |  |
 | 2 |  |
@@ -49,8 +53,8 @@ Table 3: Input Format
 | 4 |  |
 | ... |  |
 
-Table 4: Output Format
-| Car Carrier Type (Serial Number for Question 5) | Number of Vehicles of the Same Type and Same Loading Method | Number of Passenger Cars of Serial Number 1 Loaded on Upper Deck | Number of Passenger Cars of Serial Number 2 Loaded on Upper Deck | ...... | Number of Passenger Cars of Serial Number 1 Loaded on Lower Deck | Number of Passenger Cars of Serial Number 2 Loaded on Lower Deck | ...... | Intermediate Stop | Destination |
+表4 输出格式
+| 轿用车类型(第五问是序号) | 相同类型、相同装载方式的车辆数 | 装在上层序号为1乘用车数量 | 装在上层序号为2乘用车数量 | ...... | 装在下层序号为1乘用车数量 | 装在下层序号为2乘用车数量 | ...... | 中间停靠地 | 目的地 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | * |  |  |  |  |  |  |  |  |  |
 | * |  |  |  |  |  |  |  |  |  |
@@ -58,7 +62,6 @@ Table 4: Output Format
 | * |  |  |  |  |  |  |  |  |  |
 | * |  |  |  |  |  |  |  |  |  |
 
-Note: (If none, fill in the corresponding position with 0)
+注：（如果没有，对应位置填0）
 
-Figure 4 has been rewritten as [route_topology.md](route_topology.md). This file provides the nodes and edges of the road network for Question 4, along with the road segment lengths already given in the problem statement, which can be directly used for modeling.
-</output>
+图 4 已转写为 [route_topology.md](route_topology.md)。该文件给出第 4 问路网的节点、连边与题干已给出的路段长度，可直接用于建模。

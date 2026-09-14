@@ -1,7 +1,0 @@
-case_id,component_1_defect_rate,component_1_purchase_price,component_1_inspection_cost,component_2_defect_rate,component_2_purchase_price,component_2_inspection_cost,product_defect_rate,product_assembly_cost,product_inspection_cost,product_market_price,replacement_loss,disassembly_cost
-1,10%,4,2,10%,18,3,10%,6,3,56,6,5
-2,20%,4,2,20%,18,3,20%,6,3,56,6,5
-3,10%,4,2,10%,18,3,10%,6,3,56,30,5
-4,20%,4,1,20%,18,1,20%,6,2,56,30,5
-5,10%,4,8,20%,18,1,10%,6,2,56,10,5
-6,5%,4,2,5%,18,3,5%,6,3,56,10,40
