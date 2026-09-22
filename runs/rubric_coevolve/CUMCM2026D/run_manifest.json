@@ -1,0 +1,59 @@
+{
+  "problem_id": "CUMCM2026D",
+  "problem_analysis_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\problem_analysis_prompts\\CUMCM2026D\\problem_analysis.md",
+  "prompts_dir": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\problem_analysis_prompts\\CUMCM2026D\\solution_directions\\prompts",
+  "rubrics_dir": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\problem_analysis_prompts\\CUMCM2026D\\solution_directions\\rubrics",
+  "output_root": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\rubric_coevolve\\CUMCM2026D",
+  "max_rounds": 3,
+  "branches": [
+    {
+      "branch_id": "direction_01_milp_conflict_graph",
+      "branch_family": "MILP/冲突图精确优化",
+      "stop_reason": "resumed_existing_final",
+      "rounds_completed": "existing",
+      "final_rubric_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\rubric_coevolve\\CUMCM2026D\\branches\\direction_01_milp_conflict_graph\\final\\refined_rubric.json",
+      "transcript_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\rubric_coevolve\\CUMCM2026D\\branches\\direction_01_milp_conflict_graph\\transcript.md"
+    },
+    {
+      "branch_id": "direction_02_grid_resource_packing",
+      "branch_family": "离散资源网格/二维矩形打包",
+      "stop_reason": "resumed_existing_final",
+      "rounds_completed": "existing",
+      "final_rubric_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\rubric_coevolve\\CUMCM2026D\\branches\\direction_02_grid_resource_packing\\final\\refined_rubric.json",
+      "transcript_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\rubric_coevolve\\CUMCM2026D\\branches\\direction_02_grid_resource_packing\\transcript.md"
+    },
+    {
+      "branch_id": "direction_03_cp_sat_scheduling",
+      "branch_family": "CP-SAT/约束满足",
+      "stop_reason": "resumed_existing_final",
+      "rounds_completed": "existing",
+      "final_rubric_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\rubric_coevolve\\CUMCM2026D\\branches\\direction_03_cp_sat_scheduling\\final\\refined_rubric.json",
+      "transcript_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\rubric_coevolve\\CUMCM2026D\\branches\\direction_03_cp_sat_scheduling\\transcript.md"
+    },
+    {
+      "branch_id": "direction_04_priority_layered_heuristic",
+      "branch_family": "分层优先级/阶段式启发式",
+      "stop_reason": "resumed_existing_final",
+      "rounds_completed": "existing",
+      "final_rubric_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\rubric_coevolve\\CUMCM2026D\\branches\\direction_04_priority_layered_heuristic\\final\\refined_rubric.json",
+      "transcript_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\rubric_coevolve\\CUMCM2026D\\branches\\direction_04_priority_layered_heuristic\\transcript.md"
+    },
+    {
+      "branch_id": "direction_05_metaheuristic_multiobjective",
+      "branch_family": "遗传/模拟退火/禁忌搜索",
+      "stop_reason": "resumed_existing_final",
+      "rounds_completed": "existing",
+      "final_rubric_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\rubric_coevolve\\CUMCM2026D\\branches\\direction_05_metaheuristic_multiobjective\\final\\refined_rubric.json",
+      "transcript_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\rubric_coevolve\\CUMCM2026D\\branches\\direction_05_metaheuristic_multiobjective\\transcript.md"
+    },
+    {
+      "branch_id": "direction_06_scenario_robustness_analysis",
+      "branch_family": "场景分析/敏感性分析",
+      "stop_reason": "max_rounds_reached",
+      "rounds_completed": 3,
+      "final_rubric_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\rubric_coevolve\\CUMCM2026D\\branches\\direction_06_scenario_robustness_analysis\\final\\refined_rubric.json",
+      "transcript_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\rubric_coevolve\\CUMCM2026D\\branches\\direction_06_scenario_robustness_analysis\\transcript.md"
+    }
+  ],
+  "final_rubric_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\rubric_coevolve\\CUMCM2026D\\final\\final_rubric.json"
+}

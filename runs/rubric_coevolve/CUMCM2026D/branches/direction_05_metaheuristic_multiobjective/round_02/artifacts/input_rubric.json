@@ -1,0 +1,253 @@
+{
+  "rubric_id": "direction_05_metaheuristic_multiobjective_refined_v1",
+  "rubric_summary": "A branch-general rubric for multiobjective/metaheuristic solutions to CUMCM2026D. It prioritizes correct conflict evaluation, valid discrete decision representation, independently audited feasibility, coherent multiobjective logic, meaningful metaheuristic search evidence, internal consistency of the subproblem-3 packing model, and supported verification/deliverable claims.",
+  "total_score": 100,
+  "design_principles": [
+    "Judge mathematical correctness and logical validity, not the presence of sections, tables, or file names.",
+    "Keep criteria applicable to any metaheuristic solution in the same branch family, regardless of specific optimizer, parameter counts, run counts, or implementation structure.",
+    "Treat final feasibility as a hard audit: a feasible solution must be verified from actual adjusted schedules, not merely from penalty values.",
+    "Require multiobjective claims to be supported by actual non-dominated solution sets, objective distributions, selection logic, and stability evidence.",
+    "Treat subproblem 3 as having a distinct count/resource consistency risk that must be checked separately from the general optimizer design."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "C1",
+      "title": "Conflict detection and pair accounting correctness",
+      "criterion_intent": "Ensure the solution evaluates all time-frequency conflicts using the full repeated-occupancy interpretation, correct half-open interval semantics, and a consistent unordered-pair counting rule.",
+      "why_this_is_branch_general": "Any valid metaheuristic or enumeration approach in this branch family depends on a correct conflict evaluator; the optimizer cannot be judged if the underlying conflict relation is wrong.",
+      "full_score": 15,
+      "evaluation_method": [
+        "Mathematical audit of the recurrence formula for repeated occupancy intervals.",
+        "Logical check of the half-open interval overlap condition.",
+        "Consistency check between reported conflict counts and the actual recorded pair set."
+      ],
+      "key_checks": [
+        "Every plan's k-th time interval is generated for k=1..N_use.",
+        "Two intervals are treated as overlapping only when a<d and c<b under [a,b) semantics.",
+        "A conflict requires both frequency overlap and time overlap.",
+        "Each unordered plan pair is recorded once even if multiple usage instances conflict.",
+        "Reported total and class-wise conflict statistics are mutually consistent."
+      ],
+      "failure_tests": [
+        "Only the first-use time interval is checked, ignoring repeated usage.",
+        "Touching endpoints such as [35,40) and [40,45) are incorrectly counted as conflicts.",
+        "A plan pair is listed multiple times for different conflicting usage periods.",
+        "Frequency or time overlap is considered sufficient without requiring both simultaneously.",
+        "The total conflict-pair count does not equal the sum of category-level counts."
+      ],
+      "confidence_scope": "High confidence: these obligations follow directly from the problem statement and are independent of the chosen branch.",
+      "scoring_guidance": "Full credit requires both a correct conflict formula and evidence that the actual detected pair set and statistics are self-consistent. Partial credit is appropriate if the formula is correct but no verified numerical output is given. Low credit applies if repeated occupations are ignored or half-open boundary semantics are wrong."
+    },
+    {
+      "criterion_id": "C2",
+      "title": "Discrete decision-state encoding and adjustment limits",
+      "criterion_intent": "Ensure each plan is represented by a well-defined discrete decision state that covers no adjustment, frequency shift, time shift, and withdrawal, and that subproblem 4 adds interval adjustment only where allowed and within the stated bounds.",
+      "why_this_is_branch_general": "Metaheuristic search quality depends on a valid state space. The permissible adjustment types and bounds are problem-wide constraints that any solver in this branch must encode or map to correctly.",
+      "full_score": 12,
+      "evaluation_method": [
+        "Audit the admissible states and their mutual exclusion.",
+        "Check allowed shift types against each subproblem's constraints.",
+        "Verify that all shift magnitudes are discrete units and respect the required maximum magnitudes."
+      ],
+      "key_checks": [
+        "A plan may be in exactly one of no-op, frequency-shift, time-shift, or withdrawn states in subproblem 2.",
+        "Subproblem 4 may also include interval adjustment, restricted to plans whose eligibility is justified, normally C-class.",
+        "Frequency shift magnitude is integer and within the maximum allowed by the problem.",
+        "Time shift magnitude is integer and within the maximum allowed by the problem.",
+        "Withdrawal removes the plan from conflict evaluation and forbids simultaneous adjustment.",
+        "The occupied bandwidth and usage count remain unchanged under shifts and interval adjustment."
+      ],
+      "failure_tests": [
+        "A plan is simultaneously shifted and withdrawn.",
+        "Subproblem 4 allows A/B plans to adjust interval without justification.",
+        "Shift magnitudes are continuous rather than discrete resource units.",
+        "Frequency or time shifts exceed the explicit bounds.",
+        "A shift accidentally changes the number of occupied frequency bands or usage duration."
+      ],
+      "confidence_scope": "High confidence for the explicit encoding constraints; there is a modeling assumption about subproblem 4 still enforcing one-parameter adjustment that should be acknowledged.",
+      "scoring_guidance": "Full credit requires a state representation that makes illegal combinations structurally impossible or explicitly repaired and validated. Partial credit applies if the main states are present but subproblem 4 interval adjustment is missing or not restricted correctly. Low credit applies if the encoding permits infeasible plans as valid final states without correction."
+    },
+    {
+      "criterion_id": "C3",
+      "title": "Final adjusted-schedule feasibility audit",
+      "criterion_intent": "Ensure the submitted adjusted schedules satisfy all hard constraints, including resource boundaries, nonnegative time, maximum shifts, interval limits, and complete absence of conflicts.",
+      "why_this_is_branch_general": "Regardless of whether the solver is genetic, simulated-annealing, or tabu search, a solution can only be considered correct if the final schedule is independently checkable as feasible.",
+      "full_score": 15,
+      "evaluation_method": [
+        "Independent conflict re-evaluation of all non-withdrawn plans after adjustment.",
+        "Boundary checks for frequency, time, shift magnitude, and subproblem 4 interval limits.",
+        "Check that the final output is compatible with all repeated occupancies of every plan."
+      ],
+      "key_checks": [
+        "Every adjusted frequency band lies within the global frequency range, normally [0,100).",
+        "Every adjusted repeated occupancy time is nonnegative.",
+        "Subproblem 2 frequency and time shifts obey their respective maximum magnitudes.",
+        "Subproblem 4 interval adjustments obey the permitted difference bound.",
+        "All non-withdrawn plans are pairwise conflict-free after applying the final adjustments.",
+        "No plan in the final schedule has more than one active adjustment type.",
+        "Withdrawn plans do not create hidden violations and are excluded from conflict checking."
+      ],
+      "failure_tests": [
+        "The solver claims feasibility only from a low penalty score, but a final conflict count is not reported.",
+        "Boundary violations remain after repair but are not re-audited.",
+        "A plan is shifted within first-use bounds but a later repeated use becomes negative.",
+        "Only the original detected conflict pairs are rechecked, leaving new conflicts between other adjusted plans undetected.",
+        "A subproblem 4 interval adjustment exceeds the stated tolerance."
+      ],
+      "confidence_scope": "High confidence: final feasibility is a hard correctness requirement explicitly or implicitly required by the problem.",
+      "scoring_guidance": "Full credit requires an explicit final audit with zero conflicts and all bound checks passed. Partial credit applies when feasibility logic is described but no concrete final-schedule audit is shown. Low credit applies when the final solution is likely infeasible or feasibility is supported only by objective-function behavior."
+    },
+    {
+      "criterion_id": "C4",
+      "title": "Multiobjective formulation and preference consistency",
+      "criterion_intent": "Ensure the solution formalizes the problem's multiple preference objectives coherently, handles feasibility and dominance correctly, and uses a final-solution selection rule consistent with the stated objectives.",
+      "why_this_is_branch_general": "A multiobjective metaheuristic branch is judged on whether it actually solves a multiobjective problem with defensible dominance or selection logic, not merely whether it runs an optimizer.",
+      "full_score": 10,
+      "evaluation_method": [
+        "Audit the stated objective functions for completeness, non-duplication, and correct dependence on decisions.",
+        "Check the dominance or scalarization rule mathematically.",
+        "Compare the Pareto/selection logic with the stated priority preferences.",
+        "Check for contradictions between weighted priority objectives and final lexicographic tie-breaking."
+      ],
+      "key_checks": [
+        "The objective set includes conflict or feasibility, withdrawal count, adjustment count, priority preservation, and adjustment magnitude or an explicitly justified equivalent combination.",
+        "Each objective has a clear mathematical expression without hidden double counting.",
+        "Feasibility is handled as a threshold or dominance condition, not as an ignorable weighted term.",
+        "The dominance definition, if used, correctly compares feasible solutions and handles infeasible solutions.",
+        "The final-solution selection rule is consistent with the advertised priority order or any mismatch is explicitly resolved."
+      ],
+      "failure_tests": [
+        "Only a single weighted scalar is used without showing that this is the intended aggregation.",
+        "Pareto dominance is misstated or uses 'non-dominated' as an equivalence condition instead of a comparison.",
+        "A weighted priority objective conflicts with a lexicographic class-wise final selection rule and is not reconciled.",
+        "Conflict count or penalty is minimized but a feasible solution is not guaranteed or prioritized.",
+        "Some problem objectives are omitted without justification."
+      ],
+      "confidence_scope": "High confidence for consistency of defined objectives; medium confidence on which exact priority ordering is intended because the problem uses '尽量' language and unresolved weights.",
+      "scoring_guidance": "Full credit requires objectives that collectively capture the required trade-offs and a mathematically correct dominance or selection procedure. Partial credit applies if objectives are mostly correct but the dominance or final priority rule is ambiguous or inconsistent. Low credit applies if the multiobjective component is absent or the selection rule contradicts the objective definition."
+    },
+    {
+      "criterion_id": "C5",
+      "title": "Metaheuristic search-operator validity and exploration adequacy",
+      "criterion_intent": "Ensure the search operators are defined on the discrete decision state, preserve state legality, can reach meaningful feasible regions, and include subproblem 4 interval-adjustment search where needed.",
+      "why_this_is_branch_general": "Across genetic, simulated-annealing, and tabu-search variants, the solver must use neighborhood or update mechanisms that explore the actual decision space rather than merely sampling random states.",
+      "full_score": 10,
+      "evaluation_method": [
+        "Audit whether mutation/crossover/perturbation operators remain within the encoded state space.",
+        "Check whether the neighborhood can change each meaningful decision type.",
+        "Assess whether repair and selection trade-off is coherent with final feasibility auditing.",
+        "Check whether subproblem 4's interval adjustment is reachable in the search."
+      ],
+      "key_checks": [
+        "Search operators act on discrete decision components rather than producing arbitrary continuous values.",
+        "The neighborhood can generate frequency shifts, time shifts, withdrawal, and subproblem 4 interval adjustments as applicable.",
+        "Repair operators handle boundary violations during search without being mistaken for a final feasibility proof.",
+        "There is selection pressure and perturbation/local search, not merely random candidate generation.",
+        "The search terminates or restarts in a way that does not guarantee misleading stagnation statistics."
+      ],
+      "failure_tests": [
+        "The method is random sampling without selection or improvement mechanism.",
+        "Mutation or crossover can produce simultaneously shifted and withdrawn illegal states.",
+        "Subproblem 4 is solved without any operator that searches interval-adjustment alternatives.",
+        "Repair truncates shifts but the reported objective still uses pre-repair values.",
+        "The neighborhood is too restrictive to reach feasible regions for all relevant plans."
+      ],
+      "confidence_scope": "Medium confidence: correct search design is necessary, but the criterion does not prescribe a specific operator or optimizer parameterization.",
+      "scoring_guidance": "Full credit requires operators that are meaningful for the encoded decisions and can explore all relevant adjustment types. Partial credit applies if the general search framework is present but one important decision type is unreachable or repair logic is not separated from final feasibility. Low credit applies if there is no genuine metaheuristic search or the operators routinely generate invalid states."
+    },
+    {
+      "criterion_id": "C6",
+      "title": "Pareto output and repeated-run stability evidence",
+      "criterion_intent": "Ensure the reported Pareto or multiobjective result consists of actual mutually non-dominated solutions, includes objective distributions and stability information, and the final submitted solution is selected from that evidence.",
+      "why_this_is_branch_general": "In a multiobjective metaheuristic branch, the value of the approach depends on credible Pareto outputs and repeatability evidence from any properly executed independent runs.",
+      "full_score": 12,
+      "evaluation_method": [
+        "Check whether the reported solution set is internally non-dominated under the stated objectives.",
+        "Compare objective ranges or trade-off distributions for explained variation.",
+        "Assess repeated-run stability and selected-solution support.",
+        "Check whether any claimed improvement is consistent with the reported measured values."
+      ],
+      "key_checks": [
+        "The report provides a finite set of feasible or infeasible-rank solutions with objective vectors, not just one final plan.",
+        "The claimed non-dominated set contains no solution that dominates another according to the defined objectives.",
+        "The final submitted solution is drawn from the feasible non-dominated set or defensibly selected from it.",
+        "Repeated independent runs report variability, stability, or convergence evidence for the relevant objectives.",
+        "If a claim of improvement over another variant is made, the supporting numbers are consistent with the claimed cause and gap."
+      ],
+      "failure_tests": [
+        "Only one final solution is reported despite claiming a Pareto framework.",
+        "The reported front contains obviously dominated solutions or lacks objective vectors.",
+        "The final selected solution is not shown to be feasible or Pareto-justified.",
+        "Stability is asserted but no variance, range, or repeated-run data are provided.",
+        "A claimed improvement is inconsistent with the displayed objective values."
+      ],
+      "confidence_scope": "High confidence that multiobjective claims require objective-set evidence; medium confidence on how strictly run counts or convergence plots should be required because implementation scale may differ.",
+      "scoring_guidance": "Full credit requires actual objective vectors for a set of non-dominated solutions plus selection and stability evidence. Partial credit applies when a Pareto framework is described but the reported set or stability evidence is incomplete. Low credit applies when the term Pareto or stability is claimed without credible multiobjective output."
+    },
+    {
+      "criterion_id": "C7",
+      "title": "Subproblem 3 resource-packing model consistency",
+      "criterion_intent": "Ensure subproblem 3 uses a well-defined finite time-frequency resource basis, bases it on the subproblem 2 adjusted schedule, and makes the count of new C-class plans consistent with the chosen resource-unit and output aggregation rules.",
+      "why_this_is_branch_general": "This is a distinct correctness hazard affecting any branch that reuses the subproblem 2 result for packing; the resource-window and counting definitions must be internally coherent regardless of solver details.",
+      "full_score": 14,
+      "evaluation_method": [
+        "Audit the finite time-frequency resource window definition and whether it matches the subproblem 2 adjusted schedule.",
+        "Check the distinction between occupied resource units and emitted new-plan records.",
+        "Verify that newly added plans lie within the allowed resource and are mutually and jointly conflict-free.",
+        "Evaluate whether the maximum-count formula matches the output aggregation rule."
+      ],
+      "key_checks": [
+        "The resource window is explicitly bounded and not left as an unbounded future time axis.",
+        "The packing baseline uses the subproblem 2 final adjusted schedules, not only unadjusted original plans.",
+        "New C-class plans must have a defined resource size or a justified placeholder assumption.",
+        "The maximum number of new plans is not conflated with the number of occupied or free elementary grid cells unless the output format makes them equal.",
+        "All new plans are pairwise conflict-free and conflict-free with existing retained plans.",
+        "Any aggregation of free grid cells into wider plans does not change the stated count without an explicit reconciliation."
+      ],
+      "failure_tests": [
+        "The report uses an unbounded time horizon, causing the maximum count to be unbounded.",
+        "The resource occupancy comes from original plans while subproblem 2 adjustments move some plans outside the original window.",
+        "The maximum count is stated as free-cell count, but the emitted result aggregates multiple free cells into one new plan, so plan count and free-cell count disagree.",
+        "New plans are placed outside the global resource window.",
+        "The report ignores conflicts between new C-class plans themselves or with existing adjusted plans."
+      ],
+      "confidence_scope": "High confidence that internal count/resource consistency matters; lower confidence about the exact intended C-class plan size because the problem/template is ambiguous.",
+      "scoring_guidance": "Full credit requires the resource basis, new-plan size, and maximum-count statement to be mutually consistent and demonstrably based on the subproblem 2 result. Partial credit applies if the overall packing idea is plausible but count/aggregation or time-window consistency is unresolved. Low credit applies if the subproblem 3 result is internally contradictory or unbounded."
+    },
+    {
+      "criterion_id": "C8",
+      "title": "Verification evidence, reference comparison, and deliverable consistency",
+      "criterion_intent": "Ensure all verification and comparison claims are backed by actual numerical or computational evidence, and that final files/statistics are consistent with the solved plan set.",
+      "why_this_is_branch_general": "Metaheuristics often require empirical validation; unsupported verification claims can inflate confidence. Any branch solution must ultimately produce coherent submission artifacts.",
+      "full_score": 12,
+      "evaluation_method": [
+        "Audit whether verification statements are supported by concrete measured outputs.",
+        "Check small-scale or exact-reference comparisons for numerical gaps and feasibility differences.",
+        "Cross-check reported statistics, output fields, and claimed file contents for consistency.",
+        "Assess whether limitations are aligned with absent evidence."
+      ],
+      "key_checks": [
+        "Final conflict and boundary re-checks have concrete outcomes, not merely described methods.",
+        "Smaller-instance comparisons report reference values, metaheuristic values, and relative gaps or feasibility differences.",
+        "The final submission fields follow the relevant template and match the reported adjustment/withdrawal decisions.",
+        "Reported counts, conflict lists, and output files are mutually consistent.",
+        "Any optimality or near-optimality conclusion is appropriately qualified to match the available evidence.",
+        "Artifact references are traceable to real outputs, not placeholders."
+      ],
+      "failure_tests": [
+        "Verification methods are listed but no numerical results are shown.",
+        "A comparison with exact or reference solutions claims closeness without providing a gap.",
+        "The final output file omits required fields or contains decisions inconsistent with the statistical summary.",
+        "The report claims optimality or 'all conflicts eliminated' without an actual re-check result.",
+        "Limitations and validation claims are inconsistent, such as claiming both global optimality and heuristic non-guarantee."
+      ],
+      "confidence_scope": "High confidence that verification and deliverable consistency are required; medium confidence about exact depth of comparison experiments expected from a contest solution.",
+      "scoring_guidance": "Full credit requires concrete verification evidence and internally consistent final artifacts. Partial credit applies when the report describes the right checks but does not present actual results or cross-check the output. Low credit applies when validation claims are unsupported, contradicted by the stated limitations, or disconnected from the actual submitted entries."
+    }
+  ],
+  "hard_constraints": [],
+  "provenance": {
+    "source": "solution_rubric_coevolve_api",
+    "version": 1
+  }
+}

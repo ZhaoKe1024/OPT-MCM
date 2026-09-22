@@ -1,0 +1,61 @@
+{
+  "prompts_dir": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\problem_analysis_prompts\\CUMCM2026D\\solution_directions\\prompts",
+  "problem_analysis_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\problem_analysis_prompts\\CUMCM2026D\\problem_analysis.md",
+  "output_root": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\problem_analysis_prompts\\CUMCM2026D\\solution_directions",
+  "entries": [
+    {
+      "branch_id": "direction_01_milp_conflict_graph",
+      "branch_label": "冲突图与混合整数规划集中消解",
+      "method_family": "MILP/冲突图精确优化",
+      "prompt_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\problem_analysis_prompts\\CUMCM2026D\\solution_directions\\prompts\\01_direction_01_milp_conflict_graph.md",
+      "rubric_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\problem_analysis_prompts\\CUMCM2026D\\solution_directions\\rubrics\\direction_01_milp_conflict_graph.json",
+      "overview_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\problem_analysis_prompts\\CUMCM2026D\\solution_directions\\rubric_overview\\direction_01_milp_conflict_graph.md",
+      "generation_mode": "skipped_existing"
+    },
+    {
+      "branch_id": "direction_02_grid_resource_packing",
+      "branch_label": "时频栅格占用与最大可放置块模型",
+      "method_family": "离散资源网格/二维矩形打包",
+      "prompt_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\problem_analysis_prompts\\CUMCM2026D\\solution_directions\\prompts\\02_direction_02_grid_resource_packing.md",
+      "rubric_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\problem_analysis_prompts\\CUMCM2026D\\solution_directions\\rubrics\\direction_02_grid_resource_packing.json",
+      "overview_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\problem_analysis_prompts\\CUMCM2026D\\solution_directions\\rubric_overview\\direction_02_grid_resource_packing.md",
+      "generation_mode": "skipped_existing"
+    },
+    {
+      "branch_id": "direction_03_cp_sat_scheduling",
+      "branch_label": "约束规划与离散时间调度模型",
+      "method_family": "CP-SAT/约束满足",
+      "prompt_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\problem_analysis_prompts\\CUMCM2026D\\solution_directions\\prompts\\03_direction_03_cp_sat_scheduling.md",
+      "rubric_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\problem_analysis_prompts\\CUMCM2026D\\solution_directions\\rubrics\\direction_03_cp_sat_scheduling.json",
+      "overview_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\problem_analysis_prompts\\CUMCM2026D\\solution_directions\\rubric_overview\\direction_03_cp_sat_scheduling.md",
+      "generation_mode": "skipped_existing"
+    },
+    {
+      "branch_id": "direction_04_priority_layered_heuristic",
+      "branch_label": "优先级硬分层与两阶段消解",
+      "method_family": "分层优先级/阶段式启发式",
+      "prompt_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\problem_analysis_prompts\\CUMCM2026D\\solution_directions\\prompts\\04_direction_04_priority_layered_heuristic.md",
+      "rubric_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\problem_analysis_prompts\\CUMCM2026D\\solution_directions\\rubrics\\direction_04_priority_layered_heuristic.json",
+      "overview_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\problem_analysis_prompts\\CUMCM2026D\\solution_directions\\rubric_overview\\direction_04_priority_layered_heuristic.md",
+      "generation_mode": "skipped_existing"
+    },
+    {
+      "branch_id": "direction_05_metaheuristic_multiobjective",
+      "branch_label": "多目标元启发式搜索与Pareto方案生成",
+      "method_family": "遗传/模拟退火/禁忌搜索",
+      "prompt_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\problem_analysis_prompts\\CUMCM2026D\\solution_directions\\prompts\\05_direction_05_metaheuristic_multiobjective.md",
+      "rubric_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\problem_analysis_prompts\\CUMCM2026D\\solution_directions\\rubrics\\direction_05_metaheuristic_multiobjective.json",
+      "overview_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\problem_analysis_prompts\\CUMCM2026D\\solution_directions\\rubric_overview\\direction_05_metaheuristic_multiobjective.md",
+      "generation_mode": "llm"
+    },
+    {
+      "branch_id": "direction_06_scenario_robustness_analysis",
+      "branch_label": "多场景消歧与鲁棒边界分析",
+      "method_family": "场景分析/敏感性分析",
+      "prompt_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\problem_analysis_prompts\\CUMCM2026D\\solution_directions\\prompts\\06_direction_06_scenario_robustness_analysis.md",
+      "rubric_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\problem_analysis_prompts\\CUMCM2026D\\solution_directions\\rubrics\\direction_06_scenario_robustness_analysis.json",
+      "overview_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\problem_analysis_prompts\\CUMCM2026D\\solution_directions\\rubric_overview\\direction_06_scenario_robustness_analysis.md",
+      "generation_mode": "llm"
+    }
+  ]
+}

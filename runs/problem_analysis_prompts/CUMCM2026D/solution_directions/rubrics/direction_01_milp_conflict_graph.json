@@ -1,0 +1,185 @@
+{
+  "rubric_id": "direction_01_milp_conflict_graph",
+  "dimensions": [
+    {
+      "dimension_id": "formulation",
+      "name": "Dimension 1",
+      "weight": 0.26,
+      "criteria": [
+        {
+          "criterion_id": "formulation_expansion",
+          "name": "Criterion 1",
+          "description": "Criterion description is missing.",
+          "granularity_level": 0,
+          "parent_criterion_id": null,
+          "full_score": 10.0,
+          "required_evidence": [],
+          "acceptable_variants": [],
+          "failure_modes": [],
+          "score_anchors": {},
+          "scoring_guidance": "应完整展开每个计划的多次重复占用，并用可验证的离散决策变量表达保持、频段平移、时间平移、撤销等状态；若采用MILP、约束规划或等价组合优化模型均可得分，关键看状态是否完整、冲突图是否覆盖所有重复时段。",
+          "truthfulness_notes": []
+        },
+        {
+          "criterion_id": "formulation_objective",
+          "name": "Criterion 2",
+          "description": "Criterion description is missing.",
+          "granularity_level": 0,
+          "parent_criterion_id": null,
+          "full_score": 8.0,
+          "required_evidence": [],
+          "acceptable_variants": [],
+          "failure_modes": [],
+          "score_anchors": {},
+          "scoring_guidance": "目标应体现撤销数量优先于调整计划数，再优先于A/B/C类别惩罚，最后最小化平移幅度；平移量应取整数倍Δf或Δt。仅使用主观加权且未说明层级、量纲或等价处理时扣分。",
+          "truthfulness_notes": []
+        }
+      ]
+    },
+    {
+      "dimension_id": "constraints",
+      "name": "Dimension 2",
+      "weight": 0.24,
+      "criteria": [
+        {
+          "criterion_id": "constraints_resource",
+          "name": "Criterion 1",
+          "description": "Criterion description is missing.",
+          "granularity_level": 0,
+          "parent_criterion_id": null,
+          "full_score": 8.0,
+          "required_evidence": [],
+          "acceptable_variants": [],
+          "failure_modes": [],
+          "score_anchors": {},
+          "scoring_guidance": "频段平移后应保持在0到100频段内，时间平移后所有重复占用非负；全局时间窗口和问题3中不增加时频资源的解释应被明确记录。若边界约束遗漏或窗口假设不可复现则扣分。",
+          "truthfulness_notes": []
+        },
+        {
+          "criterion_id": "constraints_one_adjustment",
+          "name": "Criterion 2",
+          "description": "Criterion description is missing.",
+          "granularity_level": 0,
+          "parent_criterion_id": null,
+          "full_score": 8.0,
+          "required_evidence": [],
+          "acceptable_variants": [],
+          "failure_modes": [],
+          "score_anchors": {},
+          "scoring_guidance": "每个计划只能选择频段平移、时间平移、撤销中的一种；问题4中仅允许的C类计划可调整间隔，且调整后间隔与原间隔差异不超过10Δt。违反单调整规则或遗漏间隔幅度限制时扣分。",
+          "truthfulness_notes": []
+        }
+      ]
+    },
+    {
+      "dimension_id": "validation",
+      "name": "Dimension 3",
+      "weight": 0.2,
+      "criteria": [
+        {
+          "criterion_id": "validation_exhaustive",
+          "name": "Criterion 1",
+          "description": "Criterion description is missing.",
+          "granularity_level": 0,
+          "parent_criterion_id": null,
+          "full_score": 8.0,
+          "required_evidence": [],
+          "acceptable_variants": [],
+          "failure_modes": [],
+          "score_anchors": {},
+          "scoring_guidance": "应证明所有重复时段展开后的冲突检测与穷举检测一致，并按模板对同一计划对去重记录；漏检边界相接区间、多时段重复记录或检测口径不一致时扣分。",
+          "truthfulness_notes": []
+        },
+        {
+          "criterion_id": "validation_residual",
+          "name": "Criterion 2",
+          "description": "Criterion description is missing.",
+          "granularity_level": 0,
+          "parent_criterion_id": null,
+          "full_score": 8.0,
+          "required_evidence": [],
+          "acceptable_variants": [],
+          "failure_modes": [],
+          "score_anchors": {},
+          "scoring_guidance": "问题2和问题4的最终方案应在所有计划的所有重复占用上重新做两两冲突检测，而不是只验证原始冲突对；能给出零残留冲突证据并说明检测过程得高分。",
+          "truthfulness_notes": []
+        }
+      ]
+    },
+    {
+      "dimension_id": "optimization_evidence",
+      "name": "Dimension 4",
+      "weight": 0.16,
+      "criteria": [
+        {
+          "criterion_id": "optimization_solver",
+          "name": "Criterion 1",
+          "description": "Criterion description is missing.",
+          "granularity_level": 0,
+          "parent_criterion_id": null,
+          "full_score": 8.0,
+          "required_evidence": [],
+          "acceptable_variants": [],
+          "failure_modes": [],
+          "score_anchors": {},
+          "scoring_guidance": "应给出最优性间隙、求解时间、求解状态以及不同权重或层级设置下的关键结果对比；只有最终方案而无求解过程证据会扣分。",
+          "truthfulness_notes": []
+        },
+        {
+          "criterion_id": "optimization_issue3",
+          "name": "Criterion 2",
+          "description": "Criterion description is missing.",
+          "granularity_level": 0,
+          "parent_criterion_id": null,
+          "full_score": 6.0,
+          "required_evidence": [],
+          "acceptable_variants": [],
+          "failure_modes": [],
+          "score_anchors": {},
+          "scoring_guidance": "新增C类计划应在已固定的时频窗口内与问题2结果共同无冲突，并说明新增计划的格式假设；若时间窗口无上界导致数量不可解释或未记录假设则扣分。",
+          "truthfulness_notes": []
+        }
+      ]
+    },
+    {
+      "dimension_id": "deliverable",
+      "name": "Dimension 5",
+      "weight": 0.14,
+      "criteria": [
+        {
+          "criterion_id": "deliverable_schema",
+          "name": "Criterion 1",
+          "description": "Criterion description is missing.",
+          "granularity_level": 0,
+          "parent_criterion_id": null,
+          "full_score": 7.0,
+          "required_evidence": [],
+          "acceptable_variants": [],
+          "failure_modes": [],
+          "score_anchors": {},
+          "scoring_guidance": "最终提交应严格匹配submission_schema.md的字段、命名和文件要求，并维护results/solution_report.md作为可读报告；缺字段、错命名或报告只有提纲时扣分。",
+          "truthfulness_notes": []
+        },
+        {
+          "criterion_id": "deliverable_repro",
+          "name": "Criterion 2",
+          "description": "Criterion description is missing.",
+          "granularity_level": 0,
+          "parent_criterion_id": null,
+          "full_score": 5.0,
+          "required_evidence": [],
+          "acceptable_variants": [],
+          "failure_modes": [],
+          "score_anchors": {},
+          "scoring_guidance": "code/、logs/、results/应有有效内容，代码可在mathmodel环境复跑，日志记录关键假设、异常和运行参数；脚本不可运行或中间数据缺失时扣分。",
+          "truthfulness_notes": []
+        }
+      ]
+    }
+  ],
+  "hard_constraints": [],
+  "provenance": {
+    "source": "branch_prompt_bootstrap_llm",
+    "version": 1
+  }
+}

@@ -284,6 +284,72 @@ pip install -e .                          # Install in editable mode
 python -m rubric_workflow.workflow.iterative --max-rounds 3  # Multi-round evolution
 ```
 
+## Problem Analysis + Rubric Pipeline (pure-Python API)
+
+Three-stage pipeline for generating `problem_analysis.md`, initial branch rubrics, and the final
+iterative-refined rubric. All three stages are pure Python (stdlib `urllib`) and do **not** require
+Claude Code, Codex, Hermes, or any other external product. They call the configured DeepSeek
+API by default and can be overridden with `--api-key`, `--base-url`, and `--model`.
+
+### 1) Problem Analysis
+
+```bash
+python scripts/run_problem_analysis_prompt_api.py --problem-dir ./dataset/CUMCM2026D
+```
+
+Writes under `runs/problem_analysis_prompts/CUMCM2026D/`:
+
+- `problem_analysis.md`
+- `solution_directions/solution_direction_generator_claude_input.md`
+- `solution_directions/solution_direction_manifest.json` / `solution_direction_overview.md`
+- `solution_directions/prompts/*.md` (one solver prompt per direction)
+
+### 2) Init Rubric (Branch Rubric Bootstrap)
+
+```bash
+python scripts/run_branch_rubric_api.py \
+  --prompts-dir runs/problem_analysis_prompts/CUMCM2026D/solution_directions/prompts \
+  --problem-analysis runs/problem_analysis_prompts/CUMCM2026D/problem_analysis.md
+```
+
+Writes one initial coarse rubric per solver direction:
+
+- `solution_directions/rubrics/*.json`
+- `solution_directions/rubric_overview/*.md`
+- `solution_directions/branch_rubric_manifest.json` / `branch_rubric_overview.md`
+
+Use `--skip-existing` for idempotent reruns; failed branches are skipped after `--max-retry` retries.
+
+### 3) Iterative-refined Rubric (Solution-Rubric Co-Evolve)
+
+```bash
+python scripts/run_rubric_coevolve_api.py \
+  --problem-analysis runs/problem_analysis_prompts/CUMCM2026D/problem_analysis.md \
+  --prompts-dir runs/problem_analysis_prompts/CUMCM2026D/solution_directions/prompts \
+  --rubrics-dir runs/problem_analysis_prompts/CUMCM2026D/solution_directions/rubrics \
+  --output-root runs/rubric_coevolve/CUMCM2026D \
+  --max-rounds 3
+```
+
+Rounds run sequentially; inside each round all active solver branches are explored in parallel
+using `ProcessingThread(threading.Thread)` (see `src/common_codes/multithreading.py`). Use
+`--threads N` to control the per-round worker count (default: auto = `min(6, active_branches)`).
+
+For each solver branch this co-evolves the solution report and the rubric:
+
+1. solver API writes/revises `solution_report.md` from the current solver prompt
+2. single-pass API evaluates the report and refines the rubric
+3. the refined rubric and feedback become the next round's inputs
+
+Outputs under `runs/rubric_coevolve/CUMCM2026D/`:
+
+- `branches/<branch_id>/round_*/artifacts/{evaluation.md,feedback.md,refined_rubric.json}`
+- `branches/<branch_id>/final/refined_rubric.json`
+- `final/final_rubric.json` (fused final rubric)
+
+Use `--resume` to skip branches that already have a `final/refined_rubric.json` and run only the
+remaining ones.
+
 ## LLM Configuration
 
 Copy `.env.example` to `.env` and set `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`. If `.env` is missing, workflows fall back to deterministic baseline scoring (all items score 0). The `LLM_TEMPERATURE` default is 0.0; `LLM_MAX_RETRIES` defaults to 0. The LLM client (`OpenAICompatibleClient`) is pure stdlib — no external SDK dependencies.

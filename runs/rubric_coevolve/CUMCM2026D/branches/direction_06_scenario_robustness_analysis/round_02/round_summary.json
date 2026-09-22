@@ -1,0 +1,7 @@
+{
+  "round_index": 2,
+  "branch_id": "direction_06_scenario_robustness_analysis",
+  "report_sha256_before": "e218402d49c05718589aaa65be37426b6f87eb7e36cf1cfb9c2bffbbbcaba912",
+  "report_sha256_after": "dbec6c6eca9a1090a411a9f59dfaf3529f072fd3fde214f991190f609b70a818",
+  "refined_rubric_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\rubric_coevolve\\CUMCM2026D\\branches\\direction_06_scenario_robustness_analysis\\round_02\\artifacts\\refined_rubric.json"
+}

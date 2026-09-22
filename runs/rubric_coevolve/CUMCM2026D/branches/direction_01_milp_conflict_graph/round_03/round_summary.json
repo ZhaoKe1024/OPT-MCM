@@ -1,0 +1,7 @@
+{
+  "round_index": 3,
+  "branch_id": "direction_01_milp_conflict_graph",
+  "report_sha256_before": "69426fb21a17d4c2ceff94ce439f92274d269572d3233406b3fb0667e85cdca5",
+  "report_sha256_after": "10dad61a76f96af6cf92ba4c86a2675013e3dcefd90da272bb9b3771c2651d78",
+  "refined_rubric_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\rubric_coevolve\\CUMCM2026D\\branches\\direction_01_milp_conflict_graph\\round_03\\artifacts\\refined_rubric.json"
+}

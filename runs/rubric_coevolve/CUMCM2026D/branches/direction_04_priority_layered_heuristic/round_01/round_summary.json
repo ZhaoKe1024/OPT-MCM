@@ -1,0 +1,7 @@
+{
+  "round_index": 1,
+  "branch_id": "direction_04_priority_layered_heuristic",
+  "report_sha256_before": null,
+  "report_sha256_after": "6e076f5eadd2a7d02887f100eed0956cdf2adf9edbfe9dcff169398596d6f624",
+  "refined_rubric_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\rubric_coevolve\\CUMCM2026D\\branches\\direction_04_priority_layered_heuristic\\round_01\\artifacts\\refined_rubric.json"
+}

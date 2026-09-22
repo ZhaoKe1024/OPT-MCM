@@ -1,0 +1,7 @@
+{
+  "round_index": 1,
+  "branch_id": "direction_05_metaheuristic_multiobjective",
+  "report_sha256_before": null,
+  "report_sha256_after": "a94b1d1733fa94cd4b36905170953840e6282d5986636320ec31dd74f0f73fe1",
+  "refined_rubric_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\rubric_coevolve\\CUMCM2026D\\branches\\direction_05_metaheuristic_multiobjective\\round_01\\artifacts\\refined_rubric.json"
+}

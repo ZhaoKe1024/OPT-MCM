@@ -1,0 +1,7 @@
+{
+  "round_index": 3,
+  "branch_id": "direction_03_cp_sat_scheduling",
+  "report_sha256_before": "e16ff2bf89c07fcf3c06b9a349f604eb6bc6026e216347f7adef76d687742a50",
+  "report_sha256_after": "54897230af2bfdc5fdfc6dece9714ba90f78479720be5e64141dc2d383c02cfb",
+  "refined_rubric_path": "C:\\Users\\culle\\Documents\\PythonProjects\\OPT-MCM\\runs\\rubric_coevolve\\CUMCM2026D\\branches\\direction_03_cp_sat_scheduling\\round_03\\artifacts\\refined_rubric.json"
+}
