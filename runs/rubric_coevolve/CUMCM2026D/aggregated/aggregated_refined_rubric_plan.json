@@ -1,0 +1,953 @@
+{
+  "selected_criteria_order": [
+    {
+      "source_key": "D05",
+      "source_criterion_id": "C1"
+    },
+    {
+      "source_key": "D06",
+      "source_criterion_id": "C3"
+    },
+    {
+      "source_key": "D05",
+      "source_criterion_id": "C2"
+    },
+    {
+      "source_key": "D03",
+      "source_criterion_id": "C04"
+    },
+    {
+      "source_key": "D03",
+      "source_criterion_id": "C05"
+    },
+    {
+      "source_key": "D06",
+      "source_criterion_id": "C4"
+    },
+    {
+      "source_key": "D06",
+      "source_criterion_id": "C5"
+    },
+    {
+      "source_key": "D05",
+      "source_criterion_id": "C4"
+    },
+    {
+      "source_key": "D05",
+      "source_criterion_id": "C5"
+    },
+    {
+      "source_key": "D05",
+      "source_criterion_id": "C6"
+    },
+    {
+      "source_key": "D03",
+      "source_criterion_id": "C07"
+    },
+    {
+      "source_key": "D06",
+      "source_criterion_id": "C6"
+    },
+    {
+      "source_key": "D06",
+      "source_criterion_id": "C1"
+    },
+    {
+      "source_key": "D06",
+      "source_criterion_id": "C2"
+    },
+    {
+      "source_key": "D06",
+      "source_criterion_id": "C7"
+    },
+    {
+      "source_key": "D05",
+      "source_criterion_id": "C8"
+    },
+    {
+      "source_key": "D06",
+      "source_criterion_id": "C8"
+    }
+  ],
+  "families": [
+    {
+      "family_id": "F1",
+      "title": "Conflict detection and repeated-occupancy accounting",
+      "family_type": "or_group",
+      "members": [],
+      "routes": [
+        {
+          "route_id": "optimization_route",
+          "members": [
+            {
+              "source_key": "D05",
+              "source_criterion_id": "C1"
+            }
+          ]
+        },
+        {
+          "route_id": "robustness_route",
+          "members": [
+            {
+              "source_key": "D06",
+              "source_criterion_id": "C3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "family_id": "F2",
+      "title": "Decision-state encoding and hard feasibility modeling",
+      "family_type": "or_group",
+      "members": [],
+      "routes": [
+        {
+          "route_id": "optimization_route",
+          "members": [
+            {
+              "source_key": "D05",
+              "source_criterion_id": "C2"
+            },
+            {
+              "source_key": "D03",
+              "source_criterion_id": "C04"
+            },
+            {
+              "source_key": "D03",
+              "source_criterion_id": "C05"
+            }
+          ]
+        },
+        {
+          "route_id": "robustness_route",
+          "members": [
+            {
+              "source_key": "D06",
+              "source_criterion_id": "C4"
+            },
+            {
+              "source_key": "D06",
+              "source_criterion_id": "C5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "family_id": "F3",
+      "title": "Objective hierarchy and preference consistency",
+      "family_type": "sum",
+      "members": [
+        {
+          "source_key": "D05",
+          "source_criterion_id": "C4"
+        }
+      ],
+      "routes": []
+    },
+    {
+      "family_id": "F4",
+      "title": "Problem 3 resource packing and maximality evidence",
+      "family_type": "or_group",
+      "members": [],
+      "routes": [
+        {
+          "route_id": "optimization_route",
+          "members": [
+            {
+              "source_key": "D03",
+              "source_criterion_id": "C07"
+            }
+          ]
+        },
+        {
+          "route_id": "robustness_route",
+          "members": [
+            {
+              "source_key": "D06",
+              "source_criterion_id": "C6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "family_id": "F5",
+      "title": "Optimization search validity and solution-set stability",
+      "family_type": "sum",
+      "members": [
+        {
+          "source_key": "D05",
+          "source_criterion_id": "C5"
+        },
+        {
+          "source_key": "D05",
+          "source_criterion_id": "C6"
+        }
+      ],
+      "routes": []
+    },
+    {
+      "family_id": "F6",
+      "title": "Scenario assumptions and cross-scenario robustness evidence",
+      "family_type": "sum",
+      "members": [
+        {
+          "source_key": "D06",
+          "source_criterion_id": "C1"
+        },
+        {
+          "source_key": "D06",
+          "source_criterion_id": "C2"
+        },
+        {
+          "source_key": "D06",
+          "source_criterion_id": "C7"
+        }
+      ],
+      "routes": []
+    },
+    {
+      "family_id": "F7",
+      "title": "Verification, reproducibility, and deliverable consistency",
+      "family_type": "or_group",
+      "members": [],
+      "routes": [
+        {
+          "route_id": "optimization_route",
+          "members": [
+            {
+              "source_key": "D05",
+              "source_criterion_id": "C8"
+            }
+          ]
+        },
+        {
+          "route_id": "robustness_route",
+          "members": [
+            {
+              "source_key": "D06",
+              "source_criterion_id": "C8"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "source_coverage": [
+    {
+      "source_key": "D01",
+      "source_criterion_id": "conflict_graph_expansion",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D05",
+          "source_criterion_id": "C1"
+        },
+        {
+          "source_key": "D05",
+          "source_criterion_id": "C2"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D05.C1 covers repeated time expansion, half-open overlap, simultaneous frequency/time overlap, and plan-pair dedup; D05.C2 covers frequency-bandwidth invariance."
+    },
+    {
+      "source_key": "D01",
+      "source_criterion_id": "action_state_linking_cancellation",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D05",
+          "source_criterion_id": "C2"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D05.C2 covers exactly-one state, withdrawal removal from conflict evaluation, and illegal simultaneous adjustment prevention."
+    },
+    {
+      "source_key": "D01",
+      "source_criterion_id": "nonoverlap_milp_correctness",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D03",
+          "source_criterion_id": "C04"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D03.C04 covers the required time-frequency nonoverlap modeling validity and half-open interval conversion."
+    },
+    {
+      "source_key": "D01",
+      "source_criterion_id": "q4_interval_adjustment_correctness",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D05",
+          "source_criterion_id": "C2"
+        },
+        {
+          "source_key": "D06",
+          "source_criterion_id": "C5"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D05.C2 covers interval-adjustment state, class restriction, and bounds; D06.C5 covers recurrence after interval change and mutual exclusivity."
+    },
+    {
+      "source_key": "D01",
+      "source_criterion_id": "resource_window_boundaries",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D03",
+          "source_criterion_id": "C05"
+        },
+        {
+          "source_key": "D03",
+          "source_criterion_id": "C07"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D03.C05 covers frequency/time boundary and nonnegative repeated occupancy checks; D03.C07 covers closed resource-window and problem-3 placement constraints."
+    },
+    {
+      "source_key": "D01",
+      "source_criterion_id": "objective_hierarchy",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D05",
+          "source_criterion_id": "C4"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D05.C4 covers objective-set completeness, hierarchy, priority penalties, and selection-rule consistency."
+    },
+    {
+      "source_key": "D01",
+      "source_criterion_id": "q3_max_placement",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D03",
+          "source_criterion_id": "C07"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D03.C07 covers problem-3 resource definition, new-plan template, conflict-free placement, and maximality evidence."
+    },
+    {
+      "source_key": "D01",
+      "source_criterion_id": "numeric_statistics_consistency",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D05",
+          "source_criterion_id": "C8"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D05.C8 covers final numerical counts, file consistency, and cross-check consistency."
+    },
+    {
+      "source_key": "D01",
+      "source_criterion_id": "global_validation_feasibility",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D05",
+          "source_criterion_id": "C1"
+        },
+        {
+          "source_key": "D03",
+          "source_criterion_id": "C05"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D05.C1 covers full conflict re-detection logic; D03.C05 covers boundary and adjustment feasibility checks."
+    },
+    {
+      "source_key": "D01",
+      "source_criterion_id": "reproducibility_solver_evidence",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D05",
+          "source_criterion_id": "C8"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D05.C8 covers evidence quality, result traceability, and qualification of convergence or optimality claims."
+    },
+    {
+      "source_key": "D02",
+      "source_criterion_id": "C01",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D05",
+          "source_criterion_id": "C1"
+        },
+        {
+          "source_key": "D03",
+          "source_criterion_id": "C05"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D05.C1 covers discrete half-open interval overlap and conflict reconciliation; D03.C05 covers resource-range and boundary validity."
+    },
+    {
+      "source_key": "D02",
+      "source_criterion_id": "C02",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D05",
+          "source_criterion_id": "C1"
+        },
+        {
+          "source_key": "D05",
+          "source_criterion_id": "C2"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D05.C1 covers repeated-use interval expansion; D05.C2 covers invariance of bandwidth and duration under adjustments."
+    },
+    {
+      "source_key": "D02",
+      "source_criterion_id": "C03",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D05",
+          "source_criterion_id": "C1"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D05.C1 covers equivalent pairwise conflict definition, half-open semantics, plan-pair dedup, and auditability of conflict counts."
+    },
+    {
+      "source_key": "D02",
+      "source_criterion_id": "C04",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D03",
+          "source_criterion_id": "C05"
+        },
+        {
+          "source_key": "D03",
+          "source_criterion_id": "C07"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D03.C05 covers global boundary and adjustment-limit feasibility; D03.C07 covers shared finite resource-window consistency."
+    },
+    {
+      "source_key": "D02",
+      "source_criterion_id": "C05",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D03",
+          "source_criterion_id": "C05"
+        },
+        {
+          "source_key": "D05",
+          "source_criterion_id": "C8"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D03.C05 covers final state and boundary feasibility; D05.C8 covers statistical and file-level reconciliation."
+    },
+    {
+      "source_key": "D02",
+      "source_criterion_id": "C06",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D05",
+          "source_criterion_id": "C4"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D05.C4 covers hierarchy clarity, scalarization honesty, and priority-penalty consistency."
+    },
+    {
+      "source_key": "D02",
+      "source_criterion_id": "C07",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D03",
+          "source_criterion_id": "C07"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D03.C07 covers new-plan format, resource-window placement, and pairwise conflict-free requirements."
+    },
+    {
+      "source_key": "D02",
+      "source_criterion_id": "C08",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D03",
+          "source_criterion_id": "C07"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D03.C07 covers maximality proof or infeasibility evidence for problem-3 count claims."
+    },
+    {
+      "source_key": "D02",
+      "source_criterion_id": "C09",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D05",
+          "source_criterion_id": "C8"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D05.C8 covers numerical self-consistency, output reconciliation, and reproducible verification evidence."
+    },
+    {
+      "source_key": "D03",
+      "source_criterion_id": "C01",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D05",
+          "source_criterion_id": "C1"
+        },
+        {
+          "source_key": "D03",
+          "source_criterion_id": "C05"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D05.C1 covers discrete overlap semantics and repeated occupancy parsing; D03.C05 covers boundary and nonnegative domain constraints."
+    },
+    {
+      "source_key": "D03",
+      "source_criterion_id": "C02",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D05",
+          "source_criterion_id": "C1"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D05.C1 covers Q1 conflict detection logic, full repeated-use expansion, half-open semantics, dedup, and count traceability."
+    },
+    {
+      "source_key": "D03",
+      "source_criterion_id": "C03",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D05",
+          "source_criterion_id": "C2"
+        },
+        {
+          "source_key": "D06",
+          "source_criterion_id": "C5"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D05.C2 covers discrete state exclusivity and withdrawal removal; D06.C5 covers interval-adjustment recurrence and mutual exclusivity under problem 4."
+    },
+    {
+      "source_key": "D03",
+      "source_criterion_id": "C04",
+      "decision": "selected",
+      "represented_by": [],
+      "family_id": "F2",
+      "route_id": "optimization_route",
+      "reason": "Retained as the strongest mathematical nonoverlap constraint validity criterion for the optimization route."
+    },
+    {
+      "source_key": "D03",
+      "source_criterion_id": "C05",
+      "decision": "selected",
+      "represented_by": [],
+      "family_id": "F2",
+      "route_id": "optimization_route",
+      "reason": "Retained as the strongest hard resource feasibility and adjustment-bound criterion for the optimization route."
+    },
+    {
+      "source_key": "D03",
+      "source_criterion_id": "C06",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D05",
+          "source_criterion_id": "C4"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D05.C4 covers objective reproducibility, hierarchy, and optimality qualification."
+    },
+    {
+      "source_key": "D03",
+      "source_criterion_id": "C07",
+      "decision": "selected",
+      "represented_by": [],
+      "family_id": "F4",
+      "route_id": "optimization_route",
+      "reason": "Retained as the strongest problem-3 resource definition and maximality-evidence criterion for the optimization route."
+    },
+    {
+      "source_key": "D03",
+      "source_criterion_id": "C08",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D05",
+          "source_criterion_id": "C8"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D05.C8 covers independent verification evidence and rule-equivalence/output consistency."
+    },
+    {
+      "source_key": "D03",
+      "source_criterion_id": "C09",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D05",
+          "source_criterion_id": "C8"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D05.C8 covers result tracing and internal statistical consistency."
+    },
+    {
+      "source_key": "D04",
+      "source_criterion_id": "C01_conflict_expansion_semantics",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D05",
+          "source_criterion_id": "C1"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D05.C1 covers repeated-use expansion, half-open interval semantics, simultaneous frequency/time overlap, and dedup."
+    },
+    {
+      "source_key": "D04",
+      "source_criterion_id": "C02_baseline_statistical_consistency",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D05",
+          "source_criterion_id": "C8"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D05.C8 covers baseline statistics and subsequent result reconciliation."
+    },
+    {
+      "source_key": "D04",
+      "source_criterion_id": "C03_priority_layer_and_objective_hierarchy",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D05",
+          "source_criterion_id": "C4"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D05.C4 covers priority hierarchy, action scoring consistency, and objective selection."
+    },
+    {
+      "source_key": "D04",
+      "source_criterion_id": "C04_problem2_feasibility_bounds_single_action",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D05",
+          "source_criterion_id": "C2"
+        },
+        {
+          "source_key": "D03",
+          "source_criterion_id": "C05"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D05.C2 covers exactly-one action and adjustment bounds; D03.C05 covers frequency/time boundary and nonnegative repeated occupancy feasibility."
+    },
+    {
+      "source_key": "D04",
+      "source_criterion_id": "C05_stagewise_conflict_reduction_consistency",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D05",
+          "source_criterion_id": "C8"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D05.C8 covers result traceability and internal consistency of reported conflict changes."
+    },
+    {
+      "source_key": "D04",
+      "source_criterion_id": "C06_problem3_resource_window_model",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D03",
+          "source_criterion_id": "C07"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D03.C07 covers problem-3 resource-window definition and new-plan compatibility."
+    },
+    {
+      "source_key": "D04",
+      "source_criterion_id": "C07_problem3_maximality_proof",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D03",
+          "source_criterion_id": "C07"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D03.C07 covers maximum-count proof or infeasibility evidence."
+    },
+    {
+      "source_key": "D04",
+      "source_criterion_id": "C08_problem4_interval_shift_feasibility",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D05",
+          "source_criterion_id": "C2"
+        },
+        {
+          "source_key": "D06",
+          "source_criterion_id": "C5"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D05.C2 covers interval-adjustment state and class/bounds; D06.C5 covers recurrence and conflict recheck after interval change."
+    },
+    {
+      "source_key": "D04",
+      "source_criterion_id": "C09_verification_reproducibility_terminology",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D05",
+          "source_criterion_id": "C8"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D05.C8 covers verification reproducibility and consistent terminology/output."
+    },
+    {
+      "source_key": "D05",
+      "source_criterion_id": "C1",
+      "decision": "selected",
+      "represented_by": [],
+      "family_id": "F1",
+      "route_id": "optimization_route",
+      "reason": "Retained as the strongest conflict detection and actual conflict-pair accounting criterion."
+    },
+    {
+      "source_key": "D05",
+      "source_criterion_id": "C2",
+      "decision": "selected",
+      "represented_by": [],
+      "family_id": "F2",
+      "route_id": "optimization_route",
+      "reason": "Retained as the strongest discrete decision-state encoding and adjustment-bound criterion."
+    },
+    {
+      "source_key": "D05",
+      "source_criterion_id": "C3",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D03",
+          "source_criterion_id": "C04"
+        },
+        {
+          "source_key": "D03",
+          "source_criterion_id": "C05"
+        },
+        {
+          "source_key": "D05",
+          "source_criterion_id": "C8"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D03.C04 covers final nonoverlap validity; D03.C05 covers boundary and adjustment feasibility; D05.C8 covers audit and evidence consistency."
+    },
+    {
+      "source_key": "D05",
+      "source_criterion_id": "C4",
+      "decision": "selected",
+      "represented_by": [],
+      "family_id": "F3",
+      "route_id": null,
+      "reason": "Retained as the strongest multiobjective formulation and preference-rule consistency criterion."
+    },
+    {
+      "source_key": "D05",
+      "source_criterion_id": "C5",
+      "decision": "selected",
+      "represented_by": [],
+      "family_id": "F5",
+      "route_id": null,
+      "reason": "Retained as a distinct algorithmic search-operator validity criterion for metaheuristic/optimization routes."
+    },
+    {
+      "source_key": "D05",
+      "source_criterion_id": "C6",
+      "decision": "selected",
+      "represented_by": [],
+      "family_id": "F5",
+      "route_id": null,
+      "reason": "Retained as a distinct repeated-run and Pareto solution-set stability criterion."
+    },
+    {
+      "source_key": "D05",
+      "source_criterion_id": "C7",
+      "decision": "represented_by",
+      "represented_by": [
+        {
+          "source_key": "D03",
+          "source_criterion_id": "C07"
+        }
+      ],
+      "family_id": null,
+      "route_id": null,
+      "reason": "D03.C07 covers problem-3 resource packing, output-count consistency, and maximality evidence."
+    },
+    {
+      "source_key": "D05",
+      "source_criterion_id": "C8",
+      "decision": "selected",
+      "represented_by": [],
+      "family_id": "F7",
+      "route_id": "optimization_route",
+      "reason": "Retained as the strongest verification, reference comparison, and deliverable consistency criterion for the optimization route."
+    },
+    {
+      "source_key": "D06",
+      "source_criterion_id": "C1",
+      "decision": "selected",
+      "represented_by": [],
+      "family_id": "F6",
+      "route_id": null,
+      "reason": "Retained as a distinct scenario-ambiguity and result-impact assumptions criterion."
+    },
+    {
+      "source_key": "D06",
+      "source_criterion_id": "C2",
+      "decision": "selected",
+      "represented_by": [],
+      "family_id": "F6",
+      "route_id": null,
+      "reason": "Retained as a distinct scenario definition and main-scenario defensibility criterion."
+    },
+    {
+      "source_key": "D06",
+      "source_criterion_id": "C3",
+      "decision": "selected",
+      "represented_by": [],
+      "family_id": "F1",
+      "route_id": "robustness_route",
+      "reason": "Retained as the robustness-route conflict detection and statistical consistency criterion."
+    },
+    {
+      "source_key": "D06",
+      "source_criterion_id": "C4",
+      "decision": "selected",
+      "represented_by": [],
+      "family_id": "F2",
+      "route_id": "robustness_route",
+      "reason": "Retained as the robustness-route problem-2 model and result-consistency criterion."
+    },
+    {
+      "source_key": "D06",
+      "source_criterion_id": "C5",
+      "decision": "selected",
+      "represented_by": [],
+      "family_id": "F2",
+      "route_id": "robustness_route",
+      "reason": "Retained as the robustness-route problem-4 interval adjustment model and result-consistency criterion."
+    },
+    {
+      "source_key": "D06",
+      "source_criterion_id": "C6",
+      "decision": "selected",
+      "represented_by": [],
+      "family_id": "F4",
+      "route_id": "robustness_route",
+      "reason": "Retained as the robustness-route problem-3 resource closure and optimality/sensitivity criterion."
+    },
+    {
+      "source_key": "D06",
+      "source_criterion_id": "C7",
+      "decision": "selected",
+      "represented_by": [],
+      "family_id": "F6",
+      "route_id": null,
+      "reason": "Retained as a distinct cross-scenario robustness evidence and conclusion-strength criterion."
+    },
+    {
+      "source_key": "D06",
+      "source_criterion_id": "C8",
+      "decision": "selected",
+      "represented_by": [],
+      "family_id": "F7",
+      "route_id": "robustness_route",
+      "reason": "Retained as the strongest global feasibility verification and output-compliance criterion for the robustness route."
+    }
+  ]
+}

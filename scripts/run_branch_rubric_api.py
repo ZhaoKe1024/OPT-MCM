@@ -22,9 +22,7 @@ import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 
-DEFAULT_API_KEY = "sk-64581df36d904147a70ca7650d1c7db6"
-DEFAULT_BASE_URL = "https://api.deepseek.com"
-DEFAULT_MODEL_NAME = "deepseek-v4-pro"
+from llm_config_loader import load_llm_profile
 
 DEFAULT_RUBRIC_SYSTEM_PROMPT = """You generate initial coarse rubrics for mathematical modeling problems.
 
@@ -341,14 +339,21 @@ def main() -> int:
     parser.add_argument("--prompts-dir", required=True, help="solution_directions/prompts 目录")
     parser.add_argument("--problem-analysis", default=None, help="缺省自动定位 problem_analysis.md")
     parser.add_argument("--output-root", default=None, help="缺省为 prompts 目录的父目录")
-    parser.add_argument("--api-key", default=DEFAULT_API_KEY)
-    parser.add_argument("--base-url", default=DEFAULT_BASE_URL)
-    parser.add_argument("--model", default=DEFAULT_MODEL_NAME)
+    parser.add_argument("--api-key", default=None)
+    parser.add_argument("--base-url", default=None)
+    parser.add_argument("--model", default=None)
+    parser.add_argument("--llm-config", default=None, help="缺省为 ./private/llm_config.json")
+    parser.add_argument("--llm-profile", default="deepseek_reasoner")
     parser.add_argument("--max-tokens", type=int, default=12000)
     parser.add_argument("--temperature", type=float, default=0.2)
     parser.add_argument("--skip-existing", action="store_true", help="已存在且结构合法的 rubric 直接跳过")
     parser.add_argument("--max-retry", type=int, default=3)
     args = parser.parse_args()
+
+    llm = load_llm_profile(args.llm_config, args.llm_profile)
+    args.api_key = args.api_key or llm["api_key"]
+    args.base_url = args.base_url or llm["base_url"]
+    args.model = args.model or llm["model"]
 
     prompts_path = Path(args.prompts_dir).resolve()
     if not prompts_path.exists():

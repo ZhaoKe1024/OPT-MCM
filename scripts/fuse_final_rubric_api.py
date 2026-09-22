@@ -22,9 +22,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-DEFAULT_API_KEY = "sk-64581df36d904147a70ca7650d1c7db6"
-DEFAULT_BASE_URL = "https://api.deepseek.com"
-DEFAULT_MODEL_NAME = "deepseek-v4-pro"
+from llm_config_loader import load_llm_profile
 
 
 def call_chat_api(
@@ -173,12 +171,19 @@ def main() -> int:
     parser.add_argument("--branch-rubrics-dir", default="runs/rubric_coevolve/CUMCM2026D/branches")
     parser.add_argument("--problem-analysis", default="runs/problem_analysis_prompts/CUMCM2026D/problem_analysis.md")
     parser.add_argument("--output-root", default="runs/rubric_coevolve/CUMCM2026D/final")
-    parser.add_argument("--api-key", default=DEFAULT_API_KEY)
-    parser.add_argument("--base-url", default=DEFAULT_BASE_URL)
-    parser.add_argument("--model", default=DEFAULT_MODEL_NAME)
+    parser.add_argument("--api-key", default=None)
+    parser.add_argument("--base-url", default=None)
+    parser.add_argument("--model", default=None)
+    parser.add_argument("--llm-config", default=None, help="缺省为 ./private/llm_config.json")
+    parser.add_argument("--llm-profile", default="deepseek_reasoner")
     parser.add_argument("--max-tokens", type=int, default=12000)
     parser.add_argument("--temperature", type=float, default=0.2)
     args = parser.parse_args()
+
+    llm = load_llm_profile(args.llm_config, args.llm_profile)
+    args.api_key = args.api_key or llm["api_key"]
+    args.base_url = args.base_url or llm["base_url"]
+    args.model = args.model or llm["model"]
 
     branches_root = Path(args.branch_rubrics_dir).resolve()
     analysis_path = Path(args.problem_analysis).resolve()

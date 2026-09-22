@@ -286,10 +286,12 @@ python -m rubric_workflow.workflow.iterative --max-rounds 3  # Multi-round evolu
 
 ## Problem Analysis + Rubric Pipeline (pure-Python API)
 
-Three-stage pipeline for generating `problem_analysis.md`, initial branch rubrics, and the final
-iterative-refined rubric. All three stages are pure Python (stdlib `urllib`) and do **not** require
-Claude Code, Codex, Hermes, or any other external product. They call the configured DeepSeek
-API by default and can be overridden with `--api-key`, `--base-url`, and `--model`.
+Four-stage pipeline for generating `problem_analysis.md`, initial branch rubrics, the final
+iterative-refined rubric, and the aggregated refined rubric mapping. All stages are pure Python
+(stdlib `urllib`) and do **not** require Claude Code, Codex, Hermes, or any other external product.
+API credentials are loaded anonymously from `./private/llm_config.json` (profile
+`deepseek_reasoner`, file is git-ignored) and can be overridden with `--api-key`, `--base-url`,
+and `--model`.
 
 ### 1) Problem Analysis
 
@@ -349,6 +351,29 @@ Outputs under `runs/rubric_coevolve/CUMCM2026D/`:
 
 Use `--resume` to skip branches that already have a `final/refined_rubric.json` and run only the
 remaining ones.
+
+### 4) Aggregated Refined Rubric (mapping form)
+
+```bash
+python scripts/run_aggregated_refined_rubric_api.py \
+  --rubric D01=runs/rubric_coevolve/CUMCM2026D/branches/direction_01_milp_conflict_graph/final/refined_rubric.json \
+  --rubric D02=runs/rubric_coevolve/CUMCM2026D/branches/direction_02_grid_resource_packing/final/refined_rubric.json \
+  --rubric D03=runs/rubric_coevolve/CUMCM2026D/branches/direction_03_cp_sat_scheduling/final/refined_rubric.json \
+  --rubric D04=runs/rubric_coevolve/CUMCM2026D/branches/direction_04_priority_layered_heuristic/final/refined_rubric.json \
+  --rubric D05=runs/rubric_coevolve/CUMCM2026D/branches/direction_05_metaheuristic_multiobjective/final/refined_rubric.json \
+  --rubric D06=runs/rubric_coevolve/CUMCM2026D/branches/direction_06_scenario_robustness_analysis/final/refined_rubric.json \
+  --output-dir runs/rubric_coevolve/CUMCM2026D/aggregated \
+  --output-prefix aggregated_refined_rubric
+```
+
+An LLM planner selects and organizes existing criteria from the six branch refined rubrics
+(no wording is rewritten); downstream code clones the original criteria and writes:
+
+- `aggregated_refined_rubric.json` — aggregated criteria list
+- `aggregated_refined_rubric_mapping.json` — mapping with `source_rubrics`, `selected_criteria_order`, `source_coverage`, `families`, and `final_formula`
+- `aggregated_refined_rubric_plan.json` — the LLM aggregation plan
+
+Use `--enable-audit` for an extra LLM audit pass, or `--results-dir` for auto-discovery.
 
 ## LLM Configuration
 

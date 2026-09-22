@@ -33,9 +33,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from queue import Queue
 
-DEFAULT_API_KEY = "sk-64581df36d904147a70ca7650d1c7db6"
-DEFAULT_BASE_URL = "https://api.deepseek.com"
-DEFAULT_MODEL_NAME = "deepseek-v4-pro"
+from llm_config_loader import load_llm_profile
 
 
 # ---------------------------------------------------------------------------
@@ -732,13 +730,20 @@ def main() -> int:
     parser.add_argument("--max-rounds", type=int, default=3)
     parser.add_argument("--problem-id", default="CUMCM2026D")
     parser.add_argument("--threads", type=int, default=0, help="每轮并行线程数；0 表示自动（min(6, active_branches)）")
-    parser.add_argument("--api-key", default=DEFAULT_API_KEY)
-    parser.add_argument("--base-url", default=DEFAULT_BASE_URL)
-    parser.add_argument("--model", default=DEFAULT_MODEL_NAME)
+    parser.add_argument("--api-key", default=None)
+    parser.add_argument("--base-url", default=None)
+    parser.add_argument("--model", default=None)
+    parser.add_argument("--llm-config", default=None, help="缺省为 ./private/llm_config.json")
+    parser.add_argument("--llm-profile", default="deepseek_reasoner")
     parser.add_argument("--max-tokens", type=int, default=12000)
     parser.add_argument("--temperature", type=float, default=0.2)
     parser.add_argument("--resume", action="store_true", help="跳过已存在 final refined rubric 的分支，只跑剩余分支")
     args = parser.parse_args()
+
+    llm = load_llm_profile(args.llm_config, args.llm_profile)
+    args.api_key = args.api_key or llm["api_key"]
+    args.base_url = args.base_url or llm["base_url"]
+    args.model = args.model or llm["model"]
 
     analysis_path = Path(args.problem_analysis).resolve()
     prompts_path = Path(args.prompts_dir).resolve()

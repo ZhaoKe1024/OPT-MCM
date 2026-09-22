@@ -28,9 +28,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-DEFAULT_API_KEY = "sk-64581df36d904147a70ca7650d1c7db6"
-DEFAULT_BASE_URL = "https://api.deepseek.com"
-DEFAULT_MODEL_NAME = "deepseek-v4-pro"
+from llm_config_loader import load_llm_profile
 
 DEFAULT_RESULTS_ROOT = Path("runs") / "results"
 DEFAULT_PROBLEMSET_ROOT = Path("国赛题目")
@@ -858,12 +856,19 @@ def main() -> int:
     parser.add_argument("--prompt-only", action="store_true", help="只生成两个 prompt 文件，不调用 API")
     parser.add_argument("--analysis-only", action="store_true", help="只生成 problem_analysis.md")
     parser.add_argument("--force-analysis", action="store_true", help="覆盖已有的 problem_analysis.md")
-    parser.add_argument("--api-key", default=DEFAULT_API_KEY)
-    parser.add_argument("--base-url", default=DEFAULT_BASE_URL)
-    parser.add_argument("--model", default=DEFAULT_MODEL_NAME)
+    parser.add_argument("--api-key", default=None)
+    parser.add_argument("--base-url", default=None)
+    parser.add_argument("--model", default=None)
+    parser.add_argument("--llm-config", default=None, help="缺省为 ./private/llm_config.json")
+    parser.add_argument("--llm-profile", default="deepseek_reasoner")
     parser.add_argument("--max-tokens", type=int, default=20000)
     parser.add_argument("--temperature", type=float, default=0.2)
     args = parser.parse_args()
+
+    llm = load_llm_profile(args.llm_config, args.llm_profile)
+    args.api_key = args.api_key or llm["api_key"]
+    args.base_url = args.base_url or llm["base_url"]
+    args.model = args.model or llm["model"]
 
     problem_path = resolve_problem_dir(args.problem_dir, workspace_root=args.workspace_root)
     if not problem_path.exists():
