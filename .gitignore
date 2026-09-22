@@ -1,5 +1,8 @@
 # Byte-compiled / optimized / DLL files
 /dataset_zh/
+/test_history/
+/preprint_files/
+/private/
 # /rubrics_private/
 __pycache__/
 *.py[cod]

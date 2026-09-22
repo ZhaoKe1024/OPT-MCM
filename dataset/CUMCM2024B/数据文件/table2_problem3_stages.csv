@@ -1,0 +1,5 @@
+stage_type,stage_id,defect_rate,assembly_cost,inspection_cost,disassembly_cost,market_price,replacement_loss
+semi_product,1,10%,8,4,6,,
+semi_product,2,10%,8,4,6,,
+semi_product,3,10%,8,4,6,,
+final_product,product,10%,8,6,10,200,40
