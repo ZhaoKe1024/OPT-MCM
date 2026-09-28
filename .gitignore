@@ -65,7 +65,7 @@ cover/
 local_settings.py
 db.sqlite3
 db.sqlite3-journal
-
+/runs/
 # Flask stuff:
 instance/
 .webassets-cache
@@ -184,3 +184,8 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+dataset/CPMCM2026D/data/无人机应急物资运输基础数据/~$中继无人机数据.xlsx
+dataset/CPMCM2026D/data/无人机应急物资运输基础数据/~$物资需求与配送时限.xlsx
+dataset/CPMCM2026D/data/无人机应急物资运输基础数据/~$调度中心与服务区.xlsx
+dataset/CPMCM2026D/data/无人机应急物资运输基础数据/~$运输无人机数据.xlsx
+dataset/CPMCM2026D/data/无人机应急物资运输基础数据/~$通信链路参数.xlsx
