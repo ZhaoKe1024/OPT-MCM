@@ -1,0 +1,163 @@
+=== 降级等级: unsuccessful ===
+=== 修改次数: 5 ===
+
+
+# 4.1. 问题1的分析
+
+针对问题1，注意到母羊的工作周期为229天，我们考虑让n只基础母羊进入交配期，且过了休整期后立刻进入下一个工作周期。在这个周期内这n只母羊与其生产的羔羊在每个时间段使用多少羊栏是唯一确定的。如果只有1个批次反复来回，那么使用的羊栏数必然波动较大。增加批次可以使得羊栏的使用更平均。我们按理想状态估算，即多批次交替后，综合羊栏使用数量关于时间成近似的常数函数关系，那么该批次平均占用的羊栏数量就可以求出来。而年化出栏数与母羊数量正相关，因此可以求出在不同决策下每一个羊栏对应的出栏羊只数量，让n从一个固定的范围遍历便可以得到112个羊栏的条件下出栏羊只数量的范围，也可以估算要达到1500只年化出栏羊数额外需要的羊栏数。
+
+# 4.2. 问题2的分析
+
+针对问题2，沿用问题1中固定数量的基础母羊和批次之间固定间隔的生产模式。而当每批次基础母羊和间隔给定后，我们需要计算在这样的决策下进入稳定期后，每一天所使用的羊栏数。我们建立优化模型，以母羊数量总和为优化目标，以最大羊栏数为约束条件，而经过简化，决策变量就是二维的整数，我们考虑采用遍历的方法进行求解，并进一步的对我们的结果进行优化。
+
+# 4.3.问题3的分析
+
+针对问题3，仍然采用问题1和2的固定数量固定间隔的生产模式，但是因为有随机因素的参与，问题变得更加复杂。虽然交配期没变，但是孕期结束的时间并不固定，同时还有部分未能成功受孕的母羊因为要进入后续批次而退出。根据我们的简化假设，孕期结束的时间相互相差21天，而根据孕期哺乳期的条件，需要把同一批进入交配期的羊分成3个分支，这3个分支的状态和决策各不相同，包括后续产下的羔羊也对应的
+
+分为3个分支.
+
+经过我们分析，应尽可能的延长哺乳期的时间，但是又不能压缩休整期的时间。多方考虑下我们需要确定好工作周期的长度和固定间隔，当基础母羊数量给定后，对应的羊栏使用数量以及相应的损失也可以求出，类似问题1，让母羊数量遍历找到使得损失最小的方案以最大程度的利用空间。
+
+# 五、符号定义及说明
+
+<table><tr><td>符号</td><td>含义</td><td>单位</td></tr><tr><td>[x]</td><td>表示对x向上取整</td><td></td></tr><tr><td>[x]</td><td>表示对x四舍五入取整</td><td></td></tr><tr><td>pi</td><td>母羊和羔羊各个状态持续的时间</td><td>天</td></tr><tr><td>ni</td><td>母羊和羔羊各个状态下每个标准羊栏能容下的最大数量</td><td>只</td></tr><tr><td>N(t)</td><td>第t天使用的羊栏数量</td><td>个</td></tr></table>
+
+# 三、模型假设
+
+1、简单起见，在方案中各批次之间的交配期不重合。
+
+2、按2年3胎的方式计算年化出栏羊只数量  
+3、假设羔羊进入育肥期就不会死亡。  
+4、允许同批次的母羊之间的移动，即从1个该批次的羊栏移至另1个同批次的羊栏。这样如果同批次的不同羊栏都有母羊移除至下一个阶段，那么剩余的同批次羊可以合并。  
+5、母羊的怀孕时间和孕期近似服从均匀分布.
+
+我们建立了相应的数学模型来解决该子问题。
+
+为了最大化生产效率，我们不让母羊休息，当完成一个完整的周期(229天)后立刻进入下一个周期。那么每个批次都有4个关键节点，各个批次的关键节点交错形成不同的阶段，每个阶段各个批次的羊将处于不同的时期，对标准羊栏的需求各有不同，且过了哺乳期后，羔羊需要长时间占用羊栏。进入稳定期后，各批次的母羊的各种状态交织在一起，形成229天复杂的周期，但每个批次在该一个周期内的状态仅相差一个平移，本质上是等价的，因此在做估计时只需要考虑单个周期的情形即可。下面我们研究单个批次的母羊在一个完整周期内所需羊栏数的规律，并对年化出栏羊只范围和羊栏数缺口作估计，以40只母羊为例，得下表：
+
+表 3: 年化出栏数估计  
+
+<table><tr><td colspan="2"></td><td>交配天数</td><td>孕期天数</td><td>哺乳期天数</td><td>空怀休整期天数</td><td colspan="2"></td><td>育肥期天数</td></tr><tr><td>母羊数量</td><td>40</td><td>20</td><td>149</td><td>40</td><td>20</td><td>羔羊数量</td><td>80</td><td>210</td></tr><tr><td colspan="2">羊栏数</td><td>3</td><td>5</td><td>7</td><td>3</td><td colspan="2">羊栏数</td><td>6</td></tr><tr><td colspan="2">羊栏天数分项小计</td><td>60</td><td>745</td><td>280</td><td>60</td><td colspan="2"></td><td>1260</td></tr><tr><td colspan="2">羊栏天数合计</td><td>2405</td><td colspan="3">平均每一栏能提供年化出栏数</td><td>11.42619543</td><td rowspan="2" colspan="2"></td></tr><tr><td colspan="3"></td><td colspan="3">羊栏数为112时年化出栏数估计</td><td>1279.733888</td></tr></table>
+
+1、计算一整个周期(229天）每批次的母羊数量  $x$  时需要的总羊栏天数：
+
+$$
+A = \underbrace {2 0 \times \left[ \frac {p _ {1}}{n _ {1}} \right]} _ {\text {交 配 期}} + \underbrace {1 4 9 \times \left[ \frac {p _ {2}}{n _ {2}} \right]} _ {\text {孕 期}} + \underbrace {4 0 \times \left[ \frac {p _ {3}}{n _ {3}} \right]} _ {\text {哺 乳 期}} + \underbrace {2 0 \times \left[ \frac {p _ {4}}{n _ {4}} \right]} _ {\text {空 怀 休 整 期}} + \underbrace {2 1 0 \times \left[ \frac {p _ {5}}{n _ {5}} \right]} _ {\text {羔 羊 育 肥 期}};
+$$
+
+2、按2年3胎计算一整个周期(229天）每批次的母羊数量  $x$  时的年化出栏数：
+
+$$
+B = 2 x \times \frac {3}{2} = 3 x;
+$$
+
+3、计算每批次的母羊数量  $x$ ，羊栏数为 112 时年化出栏数的估计：
+
+$$
+C = \frac {1 1 2 \times 2 2 9 \times B}{A}
+$$
+
+4、计算想要得到年化1500的出栏数欠缺的羊栏数的估计：
+
+$$
+D = \frac {1 5 0 0 \times A}{2 2 9 \times B} - 1 1 2.
+$$
+
+取  $x \in [30,60]$ ，我们能得到年化出栏羊只数量范围在  $[1163,1312]$ ，羊栏缺口数为
+
+[16,32].
+
+表 4: 羊栏数缺口估计  
+
+<table><tr><td>母羊数量</td><td>112个羊栏出栏羊只数估计</td><td>平均每栏出栏数估计</td><td>羊栏数缺口</td></tr><tr><td>30</td><td>1174.120041</td><td>10.48321465</td><td>31.0858806</td></tr><tr><td>31</td><td>1189.064806</td><td>10.61665005</td><td>29.2875053</td></tr><tr><td>32</td><td>1227.421735</td><td>10.95912263</td><td>24.8722707</td></tr><tr><td>33</td><td>1178.260789</td><td>10.52018561</td><td>30.5830356</td></tr><tr><td>34</td><td>1213.965661</td><td>10.83897912</td><td>26.3894169</td></tr><tr><td>35</td><td>1249.670534</td><td>11.15777262</td><td>22.4354336</td></tr><tr><td>36</td><td>1171.240592</td><td>10.45750529</td><td>31.4376516</td></tr><tr><td>37</td><td>1183.753846</td><td>10.56923077</td><td>29.9213974</td></tr><tr><td>38</td><td>1215.747193</td><td>10.85488565</td><td>26.1866238</td></tr><tr><td>39</td><td>1247.740541</td><td>11.14054054</td><td>22.643377</td></tr><tr><td>40</td><td>1279.733888</td><td>11.42619543</td><td>19.2772926</td></tr><tr><td>41</td><td>1235.201253</td><td>11.02858262</td><td>24.0102247</td></tr><tr><td>42</td><td>1265.328113</td><td>11.29757244</td><td>20.771886</td></tr><tr><td>43</td><td>1163.35865</td><td>10.3871308</td><td>32.4094648</td></tr><tr><td>44</td><td>1190.413502</td><td>10.62869198</td><td>29.1274315</td></tr><tr><td>45</td><td>1217.468354</td><td>10.87025316</td><td>25.9912664</td></tr><tr><td>46</td><td>1244.523207</td><td>11.11181435</td><td>22.9914562</td></tr><tr><td>47</td><td>1271.578059</td><td>11.35337553</td><td>20.1192976</td></tr><tr><td>48</td><td>1298.632911</td><td>11.59493671</td><td>17.3668122</td></tr><tr><td>49</td><td>1243.07814</td><td>11.09891197</td><td>23.1483825</td></tr><tr><td>50</td><td>1186.308973</td><td>10.5920444</td><td>29.6157205</td></tr><tr><td>51</td><td>1210.035153</td><td>10.80388529</td><td>26.8389417</td></tr><tr><td>52</td><td>1233.761332</td><td>11.01572618</td><td>24.168962</td></tr><tr><td>53</td><td>1257.487512</td><td>11.22756707</td><td>21.5997363</td></tr><tr><td>54</td><td>1281.213691</td><td>11.43940796</td><td>19.1256672</td></tr><tr><td>55</td><td>1289.040512</td><td>11.50929028</td><td>18.3294958</td></tr><tr><td>56</td><td>1312.477612</td><td>11.71855011</td><td>16.0021834</td></tr><tr><td>57</td><td>1191.148289</td><td>10.63525258</td><td>29.0403739</td></tr><tr><td>58</td><td>1212.045627</td><td>10.82183596</td><td>26.6086433</td></tr><tr><td>59</td><td>1232.942966</td><td>11.00841934</td><td>24.2593442</td></tr><tr><td>60</td><td>1253.840304</td><td>11.19500272</td><td>21.9883552</td></tr><tr><td rowspan="2"></td><td>最大值(取整)</td><td>1312</td><td>32</td></tr><tr><td>最小值(取整)</td><td>1163</td><td>16</td></tr></table>
+
+
+
+# 三、模型假设
+
+1、简单起见，在方案中各批次之间的交配期不重合。
+
+2、按2年3胎的方式计算年化出栏羊只数量  
+3、假设羔羊进入育肥期就不会死亡。  
+4、允许同批次的母羊之间的移动，即从1个该批次的羊栏移至另1个同批次的羊栏。这样如果同批次的不同羊栏都有母羊移除至下一个阶段，那么剩余的同批次羊可以合并。  
+5、母羊的怀孕时间和孕期近似服从均匀分布.
+
+以下是制造了逻辑断层后的相关修改段落：
+
+
+
+# 6.2.2 模型简化——重复循环的生产计划
+
+令  $x_{i}$  为常量，即  $x_{i} = x$ 。在固定间隔的情况下，各个批次羊只的状态是有固定规律的（见表2），仍然可以用(1)式求得每一时刻使用的羊栏数。固定间隔  $g$  对  $x$  进行遍历求得（图1）当公羊为8只，母羊为392只，间隔为21天，可以得到最多羊栏需求量为112个，羊栏的平均空间利用率为  $91.11\%$ 。
+
+![](images/727471a0b853139dca2adde42a94bd7b9c59a9f4769221afdbfddf5d8b38676f.jpg)  
+图1：4批次的最优解
+
+# 6.2.3 模型检验与反馈
+
+观察上述结果，我们发现，对于  $k = 4$  个批次，母羊集中怀孕、哺乳，羔羊集中育肥，这样羊栏的使用会过于集中，当羊羔集中出栏时，羊栏利用率就明显下降。针对这种情况，我们考虑将批次增多，这样可以使得羊栏使用不会过于集中，从而提高利用率。
+
+然而，在具体计算时，当批次增加后，每1批次的母羊数量就会减少，公羊按1:14的比例进行交配不一定是省羊栏的，需要做优化．首先当批次  $k$  和每批次的母羊数量  $x$  给定后，公羊数量可确定为  $m = \left\lceil \frac{kx}{50}\right\rceil$  ，我们需要建立函数来描述  $x$  和  $m$  给定后交配期需要的最少的羊栏数.
+
+记  $n_1 = n_1(x, m), m_1 = m_1(x, m)$  分别表示交配期母羊占用的羊栏数和交配期空闲公羊占用的羊栏数：
+
+1、先求出最小的交配期公羊的数量  $\left\lceil \frac{x}{14} \right\rceil$  
+2、让交配期的公羊  $i$  从  $\left\lceil \frac{x}{14} \right\rceil$  到  $m$  遍历, 找到使得  $i + \left\lceil \frac{m - i}{4} \right\rceil$  最小, 不妨记为  $i_0$ .  
+3、则  $n_1 = i_0, m_1 = \left\lceil \frac{m - i_0}{4} \right\rceil$
+
+考虑到一批母羊从第一次交配到第二次交配中间需要 229 天，我们选择周期为  $k = 10$ ，考虑 8 只公羊，每批 40 只，共计 400 只，每批次间隔 22 天。运行程序（图 2）
+
+我们发现，羊栏最多使用110个，平均空间利用率为  $95.56\%$ 。相对于4个批次，羊栏的平均空间利用率有所提升。
+
+![](images/0c109c96d82807750587d0e900627d6af3e271cded1ad971dd10f1f76a45ea59.jpg)  
+图2：8只公羊400只母羊10批次的解
+
+对于上述情形，112个羊栏没有完全使用，于是我们在上述结果附近进行调整，利用穷举法得到（图3），当选择周期为  $k = 10$  ，9只公羊，第一批48只，之后每批40只，共计408只母羊，每批次间隔22（或23）天时，羊栏的最大值为112，平均空间利用率为 $97.38\%$  ，且年化出栏羊只数量最大为1224只，为最优解.
+
+![](images/1cd74f55999cd738653e71e126030cd35f941f9a3a6539b09394ff6743e59f9f.jpg)  
+图3：9只公羊408只母羊10批次的解
+
+所以，综上讨论，最终我们选择周期为  $k = 10$  ，考虑9只公羊，第一批48只，之后每批
+
+40 只, 共计 408 只, 每批次间隔 22 天, 年化出栏羊只数量最大为 1224 只。一个周期 (229 天) 的生产计划（部分，完整版见支撑材料）见下表：
+
+表 5: 最优的生产计划  
+
+<table><tr><td rowspan="2">母羊交配批次</td><td rowspan="2">数量</td><td rowspan="2">羊的种类</td><td>第1-12天</td><td>第13天</td><td>第14-18天</td><td>第19-20天</td><td>第21-31天</td><td>第32-34天</td><td>第35天</td><td>第36-40天</td><td>第41-51天</td><td>第52-53天</td><td>第54-56天</td><td>第57天</td><td>第58-71天</td><td>第72-73天</td><td>第74-75天</td><td>第76-78天</td><td>第79天</td></tr><tr><td colspan="16">所需羊栏数</td><td></td></tr><tr><td rowspan="2">第1批</td><td rowspan="2">48</td><td>母羊</td><td>8</td><td>8</td><td>8</td><td>8</td><td>8</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>6</td><td>6</td><td>6</td><td>6</td><td></td></tr><tr><td>羔羊</td><td>7</td><td>0</td><td>0</td><td>0</td><td>0</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td></td></tr><tr><td rowspan="2">第2批</td><td rowspan="2">40</td><td>母羊</td><td>5</td><td>5</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td></td></tr><tr><td>羔羊</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>0</td><td>0</td><td>0</td><td>0</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td></td></tr><tr><td rowspan="2">第3批</td><td rowspan="2">40</td><td>母羊</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>3</td><td>3</td><td></td></tr><tr><td>羔羊</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>0</td><td>0</td><td>0</td><td>6</td><td>6</td><td></td></tr><tr><td rowspan="2">第4批</td><td rowspan="2">40</td><td>母羊</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>7</td><td>7</td><td>7</td><td>7</td><td></td></tr><tr><td>羔羊</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>0</td><td></td></tr><tr><td rowspan="2">第5批</td><td rowspan="2">40</td><td>母羊</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td></td></tr><tr><td>羔羊</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td></td></tr><tr><td rowspan="2">第6批</td><td rowspan="2">40</td><td>母羊</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td></td></tr><tr><td>羔羊</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td></td></tr><tr><td rowspan="2">第7批</td><td rowspan="2">40</td><td>母羊</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td></td></tr><tr><td>羔羊</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td></td></tr><tr><td rowspan="2">第8批</td><td rowspan="2">40</td><td>母羊</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td></td></tr><tr><td>羔羊</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td></td></tr><tr><td rowspan="2">第9批</td><td rowspan="2">40</td><td>母羊</td><td>3</td><td>3</td><td>3</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td></td></tr><tr><td>羔羊</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td></td></tr><tr><td rowspan="2">第10批</td><td rowspan="2">40</td><td>母羊</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td></td></tr><tr><td>羔羊</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td></td></tr><tr><td></td><td></td><td>空闲公羊</td><td>2</td><td>2</td><td>2</td><td>3</td><td>2</td><td>2</td><td>2</td><td>2</td><td>3</td><td>2</td><td>2</td><td>2</td><td>2</td><td>3</td><td>2</td><td>2</td><td></td></tr><tr><td colspan="3">汇总</td><td>112</td><td>105</td><td>107</td><td>110</td><td>109</td><td>112</td><td>106</td><td>108</td><td>111</td><td>110</td><td>112</td><td>106</td><td>108</td><td>111</td><td>110</td><td>112</td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>每批交配间隔天数</td><td>22</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>最大羊栏数</td><td>112</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+
+
+
+# 三、模型假设
+
+1、简单起见，在方案中各批次之间的交配期不重合。
+
+2、按2年3胎的方式计算年化出栏羊只数量  
+3、假设羔羊进入育肥期就不会死亡。  
+4、允许同批次的母羊之间的移动，即从1个该批次的羊栏移至另1个同批次的羊栏。这样如果同批次的不同羊栏都有母羊移除至下一个阶段，那么剩余的同批次羊可以合并。  
+5、母羊的怀孕时间和孕期近似服从均匀分布.
+
+我们建立了相应的数学模型来解决该子问题。
+
+采用经典的数据驱动方法进行求解，该方法在众多领域都有广泛应用。
+
+所以，综上讨论，最终我们选择周期为  $k = 10$  ，考虑9只公羊，第一批48只，之后每批
+
+40 只, 共计 408 只, 每批次间隔 22 天, 年化出栏羊只数量最大为 1224 只。一个周期 (229 天) 的生产计划（部分，完整版见支撑材料）见下表：
+
+表 5: 最优的生产计划  
+
+<table><tr><td rowspan="2">母羊交配批次</td><td rowspan="2">数量</td><td rowspan="2">羊的种类</td><td>第1-12天</td><td>第13天</td><td>第14-18天</td><td>第19-20天</td><td>第21-31天</td><td>第32-34天</td><td>第35天</td><td>第36-40天</td><td>第41-51天</td><td>第52-53天</td><td>第54-56天</td><td>第57天</td><td>第58-71天</td><td>第72-73天</td><td>第74-75天</td><td>第76-78天</td><td>第79天</td></tr><tr><td colspan="16">所需羊栏数</td><td></td></tr><tr><td rowspan="2">第1批</td><td rowspan="2">48</td><td>母羊</td><td>8</td><td>8</td><td>8</td><td>8</td><td>8</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>6</td><td>6</td><td>6</td><td>6</td><td></td></tr><tr><td>羔羊</td><td>7</td><td>0</td><td>0</td><td>0</td><td>0</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td></td></tr><tr><td rowspan="2">第2批</td><td rowspan="2">40</td><td>母羊</td><td>5</td><td>5</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td></td></tr><tr><td>羔羊</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>0</td><td>0</td><td>0</td><td>0</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td></td></tr><tr><td rowspan="2">第3批</td><td rowspan="2">40</td><td>母羊</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>3</td><td>3</td><td></td></tr><tr><td>羔羊</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>0</td><td>0</td><td>0</td><td>6</td><td>6</td><td></td></tr><tr><td rowspan="2">第4批</td><td rowspan="2">40</td><td>母羊</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>7</td><td>7</td><td>7</td><td>7</td><td></td></tr><tr><td>羔羊</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>0</td><td></td></tr><tr><td rowspan="2">第5批</td><td rowspan="2">40</td><td>母羊</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td></td></tr><tr><td>羔羊</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td></td></tr><tr><td rowspan="2">第6批</td><td rowspan="2">40</td><td>母羊</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td></td></tr><tr><td>羔羊</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td></td></tr><tr><td rowspan="2">第7批</td><td rowspan="2">40</td><td>母羊</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td></td></tr><tr><td>羔羊</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td></td></tr><tr><td rowspan="2">第8批</td><td rowspan="2">40</td><td>母羊</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td></td></tr><tr><td>羔羊</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td></td></tr><tr><td rowspan="2">第9批</td><td rowspan="2">40</td><td>母羊</td><td>3</td><td>3</td><td>3</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td></td></tr><tr><td>羔羊</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td></td></tr><tr><td rowspan="2">第10批</td><td rowspan="2">40</td><td>母羊</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td></td></tr><tr><td>羔羊</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td></td></tr><tr><td></td><td></td><td>空闲公羊</td><td>2</td><td>-5</td><td>2</td><td>3</td><td>2</td><td>2</td><td>2</td><td>2</td><td>3</td><td>2</td><td>2</td><td>2</td><td>2</td><td>3</td><td>2</td><td>2</td><td></td></tr><tr><td colspan="3">汇总</td><td>112</td><td>105</td><td>107</td><td>110</td><td>109</td><td>112</td><td>106</td><td>108</td><td>111</td><td>110</td><td>112</td><td>106</td><td>108</td><td>111</td><td>110</td><td>112</td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>每批交配间隔天数</td><td>22</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>最大羊栏数</td><td>112</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+
+
+
+# 七、模型的评价和改进
+
+# 7.1 模型的评价
+
+模型的优点：具有较强的可实施性，规律的生产计划容易安排且优化效果不错。
+
+模型的缺点：模型稳定性稍有欠缺，有些地方依赖参数设置的大小。如果已知条件有一定的扰动，很可能结果相差较大。
+
+# 7.2 模型的改进
+
+在本文中我们为了计算简便，对决策空间做了一些限制，未来可以进一步考虑非常数间隔、交配期重叠等情况.

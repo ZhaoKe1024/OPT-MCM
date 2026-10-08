@@ -1,0 +1,466 @@
+=== 降级等级: poor ===
+=== 修改次数: 6 ===
+
+# 摘要
+
+生产具有品牌、配置、动力、驱动、颜色等属性的多种型号的汽车，对总装线和喷涂线上的装配顺序各项提出了各种不同形式的要求，而且不同的装配顺序造成的生产成本也不尽相同。本文主要通过建立数学模型并设计算法，给出符合生产要求、且具有较低生产成本的装配顺序。
+
+首先是数据处理，使用python将原附件数据中的生产计划整理成方便数据读取的规范形式，设计Excel表格存储每日的装配顺序，并与生产计划数据联动形成相互校验，保证装配顺序的准确性；
+
+接着，通过分析总装线和喷涂线的各项要求，根据汽车的颜色分类情况，先将黑色的汽车手工填入装配顺序表。在确定一些初值后，减小装配顺序问题求解的搜索规模后，建立生产成本最小优化模型，再使用计算机搜索四驱、柴油汽车等关键属性汽车的位置；
+
+然后，配置白色和棕色等可以连续排列的颜色，此时注意蓝色汽车只能与白色间隔等关键要求，尽可能多地将这些汽车连续地填入装配顺序表；
+
+最后，装配顺序表中通常只含有数量不多的连续空余位置，对应着剩余尚未分配的、颜色成分复杂的汽车。按照颜色是否符合在总装线上排列时的具体要求，将符合颜色衔接要求的汽车作为顶点相互连接起来，构成了一个有向图，装配顺序的问题转化成了图的遍历问题。使用基于遗传算法的TSP问题和广度优先搜索算法搜索有向图中经过指定起点和终点的所有路径。采用Matlab验证各个路径上的特殊颜色能否按顺序分配在指定的C1或C2喷涂线上，计算各种路径上切换配置和颜色的代价，并且取代价最小的路径填入装配顺序表。
+
+本文在进行充分的理论分析的基础上，综合利用多种计算机工具，在计算结果展示、人工经验介入、计算过程衔接方面取得了较好效果。
+
+关键词：汽车装配顺序优化模型邻接矩阵路径搜索遗传算法TSP问题
+
+# 1. 问题的重述
+
+某汽车公司生产以下型号的汽车，每种型号由品牌、配置、动力、驱动、颜色5种属性确定。品牌分为A1和A2两种，配置分为B1、B2、B3、B4、B5和B6六种，动力分为汽油和柴油2种，驱动分为两驱和四驱2种，颜色分为黑、白、蓝、黄、红、银、棕、灰、金9种。
+
+公司每天可装配各种型号的汽车460辆，其中白班、晚班（每班12小时）各230辆。每天生产各种型号车辆的具体数量根据市场需求和销售情况确定。待装配车辆按一定顺序排成一列，首先匀速通过总装线依次进行总装作业，随后按序分为C1、C2线进行喷涂作业。
+
+由于工艺流程的制约和质量控制的需要以及降低成本的考虑，总装和喷涂作业对经过生产线车辆型号有多种要求。
+
+# 1.1 装配要求
+
+1. 每天白班和晚班都是按照先 A1 后 A2 的品牌顺序，装配当天两种品牌各一半数量的汽车。  
+2. 四驱汽车和柴油汽车连续装配数量不得超过 2 辆，并且两批之间间隔的汽车的数量至少是 10 辆。若间隔数量无法满足要求，仍希望间隔数量越多越好。间隔数量在 5-9 辆仍是可以接受的，但代价很高。  
+3. 黑色汽车连续排列的数量在 50-70 辆之间，两批黑色汽车在总装线上需间隔至少 20 辆。  
+4. 装配线上的汽车颜色间隔需要满足一定的规则。
+
+# 1.2 喷涂要求
+
+1. 蓝、黄、红三种颜色汽车的喷涂只能在 C1 线上进行，金色汽车的喷涂只能在 C2 线上进行。  
+2. 喷涂线上不同颜色汽车之间的切换次数尽可能少，黑色汽车与其它颜色的汽车之间的切换代价很高。
+
+# 1.3 需要解决的问题
+
+1. 建立数学模型或者设计算法，使其能给出符合要求、且具有较低生产成本的装配顺序。  
+2. 给出9月17日至9月23日每天的装配顺序。
+
+# 2. 问题的假设
+
+1. 生产成本只是由题目中所指的装配线上不同汽车配置切换、喷涂线上不同汽车颜色的切换构成。汽车配置切换和普通的颜色切换代价设为 1，黑色切换为其他颜色成本耗费较高，设为 10。  
+2. 在无法满足柴油、四驱汽车的批次间隔  $\mathrm{k}$  至少是 10 的情况下，间隔  $\mathrm{k}$  必须大于 5，而且间隔越小代价越高，设为  $10 - \mathrm{k}$ 。  
+3.9月23日A1和A2品牌数量为奇数，在尽可能均衡的情况下，允许白班和晚班装配的汽车数量相差1辆。  
+4. 在考虑不同工作日的装配顺序时，总装线和喷涂线的各项要求对当日晚班与次日白班交接同样适用。  
+5. 不考虑其他主观或其他题目中未涉及的因素。
+
+# 3. 符号的说明
+
+符号  
+含义  
+
+<table><tr><td>I</td><td>A1 品牌下标集合，如 20 日 I = {1,··· 181,231,···,411}</td></tr><tr><td>J</td><td>A2 品牌下标集合，如 20 日 J = {182,··· 230,412,···,460}</td></tr><tr><td>xk</td><td>k是黑车xk=1，否则xk=0，k∈I∪J</td></tr><tr><td>yk</td><td>k是四驱车yk=1，否则yk=0，k∈I∪J</td></tr><tr><td>zk</td><td>k是柴油车zk=1，否则zk=0，k∈I∪J</td></tr></table>
+
+# 4. 问题的分析与数据处理
+
+# 4.1 问题的分析
+
+题目所要解决的最终问题是每天 460 个汽车装配的顺序，初步估算寻求可行解的问题规模，460 的阶乘是一个 1027 位数。即使可以设计精巧的约束条件建立通用的数学模型，但在使用计算机搜索可行解时可能会遇到无法及时给出答案的问题。
+
+通过分析9月17日至9月23日每天的生产计划可以发现，所产汽车的颜色可以分为黑色、白色与棕色、其他数量较少的颜色等三种情况。根据总装线和喷涂线的各项要求，这几种颜色的汽车有着如下的不同特征：
+
+- 黑色汽车需要连续生产，尽量不要与其他颜色切换，除非付出较高代价切换成其他颜色  
+- 白色、银色、灰色或棕色可以连续排列且有时数量较多，特别是棕色可以与许多的其他颜色切换  
+- 其他颜色数量较少，却有复杂的切换规则
+
+根据以上特征，尝试以下逐步按顺序求解的过程
+
+首先，手动排黑色汽车的装配位置，此时尽可能按顺序排列相同配置的汽车，在确定一些初值后，再使用计算机搜索四驱、柴油汽车等较少量的特殊属性汽车的位置；
+
+接着，配置白色和棕色等可以连续排列的颜色，此时注意蓝色汽车只能与白色间隔；
+
+最后，剩余未确定配置顺序的颜色数量较少，并且因为以上两步都是连续排列的，只需将它们按一定的顺序排在剩余的连续空间内，可以使用计算机直接搜索可能的顺序。
+
+# 4.2 数据处理
+
+以上过程需要计算机搜索和手工介入同步进行，需要设计合适的表格对数据整理。
+
+python 中的模块 xlwt 和 xlrd 可以方便快捷地读写、操纵 excel 单元格，将附件“CUMCM-2018-Problem-D-Chinese-Appendix.xlsx”中的生产计划数据整理成规范形式，程序文件名“problem_D_Data.py”，具体见附件 1-2。设计有关表格如下。
+
+表1是使用python整理得到的生产计划表（数据文件夹中excel文件“schedule.xlsx”的“sheet1”表单），列举了每日所有不同种类汽车的生产数量，添加的最后一列“装配剩余”使用以下公式，统计还没安排装配顺序的剩余汽车数量（以9月17日为例）。
+
+H2=G2-COUNTIFS('9.17'!A:A, sheet1!A2, '9.17'!C:C, sheet1!B2, '9.17'!D:D, sheet1!C2, '9.17'!E:E, sheet1!D2, '9.17'!F:F, sheet1!E2, '9.17'!G:G, sheet1!F2)
+
+表 1 生产计划表  
+
+<table><tr><td></td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td></tr><tr><td>1</td><td>日期</td><td>品牌</td><td>配置</td><td>动力</td><td>驱动</td><td>颜色</td><td>数量</td><td>装配剩余</td></tr><tr><td>2</td><td>2018/9/17</td><td>A1</td><td>B1</td><td>汽油</td><td>四驱</td><td>白</td><td>2</td><td>0</td></tr><tr><td>3</td><td>2018/9/17</td><td>A1</td><td>B3</td><td>汽油</td><td>四驱</td><td>白</td><td>4</td><td>0</td></tr><tr><td>4</td><td>2018/9/17</td><td>A1</td><td>B1</td><td>汽油</td><td>四驱</td><td>黑</td><td>3</td><td>0</td></tr><tr><td>5</td><td>2018/9/17</td><td>A1</td><td>B2</td><td>汽油</td><td>四驱</td><td>黑</td><td>1</td><td>0</td></tr><tr><td>6</td><td>2018/9/17</td><td>A1</td><td>B3</td><td>汽油</td><td>四驱</td><td>黑</td><td>6</td><td>0</td></tr><tr><td>7</td><td>2018/9/17</td><td>A1</td><td>B1</td><td>汽油</td><td>四驱</td><td>灰</td><td>2</td><td>0</td></tr><tr><td>8</td><td>2018/9/17</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>白</td><td>109</td><td>0</td></tr><tr><td>9</td><td>2018/9/17</td><td>A1</td><td>B2</td><td>汽油</td><td>两驱</td><td>白</td><td>27</td><td>0</td></tr><tr><td>10</td><td>2018/9/17</td><td>A1</td><td>B5</td><td>汽油</td><td>两驱</td><td>白</td><td>3</td><td>0</td></tr><tr><td>11</td><td>2018/9/17</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>101</td><td>0</td></tr><tr><td>12</td><td>2018/9/17</td><td>A1</td><td>B2</td><td>汽油</td><td>两驱</td><td>黑</td><td>75</td><td>0</td></tr><tr><td>13</td><td>2018/9/17</td><td>A1</td><td>B3</td><td>汽油</td><td>两驱</td><td>黑</td><td>2</td><td>0</td></tr><tr><td>14</td><td>2018/9/17</td><td>A1</td><td>B5</td><td>汽油</td><td>两驱</td><td>黑</td><td>2</td><td>0</td></tr><tr><td>15</td><td>2018/9/17</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>红</td><td>2</td><td>0</td></tr><tr><td>16</td><td>2018/9/17</td><td>A1</td><td>B2</td><td>汽油</td><td>两驱</td><td>红</td><td>1</td><td>0</td></tr><tr><td>17</td><td>2018/9/17</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黄</td><td>4</td><td>0</td></tr><tr><td>18</td><td>2018/9/17</td><td>A1</td><td>B2</td><td>汽油</td><td>两驱</td><td>黄</td><td>1</td><td>0</td></tr><tr><td>19</td><td>2018/9/17</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>灰</td><td>8</td><td>0</td></tr><tr><td>20</td><td>2018/9/17</td><td>A1</td><td>B2</td><td>汽油</td><td>两驱</td><td>灰</td><td>1</td><td>0</td></tr><tr><td>21</td><td>2018/9/17</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>蓝</td><td>3</td><td>0</td></tr><tr><td>22</td><td>2018/9/17</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>银</td><td>4</td><td>0</td></tr><tr><td>23</td><td>2018/9/17</td><td>A1</td><td>B2</td><td>汽油</td><td>两驱</td><td>银</td><td>1</td><td>0</td></tr><tr><td>24</td><td>2018/9/17</td><td>A1</td><td>B3</td><td>汽油</td><td>两驱</td><td>银</td><td>1</td><td>0</td></tr><tr><td>25</td><td>2018/9/17</td><td>A1</td><td>B5</td><td>汽油</td><td>两驱</td><td>银</td><td>1</td><td>0</td></tr><tr><td>26</td><td>2018/9/17</td><td>A2</td><td>B1</td><td>汽油</td><td>四驱</td><td>白</td><td>2</td><td>0</td></tr><tr><td>27</td><td>2018/9/17</td><td>A2</td><td>B1</td><td>汽油</td><td>四驱</td><td>黑</td><td>9</td><td>0</td></tr><tr><td>28</td><td>2018/9/17</td><td>A2</td><td>B5</td><td>汽油</td><td>四驱</td><td>黑</td><td>1</td><td>0</td></tr><tr><td>29</td><td>2018/9/17</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>白</td><td>3</td><td>0</td></tr></table>
+
+表2是9月17日的装配顺序（数据文件夹中excel文件“schedule.xlsx”的“9.17”表单，其他日期的表单类似），在喷涂线后添加了“装配代价”、“喷涂代价”、“其他代价”、“总代价”、“装配校验”、“喷涂校对”等列，对应公式和作用如下
+
+装配代价：统计同一品牌下，装配线上不同汽车配置切换代价  $I5 = I F(C 5 = C 4, 1, \theta) * I F(D 5 < > D 4, 1, \theta)$  
+- 喷涂代价：统计喷涂线上的颜色切换代价，其中黑色切换为10J5=IF(G3="黑",10,1)*IF(G5<>G3,1,0)  
+- 其他代价：柴油和四驱汽车的批次间隔 k 小于 10，代价为 10-k 特殊情况  
+总代价：累计以上三种代价
+
+L2=SUMIF(A:A,A2,I:I)+SUMIF(A:A,A2,J:J)+SUMIF(A:A,A2,K:K)
+
+- 装配校对：校对装配顺序中的配置是否是出现在计划表中的有效配置  $05 = \text{COUNTIFS}(\text{sheet1!A:A,'9.17'!A5, sheet1!B:B,'9.17'!C5, sheet1!C:C,'9.17'!D5, sheet1!D:D,'9.17'!E5, sheet1!E:E,'9.17'!F5, sheet1!F:F,'9.17'!G5})$  
+- 喷涂校对：校对装配顺序上的汽车是否交替分配到喷涂线C1和C2上  $P5 = \mathsf{IF}(H5 = H3,1,0)$
+
+表 2 9 月 17 日的装配顺序  
+
+<table><tr><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>O</td><td>P</td></tr><tr><td>日期</td><td>装配顺</td><td>品牌</td><td>配置</td><td>动力</td><td>驱动</td><td>颜色</td><td>喷涂线</td><td>装配代</td><td>喷涂代</td><td>其他代</td><td>总代价</td><td>装配校</td><td>喷涂校对</td></tr><tr><td>2018/9/17</td><td>1</td><td>A1</td><td>B1</td><td>汽油</td><td>四驱</td><td>黑</td><td>C2</td><td></td><td></td><td></td><td>171</td><td>1</td><td></td></tr><tr><td>2018/9/17</td><td>2</td><td>A1</td><td>B1</td><td>汽油</td><td>四驱</td><td>黑</td><td>C1</td><td>0</td><td></td><td></td><td></td><td>1</td><td></td></tr><tr><td>2018/9/17</td><td>3</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C2</td><td>0</td><td>0</td><td></td><td></td><td>1</td><td>1</td></tr><tr><td>2018/9/17</td><td>4</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C1</td><td>0</td><td>0</td><td></td><td></td><td>1</td><td>1</td></tr><tr><td>2018/9/17</td><td>5</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C2</td><td>1</td><td>0</td><td></td><td></td><td>1</td><td>1</td></tr><tr><td>2018/9/17</td><td>6</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C1</td><td>0</td><td>0</td><td></td><td></td><td>1</td><td>1</td></tr><tr><td>2018/9/17</td><td>7</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C2</td><td>1</td><td>0</td><td></td><td></td><td>1</td><td>1</td></tr><tr><td>2018/9/17</td><td>8</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C1</td><td>0</td><td>0</td><td></td><td></td><td>1</td><td>1</td></tr><tr><td>2018/9/17</td><td>9</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C2</td><td>0</td><td>0</td><td></td><td></td><td>1</td><td>1</td></tr><tr><td>2018/9/17</td><td>10</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C1</td><td>0</td><td>0</td><td></td><td></td><td>1</td><td>1</td></tr><tr><td>2018/9/17</td><td>11</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C2</td><td>0</td><td>0</td><td></td><td></td><td>1</td><td>1</td></tr><tr><td>2018/9/17</td><td>12</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C1</td><td>0</td><td>0</td><td></td><td></td><td>1</td><td>1</td></tr><tr><td>2018/9/17</td><td>13</td><td>A1</td><td>B2</td><td>汽油</td><td>四驱</td><td>黑</td><td>C2</td><td>0</td><td>0</td><td></td><td></td><td>1</td><td>1</td></tr><tr><td>2018/9/17</td><td>14</td><td>A1</td><td>B1</td><td>汽油</td><td>四驱</td><td>黑</td><td>C1</td><td>0</td><td>0</td><td></td><td></td><td>1</td><td>1</td></tr><tr><td>2018/9/17</td><td>15</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C2</td><td>0</td><td>0</td><td></td><td></td><td>1</td><td>1</td></tr><tr><td>2018/9/17</td><td>16</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C1</td><td>0</td><td>0</td><td></td><td></td><td>1</td><td>1</td></tr><tr><td>2018/9/17</td><td>17</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C2</td><td>1</td><td>0</td><td></td><td></td><td>1</td><td>1</td></tr><tr><td>2018/9/17</td><td>18</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C1</td><td>0</td><td>0</td><td></td><td></td><td>1</td><td>1</td></tr><tr><td>2018/9/17</td><td>19</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C2</td><td>1</td><td>0</td><td></td><td></td><td>1</td><td>1</td></tr><tr><td>2018/9/17</td><td>20</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C1</td><td>0</td><td>0</td><td></td><td></td><td>1</td><td>1</td></tr><tr><td>2018/9/17</td><td>21</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C2</td><td>0</td><td>0</td><td></td><td></td><td>1</td><td>1</td></tr><tr><td>2018/9/17</td><td>22</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C1</td><td>0</td><td>0</td><td></td><td></td><td>1</td><td>1</td></tr><tr><td>2018/9/17</td><td>23</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C2</td><td>0</td><td>0</td><td></td><td></td><td>1</td><td>1</td></tr><tr><td>2018/9/17</td><td>24</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C1</td><td>0</td><td>0</td><td></td><td></td><td>1</td><td>1</td></tr><tr><td>2018/9/17</td><td>25</td><td>A1</td><td>B3</td><td>汽油</td><td>四驱</td><td>黑</td><td>C2</td><td>0</td><td>0</td><td></td><td></td><td>1</td><td>1</td></tr><tr><td>2018/9/17</td><td>26</td><td>A1</td><td>B3</td><td>汽油</td><td>四驱</td><td>黑</td><td>C1</td><td>0</td><td>0</td><td></td><td></td><td>1</td><td>1</td></tr><tr><td>2018/9/17</td><td>27</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C2</td><td>0</td><td>0</td><td></td><td></td><td>1</td><td>1</td></tr><tr><td>2018/9/17</td><td>28</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C1</td><td>0</td><td>0</td><td></td><td></td><td>1</td><td>1</td></tr><tr><td>2018/9/17</td><td>29</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C2</td><td>1</td><td>0</td><td></td><td></td><td>1</td><td>1</td></tr><tr><td>2018/9/17</td><td>30</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C1</td><td>0</td><td>0</td><td></td><td></td><td>1</td><td>1</td></tr><tr><td>2018/9/17</td><td>31</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C2</td><td>1</td><td>10</td><td></td><td></td><td>1</td><td>1</td></tr><tr><td>2018/9/17</td><td>32</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C1</td><td>0</td><td>10</td><td></td><td></td><td>1</td><td>1</td></tr><tr><td>2018/9/17</td><td>33</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C2</td><td>0</td><td>0</td><td></td><td></td><td>1</td><td>1</td></tr><tr><td>2018/9/17</td><td>34</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C1</td><td>0</td><td>1</td><td></td><td></td><td>1</td><td>1</td></tr><tr><td>2018/9/17</td><td>35</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C2</td><td>0</td><td>0</td><td></td><td></td><td>1</td><td>1</td></tr></table>
+
+上述设计的表格在整理装配情况、手工介入搜索、导入计算结果过程中发挥重要作用。
+
+# 3. 符号的说明
+
+符号  
+含义  
+
+<table><tr><td>I</td><td>A1 品牌下标集合，如 20 日 I = {1,··· 181,231,···,411}</td></tr><tr><td>J</td><td>A2 品牌下标集合，如 20 日 J = {182,··· 230,412,···,460}</td></tr><tr><td>xk</td><td>k是黑车xk=1，否则xk=0，k∈I∪J</td></tr><tr><td>yk</td><td>k是四驱车yk=1，否则yk=0，k∈I∪J</td></tr><tr><td>zk</td><td>k是柴油车zk=1，否则zk=0，k∈I∪J</td></tr></table>
+
+2. 问题的假设  
+1. 生产成本主要由不同配置和颜色切换产生，咱们就简单一点，把配置和普通颜色切换代价都算成1，黑色换其他颜色比较费劲，直接定个10。  
+2. 柴油、四驱那些车要求批次间隔至少10，实在做不到也别小于5，如果间隔不够就罚一点，按 10 - k 给个代价得了。  
+3. 9月23日A1、A2的数是奇数，那就让白班和晚班数量凑合着差1辆，差不多均衡就行。  
+4. 换班的时候，前一天晚班和后一天白班的要求和正常一样，不用想交接麻烦不麻烦。  
+5. 题目没提的其他因素一律不考虑，主观想法也扔一边。
+
+# 5.2 路径搜索模型
+
+经过上述成本优化模型的求解，如图1所示，装配顺序表中通常只含有数量不多的空余位置，对应着剩余尚未分配的、颜色成分复杂的汽车。以9月20日为例，待安排车辆共22种，颜色和配置型号都较为复杂。
+
+以这些车辆为顶点，按照颜色是否符合在总装线上排列时的具体要求，将顶点相互连接起来，构成一个有向图。装配顺序问题由此转化为图的遍历问题。
+
+## 1. 生成图的连接矩阵
+使用Matlab按照颜色衔接规则生成邻接矩阵，程序文件名为“genGraph.m”（见附件-3）。针对9月20日剩余待排车辆，在命令窗口中输入相关指令，生成邻接矩阵（示例略）。
+
+## 2. 基于遗传算法的TSP问题求解
+旅行商问题（TSP）是研究较充分的图顶点遍历问题，已被证明为NPC问题。将现有基于遗传算法的TSP求解代码改写为Matlab程序“ga_TSP.m”，对上述邻接矩阵直接求解。通常15个左右顶点的有向图在迭代5000代以内收敛，如图2所示。由于转化得到的图并非完全图，求解过程不稳定，时常出现无通路的情况，且无法在求解过程中确定颜色、配置切换成本及喷涂线分配。
+
+## 3. 广度优先搜索图中指定起点和终点的所有路径
+考虑有向图边较少、顶点规模不大，改用广度优先搜索算法搜索图中指定起点和终点的所有路径，程序文件“findPath.m”（附件-6）。针对9月20日问题，输入指令后得到经过所有顶点的路径近20万个，如图3所示。
+
+## 4. 路径代价计算
+对于搜索得到的所有路径，采用Matlab验证各路径上的特殊颜色能否按序分配在指定的C1或C2喷涂线上，计算各种路径上切换配置和颜色的代价，并取代价最小的路径填入装配顺序，程序文件“pathsCost.m”（附件-7）。在命令窗口中调用该函数后，最终算得共有16条代价最小为9的装配顺序，如图4所示。
+
+取其中一条最优路径，完成9月20日剩余车辆的装配顺序，如表5所示。
+
+表5 最优搜索路径代入装配顺序表  
+| 序号 | 日期       | 总装序号 | 品牌 | 配置 | 动力 | 驱动 | 颜色 | 喷涂线 |
+|------|------------|----------|------|------|------|------|------|--------|
+| 1    | 2018/9/20 | 443      | A2   | B1   | 汽油 | 四驱 | 白   | C1     |
+| 2    | 2018/9/20 | 444      | A2   | B1   | 汽油 | 四驱 | 白   | C2     |
+| 3    | 2018/9/20 | 445      | A2   | B1   | 汽油 | 两驱 | 白   | C1     |
+| 4    | 2018/9/20 | 446      | A2   | B4   | 汽油 | 两驱 | 白   | C2     |
+| 5    | 2018/9/20 | 447      | A2   | B6   | 汽油 | 两驱 | 白   | C1     |
+| 6    | 2018/9/20 | 448      | A2   | B6   | 汽油 | 两驱 | 棕 
+
+# 5. 模型的建立与问题的求解
+
+# 5.1 生产成本优化模型
+
+根据上一节中的问题分析，建立如下有关四驱、柴油汽车装配问题约束。
+
+# 1. 各类汽车数量约束
+
+$y_{k}$  表示装配顺序  $k$  是否是四驱汽车，则以下公式分别表示
+
+A1 黑色四驱:  $\sum_{i \in I} x_{i} y_{i}$ ,
+
+A2 黑色四驱:  $\sum_{j \in J} x_{j} y_{j}$ ,
+
+A1非黑色四驱：  $\sum_{i\in I}(1 - x_i)y_i$
+
+A2非黑色四驱：  $\sum_{j\in J}(1 - x_j)y_j$  (1)
+
+$z_{k}$  表示装配顺序  $k$  是否是柴油动力汽车，则以下公式分别表示
+
+A1 柴油汽车:  $\sum_{i \in I} z_{i}$ ,
+
+A2 柴油汽车:  $\sum_{j \in J} z_{j}$ ,
+
+A1 黑色柴油汽车:  $\sum_ {i \in I} x _{i} z _{i}$ ,
+
+A2 黑色柴油汽车:  $\sum_{j \in J} x_{j} z_{j}$ , (2)
+
+A1 柴油四驱:  $\sum_{i \in I} y_{i} z_{i}$ ,
+
+A2 柴油四驱:  $\sum_{j \in J} y_{j} z_{j}$ ,
+
+# 2. 柴油和四驱汽车连续排列不能超过两个
+
+如果  $y_{k} = 1$  表示装配顺序  $k$  是四驱汽车，可以通过  $y_{k}$  在  $k$  前后连续3个取值的和来约束四驱汽车连续排列不能超过两个，即如果  $y_{k} = 1$ ， $\sum_{t=k-1}^{k+1} y_{t} \leq 2$ ， $k = 2, \cdots, 459$ ，可以验证其等价于
+
+$$
+3 - \sum_ {t = k - 1} ^ {k + 1} y _ {t} \geq y _ {k}, k = 2, \dots , 4 5 9 \tag {3}
+$$
+
+同理，可以将柴油汽车连续排列不能超过两个表示为
+
+$$
+3 - \sum_ {t = k - 1} ^ {k + 1} z _ {t} \geq z _ {k}, k = 2, \dots , 4 5 9 \tag {4}
+$$
+
+# 3. 柴油和四驱汽车批次间隔约束
+
+可以使用  $1 - y_{k}$  连续取值的和表示相邻批次的四驱汽车的间隔，如下表述批次间隔至少为 10
+
+$$
+\sum_ {t = k - 1 1} ^ {k} \left(1 - y _ {t}\right) \geq 1 0, k = 1 2, \dots , 4 6 0 \tag {5}
+$$
+
+同理，可以将柴油汽车相邻批次的间隔不少于10表示为
+
+$$
+\sum_ {t = k - 1} ^ {k} \left(1 - z _ {t}\right) \geq 1 0, k = 1 2, \dots , 4 6 0 \tag {6}
+$$
+
+# 4. 生产成本最小的目标函数
+
+如果无法满足柴油和四驱汽车的批次间隔  $\mathrm{k}$  至少是10的情况下，间隔  $\mathrm{k}$  必须大于5，代价为  $10 - \mathrm{k}$ ，上面（5-6）变为
+
+$$
+\sum_ {t = k - 6} ^ {k} \left(1 - y _ {t}\right) \geq 5, \quad \sum_ {t = k - 6} ^ {k} \left(1 - z _ {t}\right) \geq 5, \quad k = 7, \dots , 4 6 0 \tag {7}
+$$
+
+此时，成本最小的目标函数可以表示为
+
+$$
+\mathrm {M I N} = \sum_ {k = 1 2} ^ {4 6 0} \left[ y _ {k} \left(1 0 - \sum_ {t = k - 1 1} ^ {k} \left(1 - y _ {t}\right)\right) + z _ {k} \left(1 0 - \sum_ {t = k - 1 1} ^ {k} \left(1 - z _ {t}\right)\right) \right] \tag {8}
+$$
+
+由上述（1-8），可以得到生产成本最小的优化模型如下
+
+$$
+\mathbf {M I N} = \sum_ {k = 1 2} ^ {4 6 0} \left[ y _ {k} \left(1 0 - \sum_ {t = k - 1 1} ^ {k} \left(1 - y _ {t}\right)\right) + z _ {k} \left(1 0 - \sum_ {t = k - 1 1} ^ {k} \left(1 - z _ {t}\right)\right) \right]
+$$
+
+S.T. A1 黑色四驱  $= \sum_{i\in I}x_iy_i$  A2 黑色四驱  $= \sum_{j\in J}x_jy_j$
+
+A1非黑色四驱  $= \sum_{i\in I}(1 - x_i)y_i$
+
+A2非黑色四驱  $= \sum_{j\in J}(1 - x_j)y_j$
+
+A1柴油汽车  $= \sum_{i \in I} z_i$
+
+A2柴油汽车  $= \sum_{j\in J}z_{j}$
+
+A1 黑色柴油汽车 =  $\sum_{i \in I} x_i z_i$
+
+A2 黑色柴油汽车  $= \sum_{j \in J} x_{j} z_{j}$
+
+A1柴油四驱  $= \sum_{i\in I}y_{i}z_{i}$
+
+A2 柴油四驱  $= \sum_{j \in J} y_j z_j$
+
+$$
+3 - \sum_ {t = k - 1} ^ {k + 1} y _ {t} \geq y _ {k}, 3 - \sum_ {t = k - 1} ^ {k + 1} z _ {t} \geq z _ {k}, k = 2, \dots , 4 5 9
+$$
+
+$$
+\sum_ {t = k - 6} ^ {k} \left(1 - y _ {t}\right) \geq 5, \quad \sum_ {t = k - 6} ^ {k} \left(1 - z _ {t}\right) \geq 5, \quad k = 7, \dots , 4 6 0
+$$
+
+需要指出的是，上述模型没有约束黑色汽车的配置顺序和成本，这需要手工排入，并且注意优先按顺序排入相同配置的汽车。使用数据处理中设计的Excel表格，尽可能多地事先按顺序确定各类汽车配置顺序，然后将初值带入上述生产成本优化模型进行求解，相关程序见附件-3，结合手工介入的调整，可以得到如图1所示的9月17日-9月23日部分装配顺序，相关结果记录在“schedule.xlsx”表单中。
+
+表 5 最优搜索路径代入装配顺序表  
+
+<table><tr><td>序号</td><td>2018/9/20</td><td>443</td><td>A2</td><td>B1</td><td>汽油</td><td>四驱</td><td>白</td><td>C2</td></tr><tr><td>1</td><td>2018/9/20</td><td>444</td><td>A2</td><td>B1</td><td>汽油</td><td>四驱</td><td>白</td><td>C1</td></tr><tr><td>2</td><td>2018/9/20</td><td>445</td><td>A2</td><td>B4</td><td>汽油</td><td>三驱</td><td>白</td><td>C2</td></tr><tr><td>3</td><td>2018/9/20</td><td>446</td><td>A2</td><td>B6</td><td>汽油</td><td>两驱</td><td>白</td><td>C1</td></tr><tr><td>4</td><td>2018/9/20</td><td>447</td><td>A2</td><td>B6</td><td>汽油</td><td>两驱</td><td>棕</td><td>C2</td></tr><tr><td>5</td><td>2018/9/20</td><td>448</td><td>A2</td><td>B6</td><td>汽油</td><td>两驱</td><td>红</td><td>C1</td></tr><tr><td>6</td><td>2018/9/20</td><td>449</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>棕</td><td>C2</td></tr><tr><td>7</td><td>2018/9/20</td><td>450</td><td>A2</td><td>B1</td><td>汽油</td><td>两驱</td><td>红</td><td>C1</td></tr><tr><td>8</td><td>2018/9/20</td><td>451</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>银</td><td>C2</td></tr><tr><td>9</td><td>2018/9/20</td><td>452</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>银</td><td>C1</td></tr><tr><td>10</td><td>2018/9/20</td><td>453</td><td>A2</td><td>B1</td><td>汽油</td><td>四驱</td><td>透明</td><td>C2</td></tr><tr><td>11</td><td>2018/9/20</td><td>454</td><td>A2</td><td>B1</td><td>汽油</td><td>两驱</td><td>红</td><td>C1</td></tr><tr><td>12</td><td>2018/9/20</td><td>455</td><td>A2</td><td>B1</td><td>汽油</td><td>两驱</td><td>金</td><td>C2</td></tr><tr><td>13</td><td>2018/9/20</td><td>456</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>红</td><td>C1</td></tr><tr><td>14</td><td>2018/9/20</td><td>457</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>棕</td><td>C2</td></tr><tr><td>15</td><td>2018/9/20</td><td>458</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>棕</td><td>C1</td></tr><tr><td>16</td><td>2018/9/20</td><td>459</td><td>A2</td><td>B1</td><td>汽油</td><td>四驱</td><td>白</td><td>C2</td></tr><tr><td>17</td><td>2018/9/20</td><td>460</td><td>A2</td><td>B1</td><td>汽油</td><td>四驱</td><td>白</td><td>C1</td></tr></table>
+
+很抱歉，您似乎忘记提供需要处理的原始论文内容。请将原始论文文本粘贴在消息中，我会按照您的要求，删除或弱化其中的验证部分（灵敏度分析、稳健性检验、误差分析、模型验证、对比实验等），并输出处理后的完整论文。
+
+# 2. 问题的假设
+
+1. 生产成本只是由题目中所指的装配线上不同汽车配置切换、喷涂线上不同汽车颜色的切换构成。汽车配置切换和普通的颜色切换代价设为 1，黑色切换为其他颜色成本耗费较高，设为 10。  
+2. 在无法满足柴油、四驱汽车的批次间隔  $\mathrm{k}$  至少是 10 的情况下，间隔  $\mathrm{k}$  必须大于 5，而且间隔越小代价越高，设为  $10 - \mathrm{k}$ 。  
+3.9月23日A1和A2品牌数量为奇数，在尽可能均衡的情况下，允许白班和晚班装配的汽车数量相差1辆。  
+4. 在考虑不同工作日的装配顺序时，总装线和喷涂线的各项要求对当日晚班与次日白班交接同样适用。  
+5. 不考虑其他主观或其他题目中未涉及的因素。
+
+# 5.2 路径搜索模型
+
+经过上述成本优化模型的求解，如图1所示，装配顺序表中通常只含有数量不多的空余位置，对应着剩余尚未分配的、颜色成分复杂的汽车，如下表3所示，是在求解9月20日的装配顺序表时，最后剩余品牌为A2的部分汽车，共有14量，颜色和配置型号都较为复杂。
+
+表 3 9 月 20 日未安排装配顺序的汽车  
+
+<table><tr><td>2018/9/20</td><td>A2</td><td>B1</td><td>汽油</td><td>四驱</td><td>白</td><td>8</td><td>0</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B1</td><td>汽油</td><td>四驱</td><td>黑</td><td>2</td><td>0</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B5</td><td>汽油</td><td>四驱</td><td>黑</td><td>1</td><td>0</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B1</td><td>汽油</td><td>四驱</td><td>银</td><td>1</td><td>1</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>白</td><td>3</td><td>1</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B6</td><td>汽油</td><td>两驱</td><td>白</td><td>1</td><td>1</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>36</td><td>0</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>黑</td><td>18</td><td>0</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B5</td><td>汽油</td><td>两驱</td><td>黑</td><td>1</td><td>0</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B6</td><td>汽油</td><td>两驱</td><td>黑</td><td>4</td><td>0</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B1</td><td>汽油</td><td>两驱</td><td>红</td><td>3</td><td>2</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>红</td><td>2</td><td>1</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B6</td><td>汽油</td><td>两驱</td><td>红</td><td>1</td><td>1</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B1</td><td>汽油</td><td>两驱</td><td>金</td><td>2</td><td>1</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>金</td><td>1</td><td>0</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B1</td><td>汽油</td><td>两驱</td><td>蓝</td><td>1</td><td>0</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>蓝</td><td>1</td><td>0</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>银</td><td>2</td><td>2</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>棕</td><td>5</td><td>3</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B6</td><td>汽油</td><td>两驱</td><td>棕</td><td>1</td><td>1</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B1</td><td>柴油</td><td>两驱</td><td>白</td><td>1</td><td>0</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B1</td><td>柴油</td><td>两驱</td><td>黑</td><td>3</td><td>0</td></tr></table>
+
+以这14辆车为顶点，按照颜色是否符合在总装线上排列时的具体要求，将顶点相互连接起来。这样，符合颜色衔接要求的汽车作为顶点相互连接起来，构成了一个有向图。装配顺序的问题转化成了图的遍历问题。
+
+# 1. 生成图的连接矩阵
+
+使用Matlab按照颜色是否符合要求生成图的邻接矩阵，程序文件名为“genGraph.m”，具体见附件-3。以表2中的装配问题为例，在命令窗口中输入以下指令
+
+```txt
+>>num=[1 1 1 2 1 1 1 2 3 1];  
+>>config={'B1','B4','B6','B1','B4','B6','B1','B4','B4','B6'};  
+>>color={'银','白','白','红','红','金','银','棕','棕'};  
+>>Graph=genGraph(config,color,num)
+```
+
+生成所求装配顺序对应图的邻接矩阵如下表 4
+
+表 4 按照颜色是否符合在总装线上排列要求生成的图的邻接矩阵  
+
+<table><tr><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td></tr><tr><td>1</td><td>0</td><td>Inf</td><td>Inf</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>Inf</td><td>Inf</td><td>Inf</td><td>Inf</td></tr><tr><td>2</td><td>Inf</td><td>0</td><td>1</td><td>Inf</td><td>Inf</td><td>Inf</td><td>Inf</td><td>Inf</td><td>Inf</td><td>Inf</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>3</td><td>Inf</td><td>1</td><td>0</td><td>Inf</td><td>Inf</td><td>Inf</td><td>Inf</td><td>Inf</td><td>Inf</td><td>Inf</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>4</td><td>1</td><td>Inf</td><td>Inf</td><td>0</td><td>Inf</td><td>Inf</td><td>Inf</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>5</td><td>1</td><td>Inf</td><td>Inf</td><td>Inf</td><td>0</td><td>Inf</td><td>Inf</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>6</td><td>1</td><td>Inf</td><td>Inf</td><td>Inf</td><td>Inf</td><td>0</td><td>Inf</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>7</td><td>1</td><td>Inf</td><td>Inf</td><td>Inf</td><td>Inf</td><td>Inf</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>8</td><td>10</td><td>Inf</td><td>Inf</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>10</td><td>10</td><td>10</td><td>10</td><td>10</td><td>10</td></tr><tr><td>9</td><td>1</td><td>Inf</td><td>Inf</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>Inf</td><td>Inf</td><td>Inf</td><td>Inf</td></tr><tr><td>10</td><td>1</td><td>Inf</td><td>Inf</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>Inf</td><td>Inf</td><td>Inf</td><td>Inf</td></tr><tr><td>11</td><td>Inf</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>Inf</td><td>Inf</td><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>12</td><td>Inf</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>Inf</td><td>Inf</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>13</td><td>Inf</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>Inf</td><td>Inf</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>14</td><td>Inf</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>Inf</td><td>Inf</td><td>1</td><td>1</td><td>1</td><td>0</td></tr></table>
+
+# 2. 基于遗传算法的TSP问题求解
+
+旅行商问题，即TSP问题（Traveling Salesman Problem）又称旅行推销员问题、货郎担问题，是研究的较为充分的图的顶点遍历问题[1-4]，并且已经证明是一个NPC问题。将现有基于遗传算法的TSP求解代码[5]适当改写为Matlab程序“ga_TSP.m”，可以对上述邻接矩阵直接求解，得到如下结果，具体见附件-5。通常，对于将装配顺序问题转化成的15个左右顶点的有向图，基于遗传算法的TSP问题求解程序在迭代5000代以内收敛，如图2所示。
+
+![](images/6fe86751b58f8e41a11a7657914ddceff112316b2e2ec912b0e7dc2d36ae2def.jpg)  
+图2基于遗传算法的TSP问题求解
+
+但还存在以下问题，一是如图2所示，因为装配顺序问题转化的有向图不是所有顶点都有边连接的，TSP问题求解过程不太稳定，时常会出现迭代之后求解失败，没有通路的情况；二是求解TSP问题结果得到只是一条路径，颜色和配置切换造成的成本无法在求解过程中确定，一些特定颜色无法保证能按顺序分配在指定的C1或C2喷涂线上。
+
+# 3. 广度优先搜索图中指定起点和终点的所有路径
+
+经过以上分析，转化得到的有向图的边并不是太多，顶点规模不是太大，可以考虑搜索图中指定起点和终点的所有路径。采用广度优先搜索算法[6]，程序文件名称“findPath.m”，具体见附件-6。以表4中的邻接矩阵为例，输入以下指令，得到满足颜色转化要求，并且经过所有顶点的路径近20万个，如图3所示。
+
+```txt
+>>pathsAll = findPath(Graph, 13, 14, 0);  
+>>paths = pathsAll(pathsAll(:,end-1)  $\sim = 0$  ,1:end-1);
+```
+
+![](images/057401d024d812346c2ad86fbe2556dcf766e5f0032b8be08d159ccfccb65925.jpg)  
+图3广度优先搜索图中指定起点和终点的所有路径
+
+# 4. 路径代价计算
+
+对于上述搜索得到的所有路径，以下采用Matlab验证各个路径上的特殊颜色能否按顺序分配在指定的C1或C2喷涂线上，计算各种路径上切换配置和颜色的代价，并且取代价最小的路径填入装配顺序的整个过程中去，程序文件名称“pathsCost.m”，具体见附件-7。
+
+function [minCost,opt_paths]  $\equiv$  pathsCost paths,config,color,num,c)
+
+%paths: 需要验证的所有路径
+
+%config: 汽车配置
+
+%color: 汽车颜色
+
+%num: 对应的汽车数量
+
+%%: 起始点处的喷涂线分配
+
+%miniCost: 最小代价
+
+%opt_paths: 最小代价对应的所有最优路径
+
+在命令窗口中输入指令
+
+>> [minCost,opt_paths] = pathsCost Paths, config, color, num, c);
+
+>>minCost
+
+最终算得共有16条代价最小为9的装配顺序，如下图4所示。
+
+![](images/fa9799a4378f7c3cc929fde0251775a6a08d7f4e927e2c9ff8b5ecb1687f5bee.jpg)  
+图4路径代价计算
+
+取其中一条，完成20日尚未完成的部分装配顺序如下表5，9月20日完整的装配顺序表见附录-8。具体计算结果见数据文件夹“paths.mat”和“schedule.xlsx”文件。
+
+表 5 最优搜索路径代入装配顺序表  
+
+<table><tr><td>序号</td><td>2018/9/20</td><td>443</td><td>A2</td><td>B1</td><td>汽油</td><td>四驱</td><td>白</td><td>C2</td></tr><tr><td>1</td><td>2018/9/20</td><td>444</td><td>A2</td><td>B1</td><td>汽油</td><td>四驱</td><td>白</td><td>C1</td></tr><tr><td>2</td><td>2018/9/20</td><td>445</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>白</td><td>C2</td></tr><tr><td>3</td><td>2018/9/20</td><td>446</td><td>A2</td><td>B6</td><td>汽油</td><td>两驱</td><td>白</td><td>C1</td></tr><tr><td>4</td><td>2018/9/20</td><td>447</td><td>A2</td><td>B6</td><td>汽油</td><td>两驱</td><td>棕</td><td>C2</td></tr><tr><td>5</td><td>2018/9/20</td><td>448</td><td>A2</td><td>B6</td><td>汽油</td><td>两驱</td><td>红</td><td>C1</td></tr><tr><td>6</td><td>2018/9/20</td><td>449</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>棕</td><td>C2</td></tr><tr><td>7</td><td>2018/9/20</td><td>450</td><td>A2</td><td>B1</td><td>汽油</td><td>两驱</td><td>红</td><td>C1</td></tr><tr><td>8</td><td>2018/9/20</td><td>451</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>银</td><td>C2</td></tr><tr><td>9</td><td>2018/9/20</td><td>452</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>银</td><td>C1</td></tr><tr><td>10</td><td>2018/9/20</td><td>453</td><td>A2</td><td>B1</td><td>汽油</td><td>四驱</td><td>银</td><td>C2</td></tr><tr><td>11</td><td>2018/9/20</td><td>454</td><td>A2</td><td>B1</td><td>汽油</td><td>两驱</td><td>红</td><td>C1</td></tr><tr><td>12</td><td>2018/9/20</td><td>455</td><td>A2</td><td>B1</td><td>汽油</td><td>两驱</td><td>金</td><td>C2</td></tr><tr><td>13</td><td>2018/9/20</td><td>456</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>红</td><td>C1</td></tr><tr><td>14</td><td>2018/9/20</td><td>457</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>棕</td><td>C2</td></tr><tr><td>15</td><td>2018/9/20</td><td>458</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>棕</td><td>C1</td></tr><tr><td>16</td><td>2018/9/20</td><td>459</td><td>A2</td><td>B1</td><td>汽油</td><td>四驱</td><td>白</td><td>C2</td></tr><tr><td>17</td><td>2018/9/20</td><td>460</td><td>A2</td><td>B1</td><td>汽油</td><td>四驱</td><td>白</td><td>C1</td></tr></table>
+
+# 5.2 路径搜索模型
+
+经过上述成本优化模型的求解，如图1所示，装配顺序表中通常只含有数量不多的空余位置，对应着剩余尚未分配的、颜色成分复杂的汽车，如下表3所示，是在求解9月20日的装配顺序表时，最后剩余品牌为A2的部分汽车，共有14量，颜色和配置型号都较为复杂。
+
+表 3 9 月 20 日未安排装配顺序的汽车  
+
+<table><tr><td>2018/9/20</td><td>A2</td><td>B1</td><td>汽油</td><td>四驱</td><td>白</td><td>8</td><td>0</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B1</td><td>汽油</td><td>四驱</td><td>黑</td><td>2</td><td>0</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B5</td><td>汽油</td><td>四驱</td><td>黑</td><td>1</td><td>0</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B1</td><td>汽油</td><td>四驱</td><td>银</td><td>1</td><td>1</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>白</td><td>3</td><td>1</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B6</td><td>汽油</td><td>两驱</td><td>白</td><td>1</td><td>1</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>36</td><td>0</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>黑</td><td>18</td><td>0</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B5</td><td>汽油</td><td>两驱</td><td>黑</td><td>1</td><td>0</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B6</td><td>汽油</td><td>两驱</td><td>黑</td><td>4</td><td>0</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B1</td><td>汽油</td><td>两驱</td><td>红</td><td>3</td><td>2</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>红</td><td>2</td><td>1</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B6</td><td>汽油</td><td>两驱</td><td>红</td><td>1</td><td>1</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B1</td><td>汽油</td><td>两驱</td><td>金</td><td>2</td><td>1</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>金</td><td>1</td><td>0</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B1</td><td>汽油</td><td>两驱</td><td>蓝</td><td>1</td><td>0</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>蓝</td><td>1</td><td>0</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>银</td><td>2</td><td>2</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>棕</td><td>5</td><td>3</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B6</td><td>汽油</td><td>两驱</td><td>棕</td><td>1</td><td>1</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B1</td><td>柴油</td><td>两驱</td><td>白</td><td>1</td><td>0</td></tr><tr><td>2018/9/20</td><td>A2</td><td>B1</td><td>柴油</td><td>两驱</td><td>黑</td><td>3</td><td>0</td></tr></table>
+
+以这14辆车为顶点，按照颜色是否符合在总装线上排列时的具体要求，将顶点相互连接起来。这样，符合颜色衔接要求的汽车作为顶点相互连接起来，构成了一个有向图。装配顺序的问题转化成了图的遍历问题。
+
+# 1. 生成图的连接矩阵
+
+使用Matlab按照颜色是否符合要求生成图的邻接矩阵，程序文件名为“genGraph.m”，具体见附件-3。以表2中的装配问题为例，在命令窗口中输入以下指令
+
+```txt
+>>num=[1 1 1 2 1 1 1 2 3 1];  
+>>config={'B1','B4','B6','B1','B4','B6','B1','B4','B4','B6'};  
+>>color={'银','白','白','红','红','金','银','棕','棕'};  
+>>Graph=genGraph(config,color,num)
+```
+
+生成所求装配顺序对应图的邻接矩阵如下表 4
+
+表 4 按照颜色是否符合在总装线上排列要求生成的图的邻接矩阵  
+
+<table><tr><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td></tr><tr><td>1</td><td>0</td><td>Inf</td><td>Inf</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>Inf</td><td>Inf</td><td>Inf</td><td>Inf</td></tr><tr><td>2</td><td>Inf</td><td>0</td><td>1</td><td>Inf</td><td>Inf</td><td>Inf</td><td>Inf</td><td>Inf</td><td>Inf</td><td>Inf</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>3</td><td>Inf</td><td>1</td><td>0</td><td>Inf</td><td>Inf</td><td>Inf</td><td>Inf</td><td>Inf</td><td>Inf</td><td>Inf</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>4</td><td>1</td><td>Inf</td><td>Inf</td><td>0</td><td>Inf</td><td>Inf</td><td>Inf</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>5</td><td>1</td><td>Inf</td><td>Inf</td><td>Inf</td><td>0</td><td>Inf</td><td>Inf</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>6</td><td>1</td><td>Inf</td><td>Inf</td><td>Inf</td><td>Inf</td><td>0</td><td>Inf</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>7</td><td>1</td><td>Inf</td><td>Inf</td><td>Inf</td><td>Inf</td><td>Inf</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>8</td><td>10</td><td>Inf</td><td>Inf</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>10</td><td>10</td><td>10</td><td>10</td><td>10</td><td>10</td></tr><tr><td>9</td><td>1</td><td>Inf</td><td>Inf</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>Inf</td><td>Inf</td><td>Inf</td><td>Inf</td></tr><tr><td>10</td><td>1</td><td>Inf</td><td>Inf</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>Inf</td><td>Inf</td><td>Inf</td><td>Inf</td></tr><tr><td>11</td><td>Inf</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>Inf</td><td>Inf</td><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>12</td><td>Inf</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>Inf</td><td>Inf</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>13</td><td>Inf</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>Inf</td><td>Inf</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>14</td><td>Inf</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>Inf</td><td>Inf</td><td>1</td><td>1</td><td>1</td><td>0</td></tr></table>
+
+# 2. 基于遗传算法的TSP问题求解
+
+旅行商问题，即TSP问题（Traveling Salesman Problem）又称旅行推销员问题、货郎担问题，是研究的较为充分的图的顶点遍历问题[1-4]，并且已经证明是一个NPC问题。将现有基于遗传算法的TSP求解代码[5]适当改写为Matlab程序“ga_TSP.m”，可以对上述邻接矩阵直接求解，得到如下结果，具体见附件-5。通常，对于将装配顺序问题转化成的15个左右顶点的有向图，基于遗传算法的TSP问题求解程序在迭代5000代以内收敛，如图2所示。
+
+![](images/6fe86751b58f8e41a11a7657914ddceff112316b2e2ec912b0e7dc2d36ae2def.jpg)  
+图2基于遗传算法的TSP问题求解
+
+但还存在以下问题，一是如图2所示，因为装配顺序问题转化的有向图不是所有顶点都有边连接的，TSP问题求解过程不太稳定，时常会出现迭代之后求解失败，没有通路的情况；二是求解TSP问题结果得到只是一条路径，颜色和配置切换造成的成本无法在求解过程中确定，一些特定颜色无法保证能按顺序分配在指定的C1或C2喷涂线上。
+
+# 3. 广度优先搜索图中指定起点和终点的所有路径
+
+经过以上分析，转化得到的有向图的边并不是太多，顶点规模不是太大，可以考虑搜索图中指定起点和终点的所有路径。采用广度优先搜索算法[6]，程序文件名称“findPath.m”，具体见附件-6。以表4中的邻接矩阵为例，输入以下指令，得到满足颜色转化要求，并且经过所有顶点的路径近20万个，如图3所示。
+
+```txt
+>>pathsAll = findPath(Graph, 13, 14, 0);  
+>>paths = pathsAll(pathsAll(:,end-1)  $\sim = 0$  ,1:end-1);
+```
+
+![](images/057401d024d812346c2ad86fbe2556dcf766e5f0032b8be08d159ccfccb65925.jpg)  
+图3广度优先搜索图中指定起点和终点的所有路径
+
+# 4. 路径代价计算
+
+对于上述搜索得到的所有路径，以下采用Matlab验证各个路径上的特殊颜色能否按顺序分配在指定的C1或C2喷涂线上，计算各种路径上切换配置和颜色的代价，并且取代价最小的路径填入装配顺序的整个过程中去，程序文件名称“pathsCost.m”，具体见附件-7。
+
+function [minCost,opt_paths]  $\equiv$  pathsCost paths,config,color,num,c)
+
+%paths: 需要验证的所有路径
+
+%config: 汽车配置
+
+%color: 汽车颜色
+
+%num: 对应的汽车数量
+
+%%: 起始点处的喷涂线分配
+
+%miniCost: 最小代价
+
+%opt_paths: 最小代价对应的所有最优路径
+
+在命令窗口中输入指令
+
+>> [minCost,opt_paths] = pathsCost Paths, config, color, num, c);
+
+>>minCost
+
+最终算得共有16条代价最小为9的装配顺序，如下图4所示。
+
+![](images/fa9799a4378f7c3cc929fde0251775a6a08d7f4e927e2c9ff8b5ecb1687f5bee.jpg)  
+图4路径代价计算
+
+取其中一条，完成20日尚未完成的部分装配顺序如下表5，9月20日完整的装配顺序表见附录-8。具体计算结果见数据文件夹“paths.mat”和“schedule.xlsx”文件。
+
+表 5 最优搜索路径代入装配顺序表  
+
+<table><tr><td>序号</td><td>2018/9/20</td><td>443</td><td>A2</td><td>B1</td><td>汽油</td><td>四驱</td><td>白</td><td>C2</td></tr><tr><td>1</td><td>2018/9/20</td><td>444</td><td>A2</td><td>B1</td><td>汽油</td><td>四驱</td><td>白</td><td>C1</td></tr><tr><td>2</td><td>2018/9/20</td><td>445</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>白</td><td>C2</td></tr><tr><td>3</td><td>2018/9/20</td><td>446</td><td>A2</td><td>B6</td><td>汽油</td><td>两驱</td><td>白</td><td>C1</td></tr><tr><td>4</td><td>2018/9/20</td><td>447</td><td>A2</td><td>B6</td><td>汽油</td><td>两驱</td><td>棕</td><td>C2</td></tr><tr><td>5</td><td>2018/9/20</td><td>448</td><td>A2</td><td>B6</td><td>汽油</td><td>两驱</td><td>红</td><td>C1</td></tr><tr><td>6</td><td>2018/9/20</td><td>449</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>棕</td><td>C2</td></tr><tr><td>7</td><td>2018/9/20</td><td>450</td><td>A2</td><td>B1</td><td>汽油</td><td>两驱</td><td>红</td><td>C1</td></tr><tr><td>8</td><td>2018/9/20</td><td>451</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>银</td><td>C2</td></tr><tr><td>9</td><td>2018/9/20</td><td>452</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>银</td><td>C1</td></tr><tr><td>10</td><td>2018/9/20</td><td>453</td><td>A2</td><td>B1</td><td>汽油</td><td>四驱</td><td>银</td><td>C2</td></tr><tr><td>11</td><td>2018/9/20</td><td>454</td><td>A2</td><td>B1</td><td>汽油</td><td>两驱</td><td>红</td><td>C1</td></tr><tr><td>12</td><td>2018/9/20</td><td>455</td><td>A2</td><td>B1</td><td>汽油</td><td>两驱</td><td>金</td><td>C2</td></tr><tr><td>13</td><td>2018/9/20</td><td>456</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>红</td><td>C1</td></tr><tr><td>14</td><td>2018/9/20</td><td>457</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>棕</td><td>C2</td></tr><tr><td>15</td><td>2018/9/20</td><td>458</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>棕</td><td>C1</td></tr><tr><td>16</td><td>2018/9/20</td><td>459</td><td>A2</td><td>B1</td><td>汽油</td><td>四驱</td><td>白</td><td>C2</td></tr><tr><td>17</td><td>2018/9/20</td><td>460</td><td>A2</td><td>B1</td><td>汽油</td><td>四驱</td><td>白</td><td>C1</td></tr></table>
+
+取其中一条，完成20日尚未完成的部分装配顺序如下表5，9月20日完整的装配顺序表见附录-8。具体计算结果见数据文件夹“paths.mat”和“schedule.xlsx”文件。
+
+表 5 最优搜索路径代入装配顺序表  
+
+<table><tr><td>序号</td><td>2018/9/20</td><td>443</td><td>A2</td><td>B1</td><td>汽油</td><td>四驱</td><td>白</td><td>C2</td></tr><tr><td>1</td><td>2018/9/20</td><td>444</td><td>A2</td><td>B1</td><td>汽油</td><td>四驱</td><td>白</td><td>C1</td></tr><tr><td>2</td><td>2018/9/20</td><td>445</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>白</td><td>C2</td></tr><tr><td>3</td><td>2018/9/20</td><td>446</td><td>A2</td><td>B6</td><td>汽油</td><td>两驱</td><td>白</td><td>C1</td></tr><tr><td>4</td><td>2018/9/20</td><td>447</td><td>A2</td><td>B6</td><td>汽油</td><td>两驱</td><td>棕</td><td>C2</td></tr><tr><td>5</td><td>2018/9/20</td><td>448</td><td>A2</td><td>B6</td><td>汽油</td><td>两驱</td><td>红</td><td>C1</td></tr><tr><td>6</td><td>2018/9/20</td><td>449</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>棕</td><td>C2</td></tr><tr><td>7</td><td>2018/9/20</td><td>450</td><td>A2</td><td>B1</td><td>汽油</td><td>两驱</td><td>红</td><td>C1</td></tr><tr><td>8</td><td>2018/9/20</td><td>451</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>银</td><td>C2</td></tr><tr><td>9</td><td>2018/9/20</td><td>452</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>银</td><td>C1</td></tr><tr><td>10</td><td>2018/9/20</td><td>453</td><td>A2</td><td>B1</td><td>汽油</td><td>四驱</td><td>银</td><td>C2</td></tr><tr><td>11</td><td>2018/9/20</td><td>454</td><td>A2</td><td>B1</td><td>汽油</td><td>两驱</td><td>红</td><td>C1</td></tr><tr><td>12</td><td>2018/9/20</td><td>455</td><td>A2</td><td>B1</td><td>汽油</td><td>两驱</td><td>金</td><td>C2</td></tr><tr><td>13</td><td>2018/9/20</td><td>456</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>红</td><td>C1</td></tr><tr><td>14</td><td>2018/9/20</td><td>457</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>棕</td><td>C2</td></tr><tr><td>15</td><td>2018/9/20</td><td>458</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>棕</td><td>C1</td></tr><tr><td>16</td><td>2018/9/20</td><td>459</td><td>A2</td><td>B1</td><td>汽油</td><td>四驱</td><td>白</td><td>C2</td></tr><tr><td>17</td><td>2018/9/20</td><td>460</td><td>A2</td><td>B1</td><td>汽油</td><td>四驱</td><td>白</td><td>C1</td></tr></table>
+
+
+
+# 6. 模型的评价与推广
+
+# 6.1 评价与改进
+
+在模型的建立和求解过程中，综合利用多种计算机工具，使用Excel汇总展示数据，使用python整理规范数据，使用Lingo优化配置方案，使用Matlab快速实现算法，在计算结果展示、人工经验介入、计算过程衔接方面取得了较好效果。在进行充分的理论分析的基础上，正是综合采用以上手段，才实现了未来一周内的生产配置顺序的设计。
+
+对于原题目中这样复杂的综合问题，本文给出的模型和求解过程仍然显得复杂，自动化和智能化程度不够，需要较多的经验性人工干预，需要进行更高的抽象概括、使用更智能化的算法进行改进。
+
+# 6.2 模型的推广应用
+
+本文模型适用领域广泛，实现了对数据属性不同、要求形式多样、限制条件多维情况下的装配方案的统筹分析，可以运用于工厂机器的顺序调配、车站班次的调配等实际问题，在提升资源利用率、节约生产成本、提高经济效益方面有着积极作用。

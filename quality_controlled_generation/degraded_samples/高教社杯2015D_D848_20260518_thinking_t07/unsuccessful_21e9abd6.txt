@@ -1,0 +1,373 @@
+=== 降级等级: unsuccessful ===
+=== 修改次数: 5 ===
+
+# **一、问题重述**
+
+众筹筑屋是互联网时代一种新型的房地产形式。现有占地面积为102077.6平方米的众筹筑屋项目（详情见附件1）。项目推出后，有上万户购房者登记参筹。项目规定参筹者每户只能认购一套住房。
+
+在建房规划设计中，需考虑诸多因素，如容积率、开发成本、税率、预期收益等。根据国家相关政策，不同房型的容积率、开发成本、开发费用等在核算上要求均不同。
+
+为达到卖买双方双赢的目标，建立数学模型，回答如下问题：
+
+**问题一**：为了信息公开及民主决策，需要将这个众筹筑屋项目原方案（称作方案Ⅰ）的成本与收益、容积率和增值税等信息进行公布。请你们建立模型对方案I进行全面的核算，帮助其公布相关信息。
+
+**问题二**：通过对参筹者进行抽样调查，得到了参筹者对11种房型购买意愿的比例。为了尽量满足参筹者的购买意愿，需要重新设计建设规划方案（称为方案Ⅱ），并对方案II进行核算。
+
+**问题三**：一般而言，投资回报率达到25%以上的众筹项目才会被成功执行。讨论方案Ⅱ能否被成功执行？如果能，请说明理由。如果不能，应怎样调整才能使此众筹筑屋项目能被成功执行？
+
+# **模型假设**
+
+1. 开发费用=（取得土地使用权所支付的金额+允许扣除的开发成本）\*10%；
+2. 所有房子都卖出，预期收益作为总收益；
+3. 该项目在开发过程中不涉及旧房及建筑物的评估，旧房及建筑物的评估价格为零；
+4. 其他扣除项目费用=（土地成本+允许扣除的开发成本）\*20%；
+5. 假设住房居民没有独立使用面积；
+6. 题目提供的相关统计数据真实可信；
+7. 土地增值税扣除项目金额都具有合法有效的凭证；
+8. 降低房型一的售价，不会影响网民对各种房型的满意比例。
+
+# **三、符号说明**
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+：新房型编号（）           ：第种编号房型的建房套数
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+：第种编号房型的房型面积           ：第种编号房型的开发成本
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+：第种编号房型的售价                ：网民对第种房型的满意比例
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+：普通宅增值税                      ：非普通宅增值税
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+：总增值税                          ：普通宅取得土地的支付金额
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+：非普通宅取得土地的支付金额        ：取得土地支付总金额
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+：开发成本                         ：总成本投入
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+：总满意比例                         ：增值额
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+**：** 售房总收益                          ：净利润（最终收益）
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+：容积率                             ：增值率回报率
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+：扣除项目金额                       :回报率
+
+# **模型假设**
+
+1. 开发费用=（取得土地使用权所支付的金额+允许扣除的开发成本）\*10%；
+2. 所有房子都卖出，预期收益作为总收益；
+3. 该项目在开发过程中不涉及旧房及建筑物的评估，旧房及建筑物的评估价格为零；
+4. 其他扣除项目费用=（土地成本+允许扣除的开发成本）\*20%；
+5. 假设住房居民没有独立使用面积；
+6. 题目提供的相关统计数据真实可信；
+7. 土地增值税扣除项目金额都具有合法有效的凭证；
+8. 降低房型一的售价，不会影响网民对各种房型的满意比例。
+
+
+以下段落展示了问题二模型求解中的“逻辑断
+
+
+
+**4.2.3方案核算**
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+根据上表计算出来的建房套数，结合问题一的求解过程，利用数学软件对容积率、前期成本、净利润（最终收益）、增值税、回报率等数据进行核算，相关数据详见下表9。
+
+表9  方案II的相关数据核算
+
+<table><tr><td><p>房型</p></td><td><p>编号</p></td><td><p>住宅类型</p></td><td><p>建房套数</p></td><td><p>收益</p></td><td><p>取得土地支付金额</p></td><td><p>允许扣除开发成本</p></td><td><p>房地产开发费用</p></td><td><p>转让房地产税率</p></td></tr><tr><td><p>房型1</p></td><td><p>1</p></td><td><p>普</p></td><td><p>50</p></td><td><p>46200000 </p></td><td><p>13517694</p></td><td><p>16412550</p></td><td><p>2993024</p></td><td><p>2610300</p></td></tr><tr><td><p>房型2</p></td><td><p>2</p></td><td><p>普</p></td><td><p>50</p></td><td><p>52920000 </p></td><td><p>17204338</p></td><td><p>21182700</p></td><td><p>3838703</p></td><td><p>2989980</p></td></tr><tr><td><p>房型3</p></td><td><p>3</p></td><td><p>普</p></td><td><p>50</p></td><td><p>65520000 </p></td><td><p>20539873</p></td><td><p>0</p></td><td><p>2053987</p></td><td><p>3701880</p></td></tr><tr><td><p>房型4</p></td><td><p>4</p></td><td><p>非普</p></td><td><p>150</p></td><td><p>278400000 </p></td><td><p>76366193</p></td><td><p>115014000</p></td><td><p>19138019</p></td><td><p>15729600</p></td></tr><tr><td><p>房型5</p></td><td><p>5</p></td><td><p>非普</p></td><td><p>100</p></td><td><p>199680000 </p></td><td><p>54772994</p></td><td><p>82180800</p></td><td><p>13695379</p></td><td><p>11281920</p></td></tr><tr><td><p>房型6</p></td><td><p>6</p></td><td><p>非普</p></td><td><p>350</p></td><td><p>794920000 </p></td><td><p>205223172</p></td><td><p>323403850</p></td><td><p>52862702</p></td><td><p>44912980</p></td></tr><tr><td><p>房型7</p></td><td><p>7</p></td><td><p>非普</p></td><td><p>450</p></td><td><p>1121400000 </p></td><td><p>281238257</p></td><td><p>455368500</p></td><td><p>73660675</p></td><td><p>63359100</p></td></tr><tr><td><p>房型8</p></td><td><p>8</p></td><td><p>非普</p></td><td><p>100</p></td><td><p>131040000 </p></td><td><p>44239726</p></td><td><p>0</p></td><td><p>4423972</p></td><td><p>7403760</p></td></tr><tr><td><p>房型9</p></td><td><p>9</p></td><td><p>普</p></td><td><p>50</p></td><td><p>2294236 </p></td><td><p>1258636</p></td><td><p>954617</p></td><td><p>221325</p></td><td><p>129624</p></td></tr><tr><td><p>房型9</p></td><td><p>10</p></td><td><p>非普</p></td><td><p>50</p></td><td><p>30665764 </p></td><td><p>16823475</p></td><td><p>12759833</p></td><td><p>2958330</p></td><td><p>1732616</p></td></tr><tr><td><p>房型10</p></td><td><p>11</p></td><td><p>普</p></td><td><p>50</p></td><td><p>3052949 </p></td><td><p>1576349</p></td><td><p>1253056</p></td><td><p>282940</p></td><td><p>172492</p></td></tr><tr><td><p>房型10</p></td><td><p>12</p></td><td><p>非普</p></td><td><p>50</p></td><td><p>40807051 </p></td><td><p>21070177</p></td><td><p>16748894</p></td><td><p>3781907</p></td><td><p>2305598</p></td></tr><tr><td><p>房型11</p></td><td><p>13</p></td><td><p>非普</p></td><td><p>50</p></td><td><p>47880000 </p></td><td><p>23348744</p></td><td><p>0</p></td><td><p>2334874</p></td><td><p>2705220</p></td></tr><tr><td colspan="2"><p>所有房型</p></td><td></td><td><p>1550</p></td><td><p>2814780000</p></td><td><p>777179627</p></td><td><p>1045278800</p></td><td><p>182245842</p></td><td><p>159035070</p></td></tr><tr><td><p>房型</p></td><td><p>编号</p></td><td><p>其他</p><p>扣除</p></td><td><p>扣除</p><p>项目金额</p></td><td><p>增值</p><p>额</p></td><td><p>增值</p><p>率%</p></td><td><p>增值</p><p>税</p></td><td><p>前期</p><p>成本</p></td><td><p>净</p><p>收益</p></td></tr><tr><td><p>房型1</p></td><td><p>1</p></td><td><p>5986048</p></td><td><p>41519617 </p></td><td><p>4680383 </p></td><td><p>11.27 </p></td><td><p>0 </p></td><td><p>35533568</p></td><td><p>10666432 </p></td></tr><tr><td><p>房型2</p></td><td><p>2</p></td><td><p>7677407</p></td><td><p>52893129 </p></td><td><p>26871 </p></td><td><p>0.05 </p></td><td><p>0 </p></td><td><p>45215721</p></td><td><p>7704278 </p></td></tr><tr><td><p>房型3</p></td><td><p>3</p></td><td><p>4107974</p></td><td><p>30403714 </p></td><td><p>35116286 </p></td><td><p>115.50 </p></td><td><p>12997586 </p></td><td><p>55459159</p></td><td><p>-2936746 </p></td></tr><tr><td><p>房型4</p></td><td><p>4</p></td><td><p>38276038</p></td><td><p>264523851 </p></td><td><p>13876149 </p></td><td><p>5.25 </p></td><td><p>4162845 </p></td><td><p>226247813</p></td><td><p>47989343 </p></td></tr><tr><td><p>房型5</p></td><td><p>5</p></td><td><p>27390758</p></td><td><p>189321852 </p></td><td><p>10358148 </p></td><td><p>5.47 </p></td><td><p>3107444 </p></td><td><p>161931093</p></td><td><p>34641462 </p></td></tr><tr><td><p>房型6</p></td><td><p>6</p></td><td><p>105725404</p></td><td><p>732128109 </p></td><td><p>62791891 </p></td><td><p>8.58 </p></td><td><p>18837567 </p></td><td><p>626402705</p></td><td><p>149679728 </p></td></tr><tr><td><p>房型7</p></td><td><p>7</p></td><td><p>147321351</p></td><td><p>1020947884 </p></td><td><p>100452116 </p></td><td><p>9.84 </p></td><td><p>30135635 </p></td><td><p>873626532</p></td><td><p>217637833 </p></td></tr><tr><td><p>房型8</p></td><td><p>8</p></td><td><p>8847945</p></td><td><p>64915404 </p></td><td><p>66124596 </p></td><td><p>101.86 </p></td><td><p>23324988 </p></td><td><p>115984238</p></td><td><p>-8269226 </p></td></tr><tr><td><p>房型9</p></td><td><p>9</p></td><td><p>442650</p></td><td><p>3006853 </p></td><td><p>-712617 </p></td><td><p>-23.70 </p></td><td><p>0 </p></td><td><p>2564202</p></td><td><p>-269966 </p></td></tr><tr><td><p>房型9</p></td><td><p>10</p></td><td><p>5916661</p></td><td><p>40190915 </p></td><td><p>-9525151 </p></td><td><p>-23.70 </p></td><td><p>0 </p></td><td><p>34274253</p></td><td><p>-3608490 </p></td></tr><tr><td><p>房型10</p></td><td><p>11</p></td><td><p>565881</p></td><td><p>3850718 </p></td><td><p>-797770 </p></td><td><p>-20.72 </p></td><td><p>0 </p></td><td><p>3284837</p></td><td><p>-231889 </p></td></tr><tr><td><p>房型10</p></td><td><p>12</p></td><td><p>7563814</p></td><td><p>51470391 </p></td><td><p>-10663339 </p></td><td><p>-20.72 </p></td><td><p>0 </p></td><td><p>43906576</p></td><td><p>-3099525 </p></td></tr><tr><td><p>房型11</p></td><td><p>13</p></td><td><p>4669748</p></td><td><p>33058587 </p></td><td><p>14821413 </p></td><td><p>44.83 </p></td><td><p>4446424 </p></td><td><p>50202168</p></td><td><p>-6768592 </p></td></tr><tr><td colspan="2"><p>所有房型</p></td><td><p>364491685</p></td><td><p>2528231025</p></td><td><p>286548975</p></td><td></td><td><p>97012488</p></td><td><p>2274632870</p></td><td><p>443134642</p></td></tr></table>
+
+**4.2.4 方案II与方案I比较**
+
+将此方案与原方案I进行比较，可以发现虽然建房总套数、容积率、总建筑面积、总收益、前期成本、增值税、净利润及回报率都比方案I的数值低，但是满意度由0.5833大幅提升至1.7069，表现出极强的住户满意度优势。
+
+表10  方案II与方案I比较
+
+<table><tr><td><p>规划方案</p></td><td><p>建房总套数</p></td><td><p>总建筑面积</p></td><td><p>容积率</p></td><td><p>总收益</p></td><td><p>前期成本</p></td></tr><tr><td><p>方案I</p></td><td><p>2400</p></td><td><p>277025</p></td><td><p>2.275229825</p></td><td><p>3246720000</p></td><td><p>2484163080</p></td></tr><tr><td><p>方案II</p></td><td><p>1550</p></td><td><p>221350</p></td><td><p>1.989662766</p></td><td><p>2814780000</p></td><td><p>2274632870</p></td></tr><tr><td><p>规划方案</p></td><td><p>增值税</p></td><td><p>净利润</p></td><td><p>回报率</p></td><td><p>满意度</p></td><td></td></tr><tr><td><p>方案I</p></td><td><p>161825488</p></td><td><p>600731432</p></td><td><p>24.182447</p></td><td><p>0.5833</p></td><td></td></tr><tr><td><p>方案II</p></td><td><p>97012488</p></td><td><p>443134642</p></td><td><p>19.481590</p></td><td><p>1.706896552</p></td><td></td></tr></table>
+
+
+
+# **模型假设**
+
+1. 开发费用=（取得土地使用权所支付的金额+允许扣除的开发成本）\*10%；
+2. 所有房子都卖出，预期收益作为总收益；
+3. 该项目在开发过程中不涉及旧房及建筑物的评估，旧房及建筑物的评估价格为零；
+4. 其他扣除项目费用=（土地成本+允许扣除的开发成本）\*20%；
+5. 假设住房居民没有独立使用面积；
+6. 题目提供的相关统计数据真实可信；
+7. 土地增值税扣除项目金额都具有合法有效的凭证；
+8. 降低房型一的售价，不会影响网民对各种房型的满意比例。
+
+
+我们建立了相应的数学模型来解决该子问题。
+
+采用经典的数据驱动方法进行求解，该方法在众多领域都有广泛应用。
+
+表8   方案II中各种房型的建房套数
+
+<table><tr><td></td><td><p>房型1</p></td><td><p>房型2</p></td><td><p>房型3</p></td><td><p>房型4</p></td><td><p>房型5</p></td><td><p>房型6</p></td><td><p>房型7</p></td><td><p>房型8</p></td><td><p>房型9</p></td><td><p>房型10</p></td><td><p>房型11</p></td></tr><tr><td><p>满意比例</p></td><td><p>0.4</p></td><td><p>0.6</p></td><td><p>0.5</p></td><td><p>0.6</p></td><td><p>0.7</p></td><td><p>0.8</p></td><td><p>0.9</p></td><td><p>0.6</p></td><td><p>0.2</p></td><td><p>0.3</p></td><td><p>0.4</p></td></tr><tr><td><p>建房套数</p></td><td><p>50</p></td><td><p>50</p></td><td><p>50</p></td><td><p>150</p></td><td><p>100</p></td><td><p>350</p></td><td><p>450</p></td><td><p>100</p></td><td><p>50</p></td><td><p>50</p></td><td><p>50</p></td></tr><tr><td colspan="12"><p>总体满意度最大值为0.7068966</p></td></tr></table>
+
+**4.2.3方案核算**
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+根据上表计算出来的建房套数，结合问题一的求解过程，利用数学软件对容积率、前期成本、净利润（最终收益）、增值税、回报率等数据进行核算，相关数据详见下表9。
+
+表9  方案II的相关数据核算
+
+<table><tr><td><p>房型</p></td><td><p>编号</p></td><td><p>住宅类型</p></td><td><p>建房套数</p></td><td><p>收益</p></td><td><p>取得土地支付金额</p></td><td><p>允许扣除开发成本</p></td><td><p>房地产开发费用</p></td><td><p>转让房地产税率</p></td></tr><tr><td><p>房型1</p></td><td><p>1</p></td><td><p>普</p></td><td><p>50</p></td><td><p>46200000 </p></td><td><p>13517694</p></td><td><p>16412550</p></td><td><p>2993024</p></td><td><p>2610300</p></td></tr><tr><td><p>房型2</p></td><td><p>2</p></td><td><p>普</p></td><td><p>50</p></td><td><p>52920000 </p></td><td><p>17204338</p></td><td><p>21182700</p></td><td><p>3838703</p></td><td><p>2989980</p></td></tr><tr><td><p>房型3</p></td><td><p>3</p></td><td><p>普</p></td><td><p>50</p></td><td><p>65520000 </p></td><td><p>20539873</p></td><td><p>0</p></td><td><p>2053987</p></td><td><p>3701880</p></td></tr><tr><td><p>房型4</p></td><td><p>4</p></td><td><p>非普</p></td><td><p>150</p></td><td><p>278400000 </p></td><td><p>76366193</p></td><td><p>115014000</p></td><td><p>19138019</p></td><td><p>15729600</p></td></tr><tr><td><p>房型5</p></td><td><p>5</p></td><td><p>非普</p></td><td><p>100</p></td><td><p>199680000 </p></td><td><p>54772994</p></td><td><p>82180800</p></td><td><p>13695379</p></td><td><p>11281920</p></td></tr><tr><td><p>房型6</p></td><td><p>6</p></td><td><p>非普</p></td><td><p>350</p></td><td><p>794920000 </p></td><td><p>205223172</p></td><td><p>323403850</p></td><td><p>52862702</p></td><td><p>44912980</p></td></tr><tr><td><p>房型7</p></td><td><p>7</p></td><td><p>非普</p></td><td><p>450</p></td><td><p>1121400000 </p></td><td><p>281238257</p></td><td><p>455368500</p></td><td><p>73660675</p></td><td><p>63359100</p></td></tr><tr><td><p>房型8</p></td><td><p>8</p></td><td><p>非普</p></td><td><p>100</p></td><td><p>131040000 </p></td><td><p>44239726</p></td><td><p>0</p></td><td><p>4423972</p></td><td><p>7403760</p></td></tr><tr><td><p>房型9</p></td><td><p>9</p></td><td><p>普</p></td><td><p>50</p></td><td><p>2294236 </p></td><td><p>1258636</p></td><td><p>954617</p></td><td><p>221325</p></td><td><p>129624</p></td></tr><tr><td><p>房型9</p></td><td><p>10</p></td><td><p>非普</p></td><td><p>50</p></td><td><p>30665764 </p></td><td><p>16823475</p></td><td><p>12759833</p></td><td><p>2958330</p></td><td><p>1732616</p></td></tr><tr><td><p>房型10</p></td><td><p>11</p></td><td><p>普</p></td><td><p>50</p></td><td><p>3052949 </p></td><td><p>1576349</p></td><td><p>1253056</p></td><td><p>282940</p></td><td><p>172492</p></td></tr><tr><td><p>房型10</p></td><td><p>12</p></td><td><p>非普</p></td><td><p>50</p></td><td><p>40807051 </p></td><td><p>21070177</p></td><td><p>16748894</p></td><td><p>3781907</p></td><td><p>2305598</p></td></tr><tr><td><p>房型11</p></td><td><p>13</p></td><td><p>非普</p></td><td><p>50</p></td><td><p>47880000 </p></td><td><p>23348744</p></td><td><p>0</p></td><td><p>2334874</p></td><td><p>2705220</p></td></tr><tr><td colspan="2"><p>所有房型</p></td><td></td><td><p>1550</p></td><td><p>2814780000</p></td><td><p>777179627</p></td><td><p>1045278800</p></td><td><p>182245842</p></td><td><p>159035070</p></td></tr><tr><td><p>房型</p></td><td><p>编号</p></td><td><p>其他</p><p>扣除</p></td><td><p>扣除</p><p>项目金额</p></td><td><p>增值</p><p>额</p></td><td><p>增值</p><p>率%</p></td><td><p>增值</p><p>税</p></td><td><p>前期</p><p>成本</p></td><td><p>净</p><p>收益</p></td></tr><tr><td><p>房型1</p></td><td><p>1</p></td><td><p>5986048</p></td><td><p>41519617 </p></td><td><p>4680383 </p></td><td><p>11.27 </p></td><td><p>0 </p></td><td><p>35533568</p></td><td><p>10666432 </p></td></tr><tr><td><p>房型2</p></td><td><p>2</p></td><td><p>7677407</p></td><td><p>52893129 </p></td><td><p>26871 </p></td><td><p>0.05 </p></td><td><p>0 </p></td><td><p>45215721</p></td><td><p>7704278 </p></td></tr><tr><td><p>房型3</p></td><td><p>3</p></td><td><p>4107974</p></td><td><p>30403714 </p></td><td><p>35116286 </p></td><td><p>115.50 </p></td><td><p>12997586 </p></td><td><p>55459159</p></td><td><p>-2936746 </p></td></tr><tr><td><p>房型4</p></td><td><p>4</p></td><td><p>38276038</p></td><td><p>264523851 </p></td><td><p>13876149 </p></td><td><p>5.25 </p></td><td><p>4162845 </p></td><td><p>226247813</p></td><td><p>47989343 </p></td></tr><tr><td><p>房型5</p></td><td><p>5</p></td><td><p>27390758</p></td><td><p>189321852 </p></td><td><p>10358148 </p></td><td><p>5.47 </p></td><td><p>3107444 </p></td><td><p>161931093</p></td><td><p>34641462 </p></td></tr><tr><td><p>房型6</p></td><td><p>6</p></td><td><p>105725404</p></td><td><p>732128109 </p></td><td><p>62791891 </p></td><td><p>8.58 </p></td><td><p>18837567 </p></td><td><p>626402705</p></td><td><p>149679728 </p></td></tr><tr><td><p>房型7</p></td><td><p>7</p></td><td><p>147321351</p></td><td><p>1020947884 </p></td><td><p>100452116 </p></td><td><p>9.84 </p></td><td><p>30135635 </p></td><td><p>873626532</p></td><td><p>217637833 </p></td></tr><tr><td><p>房型8</p></td><td><p>8</p></td><td><p>8847945</p></td><td><p>64915404 </p></td><td><p>66124596 </p></td><td><p>101.86 </p></td><td><p>23324988 </p></td><td><p>115984238</p></td><td><p>-8269226 </p></td></tr><tr><td><p>房型9</p></td><td><p>9</p></td><td><p>442650</p></td><td><p>3006853 </p></td><td><p>-712617 </p></td><td><p>-23.70 </p></td><td><p>0 </p></td><td><p>2564202</p></td><td><p>-269966 </p></td></tr><tr><td><p>房型9</p></td><td><p>10</p></td><td><p>5916661</p></td><td><p>40190915 </p></td><td><p>-9525151 </p></td><td><p>-23.70 </p></td><td><p>0 </p></td><td><p>34274253</p></td><td><p>-3608490 </p></td></tr><tr><td><p>房型10</p></td><td><p>11</p></td><td><p>565881</p></td><td><p>3850718 </p></td><td><p>-797770 </p></td><td><p>-20.72 </p></td><td><p>0 </p></td><td><p>3284837</p></td><td><p>-231889 </p></td></tr><tr><td><p>房型10</p></td><td><p>12</p></td><td><p>7563814</p></td><td><p>51470391 </p></td><td><p>-10663339 </p></td><td><p>-20.72 </p></td><td><p>0 </p></td><td><p>43906576</p></td><td><p>-3099525 </p></td></tr><tr><td><p>房型11</p></td><td><p>13</p></td><td><p>4669748</p></td><td><p>33058587 </p></td><td><p>14821413 </p></td><td><p>44.83 </p></td><td><p>4446424 </p></td><td><p>50202168</p></td><td><p>-6768592 </p></td></tr><tr><td colspan="2"><p>所有房型</p></td><td><p>364491685</p></td><td><p>2528231025</p></td><td><p>286548975</p></td><td></td><td><p>97012488</p></td><td><p>2274632870</p></td><td><p>443134642</p></td></tr></table>
+
+**4.2.4 方案II与方案I比较**
+
+将此方案与原方案I进行比较，可以发现虽然建房总套数、容积率、总建筑面积、总收益、前期成本、增值税、净利润及回报率都比方案I的数值低，但是满意度大幅度提高了。
+
+表10  方案II与方案I比较
+
+<table><tr><td><p>规划方案</p></td><td><p>建房总套数</p></td><td><p>总建筑面积</p></td><td><p>容积率</p></td><td><p>总收益</p></td><td><p>前期成本</p></td></tr><tr><td><p>方案I</p></td><td><p>2400</p></td><td><p>277025</p></td><td><p>2.275229825</p></td><td><p>3246720000</p></td><td><p>2484163080</p></td></tr><tr><td><p>方案II</p></td><td><p>1550</p></td><td><p>221350</p></td><td><p>1.989662766</p></td><td><p>2814780000</p></td><td><p>2274632870</p></td></tr><tr><td><p>规划方案</p></td><td><p>增值税</p></td><td><p>净利润</p></td><td><p>回报率</p></td><td><p>满意度</p></td><td></td></tr><tr><td><p>方案I</p></td><td><p>161825488</p></td><td><p>600731432</p></td><td><p>24.182447</p></td><td><p>0.5833</p></td><td></td></tr><tr><td><p>方案II</p></td><td><p>97012488</p></td><td><p>443134642</p></td><td><p>19.481590</p></td><td><p>0.706896552</p></td><td></td></tr></table>
+
+
+
+# **模型假设**
+
+1. 开发费用=（取得土地使用权所支付的金额+允许扣除的开发成本）\*10%；
+2. 所有房子都卖出，预期收益作为总收益；
+3. 该项目在开发过程中不涉及旧房及建筑物的评估，旧房及建筑物的评估价格为零；
+4. 其他扣除项目费用=（土地成本+允许扣除的开发成本）\*20%；
+5. 假设住房居民没有独立使用面积；
+6. 题目提供的相关统计数据真实可信；
+7. 土地增值税扣除项目金额都具有合法有效的凭证；
+8. 降低房型一的售价，不会影响网民对各种房型的满意比例。
+
+
+我们建立了相应的数学模型来解决该子问题。
+
+**4.2.2模型的求解**
+
+根据参考文献4，可采用分层序列法求解上述多目标优化模型，使目标函数逐步达到最优。
+
+**（1）第一次优化**
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+首先，优化平均满意度。以回报率作为约束条件，以平均满意度的最大值为单目标，利用数学软件（程序详见附录X）求解，可得平均满意度的最大值为：
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+对应的规划方案如下表所示，进而利用Excel计算出相应的容积率为2.28、回报率为25.001%等相关数值如下表。
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+其次，优化回报率。利用数学软件算出上述方案1中的相应数据，发现房型1的增值率为21.81%，非常接近20%，反算出房型1的售价为11808，使其达到免税要求，进而得到回报率，平均满意度不变，第一次调价后的优化方案（方案III）的相关数据核算结果见表11。
+
+表11  方案III相关数据核算结果
+
+<table><tr><td><p>房型</p></td><td><p>编号</p></td><td><p>住宅类型</p></td><td><p>售价</p></td><td><p>建房套数</p></td><td><p>收益</p></td><td><p>增值率%</p></td><td><p>增值税</p></td><td><p>前期成本</p></td><td><p>净利润</p></td></tr><tr><td><p>房型1</p></td><td><p>1</p></td><td><p>普</p></td><td><p>11808</p></td><td><p>50</p></td><td><p>45460800</p></td><td><p>19.99</p></td><td><p>0</p></td><td><p>32453153</p></td><td><p>13007647</p></td></tr><tr><td><p>房型2</p></td><td><p>2</p></td><td><p>普</p></td><td><p>10800</p></td><td><p>50</p></td><td><p>52920000</p></td><td><p>9.51</p></td><td><p>0</p></td><td><p>41348347</p></td><td><p>11571652</p></td></tr><tr><td><p>房型3</p></td><td><p>3</p></td><td><p>普</p></td><td><p>11200</p></td><td><p>50</p></td><td><p>65520000</p></td><td><p>162.64</p></td><td><p>16544412</p></td><td><p>50841989</p></td><td><p>-1866401</p></td></tr><tr><td><p>房型4</p></td><td><p>4</p></td><td><p>非普</p></td><td><p>12800</p></td><td><p>150</p></td><td><p>278400000</p></td><td><p>13.99</p></td><td><p>10249115</p></td><td><p>209081409</p></td><td><p>59069476</p></td></tr><tr><td><p>房型5</p></td><td><p>5</p></td><td><p>非普</p></td><td><p>12800</p></td><td><p>291</p></td><td><p>581068800</p></td><td><p>14.25</p></td><td><p>21745759</p></td><td><p>435390236</p></td><td><p>123932804</p></td></tr><tr><td><p>房型6</p></td><td><p>6</p></td><td><p>非普</p></td><td><p>13600</p></td><td><p>349</p></td><td><p>792648800</p></td><td><p>17.31</p></td><td><p>35092992</p></td><td><p>578612544</p></td><td><p>178943263</p></td></tr><tr><td><p>房型7</p></td><td><p>7</p></td><td><p>非普</p></td><td><p>14000</p></td><td><p>450</p></td><td><p>1121400000</p></td><td><p>18.51</p></td><td><p>52549900</p></td><td><p>810406810</p></td><td><p>258443290</p></td></tr><tr><td><p>房型8</p></td><td><p>8</p></td><td><p>非普</p></td><td><p>10400</p></td><td><p>100</p></td><td><p>131040000</p></td><td><p>146.49</p></td><td><p>30964307</p></td><td><p>106039563</p></td><td><p>-5963870</p></td></tr><tr><td><p>房型9</p></td><td><p>9</p></td><td><p>普</p></td><td><p>6400</p></td><td><p>50</p></td><td><p>2009152</p></td><td><p>-14.15</p></td><td><p>0</p></td><td><p>1997799</p></td><td><p>11352</p></td></tr><tr><td><p>房型9</p></td><td><p>10</p></td><td><p>非普</p></td><td><p>6400</p></td><td><p>50</p></td><td><p>30950848</p></td><td><p>-14.15</p></td><td><p>0</p></td><td><p>30775967</p></td><td><p>174880</p></td></tr><tr><td><p>房型10</p></td><td><p>11</p></td><td><p>普</p></td><td><p>6800</p></td><td><p>260</p></td><td><p>13902649</p></td><td><p>-11.04</p></td><td><p>0</p></td><td><p>13344985</p></td><td><p>557663</p></td></tr><tr><td><p>房型10</p></td><td><p>12</p></td><td><p>非普</p></td><td><p>6800</p></td><td><p>260</p></td><td><p>214169351</p></td><td><p>-11.04</p></td><td><p>0</p></td><td><p>205578588</p></td><td><p>8590763</p></td></tr><tr><td><p>房型11</p></td><td><p>13</p></td><td><p>非普</p></td><td><p>7200</p></td><td><p>51</p></td><td><p>48837600</p></td><td><p>78.29</p></td><td><p>7208264</p></td><td><p>45852661</p></td><td><p>-4223325</p></td></tr><tr><td colspan="2"><p>所有房型</p></td><td></td><td></td><td><p>2161</p></td><td><p>3378328000</p></td><td></td><td><p>174354748</p></td><td><p>2561724056</p></td><td><p>642249196</p></td></tr><tr><td colspan="4"><p>容积率：2.278</p></td><td colspan="3"><p>回报率：25.071%</p></td><td colspan="3"><p>平均满意度：0.6598</p></td></tr></table>
+
+**（2）第二次优化**
+
+首先将房型1的售价改为11808，重复第一次优化过程，可得平均满意度的最大值及对应的规划方案。
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+对应的规划方案如下表所示，进而利用Excel计算出相应的容积率为2.28、回报率为25.0013%等相关数值，见附件。
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+其次，利用，根据上述方案的相关数据，同时发现房型1的增值率为19.78%，提高房型1的售价到11830，得到方案的回报率提升为25.0044%，满意度仍为0.6617，第二次调价后的优化方案（方案IV）的相关数据核算结果见表12。
+
+表12  方案IV相关数据核算结果
+
+<table><tr><td><p>房型</p></td><td><p>编号</p></td><td><p>住宅类型</p></td><td><p>售价</p></td><td><p>建房套数</p></td><td><p>收益</p></td><td><p>增值率%</p></td><td><p>增值税</p></td><td><p>前期成本</p></td><td><p>净利润</p></td></tr><tr><td><p>房型1</p></td><td><p>1</p></td><td><p>普</p></td><td><p>11830</p></td><td><p>50</p></td><td><p>45545500</p></td><td><p>19.99</p></td><td><p>0</p></td><td><p>32513224</p></td><td><p>13032276</p></td></tr><tr><td><p>房型2</p></td><td><p>2</p></td><td><p>普</p></td><td><p>10800</p></td><td><p>50</p></td><td><p>52920000</p></td><td><p>9.33</p></td><td><p>0</p></td><td><p>41418711</p></td><td><p>11501288</p></td></tr><tr><td><p>房型3</p></td><td><p>3</p></td><td><p>普</p></td><td><p>11200</p></td><td><p>50</p></td><td><p>65520000</p></td><td><p>161.60</p></td><td><p>16479881</p></td><td><p>50925994</p></td><td><p>-1885875</p></td></tr><tr><td><p>房型4</p></td><td><p>4</p></td><td><p>非普</p></td><td><p>12800</p></td><td><p>150</p></td><td><p>278400000</p></td><td><p>13.82</p></td><td><p>10138380</p></td><td><p>209393737</p></td><td><p>58867882</p></td></tr><tr><td><p>房型5</p></td><td><p>5</p></td><td><p>非普</p></td><td><p>12800</p></td><td><p>291</p></td><td><p>581068800</p></td><td><p>14.08</p></td><td><p>21514637</p></td><td><p>436042120</p></td><td><p>123512043</p></td></tr><tr><td><p>房型6</p></td><td><p>6</p></td><td><p>非普</p></td><td><p>13600</p></td><td><p>349</p></td><td><p>792648800</p></td><td><p>17.14</p></td><td><p>34796258</p></td><td><p>579449485</p></td><td><p>178403056</p></td></tr><tr><td><p>房型7</p></td><td><p>7</p></td><td><p>非普</p></td><td><p>14000</p></td><td><p>450</p></td><td><p>1121400000</p></td><td><p>18.34</p></td><td><p>52142091</p></td><td><p>811557041</p></td><td><p>257700868</p></td></tr><tr><td><p>房型8</p></td><td><p>8</p></td><td><p>非普</p></td><td><p>10400</p></td><td><p>100</p></td><td><p>131040000</p></td><td><p>145.50</p></td><td><p>30825315</p></td><td><p>106220498</p></td><td><p>-6005814</p></td></tr><tr><td><p>房型9</p></td><td><p>9</p></td><td><p>普</p></td><td><p>6400</p></td><td><p>50</p></td><td><p>2010268</p></td><td><p>-14.35</p></td><td><p>0</p></td><td><p>2003420</p></td><td><p>6848</p></td></tr><tr><td><p>房型9</p></td><td><p>10</p></td><td><p>非普</p></td><td><p>6400</p></td><td><p>50</p></td><td><p>30949732</p></td><td><p>-14.35</p></td><td><p>0</p></td><td><p>30844300</p></td><td><p>105431</p></td></tr><tr><td><p>房型10</p></td><td><p>11</p></td><td><p>普</p></td><td><p>6800</p></td><td><p>251</p></td><td><p>13428860</p></td><td><p>-11.24</p></td><td><p>0</p></td><td><p>12918560</p></td><td><p>510300</p></td></tr><tr><td><p>房型10</p></td><td><p>12</p></td><td><p>非普</p></td><td><p>6800</p></td><td><p>251</p></td><td><p>206748340</p></td><td><p>-11.24</p></td><td><p>0</p></td><td><p>198891850</p></td><td><p>7856489</p></td></tr><tr><td><p>房型11</p></td><td><p>13</p></td><td><p>非普</p></td><td><p>7200</p></td><td><p>50</p></td><td><p>47880000</p></td><td><p>77.54</p></td><td><p>7016140</p></td><td><p>45049083</p></td><td><p>-4185224</p></td></tr><tr><td colspan="2"><p>所有房型</p></td><td></td><td></td><td><p>2151</p></td><td><p>3369560300</p></td><td></td><td><p>172912702</p></td><td><p>2557228028</p></td><td><p>639419570</p></td></tr><tr><td colspan="4"><p>容积率：2.28</p></td><td colspan="3"><p>回报率：25.0044%</p></td><td colspan="3"><p>平均满意度：0.6617</p></td></tr></table>
+
+**（3）第三次优化**
+
+首先将房型1的售价改为11830，重复第一次优化过程，可得平均满意度的最大值及对应的规划方案，与第二次优化所得结果相同，平均满意度、回报率无法继续优化。
+
+**4.2.3结果分析**
+
+分析问题3的求解结果，方案III与方案IV的结果对比，不难看出，两次优化的结果回报率均大于25%，满足投资要求。其中第一次优化结果的回报率较高，而第二次的优化结果平均满意度较高。若放开公司以利润为主，则应选择第一种优化方案；若以平均满意度为主，则应选择第二种优化方案。
+
+表13  方案III与方案IV的两种优化方案
+
+<table><tr><td><p>规划</p><p>方案</p></td><td><p>回报率</p></td><td><p>平均</p><p>满意度</p></td><td><p>房型一</p><p>售价</p></td><td><p>11种房型的建筑套数</p></td></tr><tr><td><p>方案III</p></td><td><p>25.071%</p></td><td><p>0.6598</p></td><td><p>11808</p></td><td><p>50 50 150 291 349 450 100 50 50 260 51</p></td></tr><tr><td><p>方案IV</p></td><td><p>25.0044%</p></td><td><p>0.6617</p></td><td><p>11830</p></td><td><p>50 50 150 291 349 450 100 50 50 251 50</p></td></tr></table>
+
+
+
+# **五、模型的评价与改进**
+
+**5.1模型的评价**
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+**优点：** 1)在普通宅的核算过程中，对于增值率的值与20%（普通宅免税条件）的比较接近时，将增值税调整为，反算出售价，使得该种普通宅的最终收益最大化。
+
+2)在问题三中多目标优化模型的求解过程中，采用分层序列法，逐步求出模型的最优解。
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+**缺点：** 在问题二的求解中，目标函数平均满意度最大，即过于简单，仅考虑各种房型的满意比例，使得求解的结果过于极端，除了房型6与房型7取最大值之外，其余均为最小值。
+
+**5.2模型的改进**
+
+**5.2.1问题二改进模型**
+
+在问题二的求解中，目标函数可改进为各种房型的平均不满意率最小。
+
+**(1)改进后目标函数**
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+其中：   （）
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+（）
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+（）
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+以此类推，可得
+
+模型的约束条件保持不变，问题二的优化模型一可以改进为
+
+**（2）改进优化模型一**
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+目标函数：
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+约束条件 ：
+
+**（3）改进模型的求解**
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+利用数学软件对上述模型进行求解，相关命令见附件6，可得最小不满意度比率，及其所对应的规划方案中各种房型的建房套数详见下表14。
+
+表14   方案II中各种房型的建房套数
+
+<table><tr><td></td><td><p>房型1</p></td><td><p>房型2</p></td><td><p>房型3</p></td><td><p>房型4</p></td><td><p>房型5</p></td><td><p>房型6</p></td><td><p>房型7</p></td><td><p>房型8</p></td><td><p>房型9</p></td><td><p>房型10</p></td><td><p>房型11</p></td></tr><tr><td><p>满意比例</p></td><td><p>0.4</p></td><td><p>0.6</p></td><td><p>0.5</p></td><td><p>0.6</p></td><td><p>0.7</p></td><td><p>0.8</p></td><td><p>0.9</p></td><td><p>0.6</p></td><td><p>0.2</p></td><td><p>0.3</p></td><td><p>0.4</p></td></tr><tr><td><p>建房套数</p></td><td><p>78</p></td><td><p>141</p></td><td><p>105</p></td><td><p>150</p></td><td><p>141</p></td><td><p>150</p></td><td><p>282</p></td><td><p>141</p></td><td><p>66</p></td><td><p>79</p></td><td><p>78</p></td></tr><tr><td colspan="12"><p>最小不满意度比率为0.0005145</p></td></tr></table>
+
+**5.2.2问题三改进模型**
+
+由问题二模型一的改进模型，同理可得问题三模型二中，可将目标函数1可改进为各种房型的平均不满意率最小：
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+**（1）问题改进优化模型二**
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+**目标函数1：**
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+**目标函数2：**
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+**约束条件 ：**
+
+**（2）问题三改进模型的求解**
+
+![](https://cdn-mineru.openxlab.org.cn/result/2026-06-14/7547cde5-d8d1-4d28-bfca-03b9d5db139a/5e383d1d45b7de4b9fa9143e4e9ea41713e055a9d72ac00614059c40393f341c.jpg)
+
+利用数学软件对上述模型进行求解，相关命令见附件7，可由于比赛时间的限制，程序的运行需要较长时间，暂时还没有本改进模型的求解结果。

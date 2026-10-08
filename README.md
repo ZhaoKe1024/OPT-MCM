@@ -53,7 +53,7 @@
 | Component | Description |
 |-----------|-------------|
 | Benchmark Name | **OPT-MCM** |
-| Task Source | Mathematical Contest in Modeling (MCM) |
+| Task Source | [China Undergraduate Mathematical Contest in Modeling (CUMCM)](https://dxs.moe.gov.cn/zx/hd/sxjm/sxjmlw/) and China Postgraduate Mathematical Contest in Modeling (CPMCM) (https://cpipc.acge.org.cn/cw/hp/4) |
 | Number of Tasks | 34 optimization tasks |
 | Evaluation Target | End-to-end optimization agents |
 | Output Format | Structured textual solution reports |
@@ -61,8 +61,14 @@
 | Rubric Construction | Solution-Rubric Co-Evolution |
 | Validation | Expert alignment + reliability analysis |
 
-https://dxs.moe.gov.cn/zx/hd/sxjm/sxjmlw/
 
+
+## Update Log
+
+- 2026.10.07 `./experiments/summary_update1.md`: Added the supplementary experiment summary — records **the new experimental results added during the rebuttal phase**.
+
+- 2026.10.07 `./evaluation/official_rubrics/`: Added the official grading rubrics — Markdown files containing the official evaluation rubrics for the CUMCM tasks in the Dataset.
+- 2026.10.07 `./quality_controlled_generation/degraded_samples/`: Added the controlled-quality validation set — files used for the controlled-quality validation set in Experiment 5.1 of the paper.
 
 # Benchmarking the Performance of Agents
 

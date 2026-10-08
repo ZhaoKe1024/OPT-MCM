@@ -1,0 +1,366 @@
+=== 降级等级: good ===
+=== 修改次数: 3 ===
+
+
+# 摘要
+
+本文主要针对汽车总装线的配置问题，以降低成本为目标，综合分析了品牌、配置、动力、驱动、颜色、以及喷涂线六个方面，并运用EXCEL表格制定出较优的汽车总装线配置的排列顺序。
+
+针对问题一，按照品牌、喷涂、颜色、驱动、动力、配置的顺序进行排序。
+
+第一步：根据装配要求，将A1、A2总装配数分为相同的两部分，白班、夜班各一半，按照A1后A2为排列顺序，确定出白班、夜班的装配顺序。
+
+第二步：确定喷涂线的顺序是唯一的，奇数车在C1线上喷涂，偶数车在C2线上喷涂，因此一天的喷涂线如下：
+
+$$
+\mathrm {C} 1 - \mathrm {C} 2 - \mathrm {C} 1 - \mathrm {C} 2 \dots \dots \dots \mathrm {C} 1 - \mathrm {C} 2 - \mathrm {C} 1 - \mathrm {C} 2
+$$
+
+第三步：分析每个颜色所占的比例，发现黑色数量最多且黑色汽车与其他颜色的汽车之间的切换代价很高，故以黑色为基准，进行框架划分。由于A2总数较少，则优先排列，因A2白班中的总数小于A2中黑色总数，因此需将A2中的黑色汽车总数分为两部分。由于黑色汽车连续排列需要50-70辆，需将白班中的A1、A2连接处的黑色汽车连续起来，将A1中的部分黑色分到A2中，以连接处一组黑色50为基准，确定A2中黑色的顺序。然后求出A1中剩余的黑色数，为了使黑色尽量连续，将剩余的黑色数均分为几个黑色组，由于白班、夜班中的A1数是确定的，所以令A1白班中插入2个黑色组，其间隔至少20辆，剩余的插入A1夜班中，然后将除黑色以外的颜色进行排列，遵循蓝、红、黄在C1喷涂线上，金在C2喷涂线上的原则，最终确定装配中颜色的排列。
+
+第四步：优先排颜色较少的四驱汽车，对于不能达到间隔数量要求的汽车进行微调，使其达到要求，然后将两驱排入，得到驱动的排列顺序。
+
+第五步：发现动力和驱动的装配数相近，因此可以按照与驱动相同的方法对动力进行排序，最终得到动力排列顺序。
+
+第六步：优先排入数量较少配置，然后将排入颜色数量较多的配置，使其同种配置车尽量放在一起，减少不同配置车辆之间的切换次数，最终得到配置排列顺序。
+
+根据上面算法排出较为合理的装配顺序，使得生产成本相对较低。针对问题二：
+
+(1) 应用问题一的算法计算出总的装配顺序, 具体装配顺序见附录。  
+(2) 利用附件中 9 月 17 日 -9 月 23 日的数据, 运用问题一中的算法计算出总的装配顺序, 具体见支撑材料文件 “schedule.xlsx”。
+
+# 二、问题分析
+
+对于装配流水线而言，为提高生产能力，就必须实现均衡生产，节约时间，才能降低生产成本。而本题是关于汽车总装线的配置问题，则应对每种汽车型号的品牌、配置、动力、驱动、颜色以及喷涂线等方面因素综合考虑，设计合理的算法，得出较优的排序方案[1]。结合启发，大体思路见图2。
+
+![](images/04d93125481200b58aa7449558837e7d6c44514ac5d8f90a9439e138b4484261.jpg)  
+图2思路分析过程图
+
+# 2.1 问题一分析
+
+首先，由题可知，每天可装配各种型号汽车共460辆，白班、晚班各230辆，白班和晚班按照先A1后A2的品牌顺序，将A1、A2需装配汽车总数除以2即得每班需装配的A1、A2品牌汽车的个数。
+
+根据题目要求装配顺序为奇数的汽车必须在C1线喷涂，装配顺序为偶数的汽车必须在C2线喷涂，因此先排出喷涂线。
+
+其次，观察附件中所给数据，由于颜色种类多，且要求繁，因此下面需要以颜色为限定条件进行排列。由于黑色汽车生产数量最多，而且黑色汽车在排列时有50-70以及间隔不小于20的数量限制，因此以黑色汽车数量为基准进行框架划分，在满足题中所给颜色要求下，将其他颜色填充到框架内。
+
+再次，由于动力及驱动规格较少，均只有两种选择，特殊的，柴油车及四驱车需要数量较少，因此动力及驱动排列起来相对容易，因而接下来排列动力及驱动。
+
+最后，运用Excel表格[2]按照装配要求排出配置，先排个数较少的配置，遵循从少到多，尽量连续的原则，即可完成所有要求，完成总装线路的装配方案。
+
+在排列的过程中，总结提炼，得到算法。
+
+# 2.2 问题二分析
+
+在问题一的基础上，运用问题一中得到的算法，分别计算出9月17日至9月23日的装配顺序。在计算过程中，如遇特殊情况，可进行微调。
+
+# 四、符号说明
+
+<table><tr><td>m</td><td>品牌A1生产的总数量</td></tr><tr><td>n</td><td>品牌A2生产的总数量</td></tr><tr><td>w</td><td>白班或夜班生产品牌A1的总数量</td></tr><tr><td>p</td><td>白班或夜班生产品牌A2的总数量</td></tr><tr><td>x</td><td>A1中生产黑色汽车车辆数目</td></tr><tr><td>y</td><td>A2中生产黑色汽车车辆数目</td></tr><tr><td>z</td><td>A2中需A1的黑色汽车车辆数目</td></tr><tr><td>h</td><td>A1中剩余黑色汽车车辆数目</td></tr><tr><td>g</td><td>A1中每组黑色汽车车辆数目</td></tr></table>
+
+# 三、模型假设
+
+1. 假设题目中所给数据真实可靠。  
+2. 假设装配过程中，操作工人能够正常作业，无特殊情况发生。  
+3. 假设每名操作工人的工作量均匀分配。  
+4. 假设机器不会发生故障。  
+5. 假设所需生产材料都能及时供应。
+
+# 5.2 问题二
+
+根据问题一的分析结果，我们已经得到了9月20日的完整装配顺序。对于其他日期，我们参照同样的思路，依次确定品牌和喷涂线分配，然后统计出9月17日、18日、19日、21日、22日、23日这六天白班和夜班的A1、A2车型生产数量。
+
+通过整理数据，各日期的生产情况如下：9月17日白班和夜班均生产A1车型182辆、A2车型48辆；9月18日和19日均为A1车型178辆、A2车型52辆；9月21日为A1车型188辆、A2车型42辆；9月22日为A1车型183辆、A2车型47辆；9月23日白班A1车型183辆、A2车型47辆，夜班A1车型184辆、A2车型46辆。具体数据见各表格。
+
+在颜色安排方面，我们按照与问题一相同的颜色排序方法，对上述六天的生产车辆颜色分布进行了统计分析，并绘制了相应的条形图（见图5至图10）。从图中可以直观地看出每天各种颜色车辆的生产数量情况。
+
+基于这些统计数据，我们逐日完成了颜色排列工作。9月17日按照黑、蓝、白、黄、灰等颜色的交替规律进行排列；9月18日以白色和黑色为主，穿插少量其他颜色；9月19日则以黑色开头，配合银、黄、灰等颜色；9月21日黑色和白色占较大比重；9月22日和23日同样遵循相似的排列原则。详细的颜色顺序已在文中列出。
+
+在完成颜色排列后，我们继续按照问题一的方法处理驱动系统的排序。各日期的驱动排列结果以示意图形式呈现，其中用特定符号标注四驱车辆的位置，箭头上的数字表示两组四驱之间两驱车辆的数量。
+
+动力系统的排列同样参照问题一的思路进行。各日期均以汽油动力为主，柴油动力车辆以小组形式穿插其中。例如9月17日为184辆汽油车后接2辆柴油车，再经12辆汽油车后接2辆柴油车，最后为260辆汽油车。其他日期的动力排列也呈现类似的规律。
+
+最后是配置信息的汇总。各日期的部分装配顺序见表9至表14，表格中列出了每辆车的品牌、配置、动力、驱动、颜色和喷涂线等完整信息。完整的装配顺序数据详见支撑材料。
+
+# 5.1.3 算法总结
+
+1. 排品牌：计算白班或夜班中生产 A1、A2 汽车总数量  $w, p$  ：
+
+$$
+\begin{array}{l} w = \frac {m}{2}; \\ p = \frac {n}{2} \\ \end{array}
+$$
+
+其中  $m$  表示A1品牌生产的总数量,  $n$  表示A2品牌生产的总数量。
+
+2. 排喷涂线：一天连续的460个汽车的喷涂排列如下：
+
+$$
+\mathrm {C} 1 - \mathrm {C} 2 - \mathrm {C} 1 - \mathrm {C} 2 \dots \dots \dots \mathrm {C} 1 - \mathrm {C} 2 - \mathrm {C} 1 - \mathrm {C} 2
+$$
+
+其中 C1、C2 相间隔，奇数车在 C1 线进行喷涂、偶数车在 C2 线进行喷涂。
+
+# 3.排颜色
+
+（1）确定黑色为基准，计算方法如下：
+
+A2中需A1的黑色汽车车辆个数：
+
+$$
+z = 5 0 - \frac {y}{2}
+$$
+
+A1中剩余黑色汽车车辆个数：
+
+$$
+h = x - 2 z
+$$
+
+A1中每组黑色汽车车辆个数：
+
+$$
+g = \frac {h}{3}
+$$
+
+其中  $x$  表示A1中生产黑色汽车车辆数目， $y$  表示A2中生产黑色汽车车辆数目。
+
+(2) 对黑色进行分组: 先对 A2 中的黑色进行分组, 再和 A1 中的黑色进行组合, 以一组黑色为 50 为一组, 得到白班、夜班交替时黑色的排列, 最后将剩余的黑色进行均分, 得到 A2 中黑色组的具体分布情况。  
+（3）计算A1、A2中除黑颜色意外的装配汽车数，计算方法如下：
+
+- 白班A1中剩余车数量=白班A1生产汽车数量-白班A1中黑色汽车总数量；
+
+夜班A1中剩余车数量=夜班A1生产汽车数量-夜班A1中黑色汽车总数量
+
+- 白班A2中剩余车数量=白班A1生产汽车数量-白班A2中黑色汽车总数量；
+
+夜班A2中剩余车数量=夜班A1生产汽车数量-夜班A2中黑色汽车总数量
+
+（4）A1、A2 中除黑颜色意外的装配汽车排列方法：白班 A1 中第一个黑色组后插入大于 20 个颜色除黑以外尽量相同的汽车，且满足蓝、红、黄在 C1 线上喷涂，金在 C2 线上喷涂，在后面排列中仍满足此要求，且满足白班、夜班 A1 的总装配数量。A2 的排列与 A1 相同，最终确定装配中颜色的排列。
+
+# 4.排驱动
+
+由于四驱较少，优先排颜色较少的四驱，如不能达到题目要求，需进行微调，然后将其他颜色四驱排列，最后将两驱排入，得到驱动排列方案。
+
+# 5. 排动力
+
+由于柴油较少，优先排颜色较少的柴油，如不能达到题目要求，需进行微调，然后将其他颜色柴油排列，最后将汽油排入，得到动力排列顺序。
+
+# 6. 排配置
+
+优先排数量较少的配置，按照配置尽量连续的原则，再排入数量较多的配置，使其同种配置车尽量放在一起，最终得到配置排列顺序。
+
+按照上面的顺序即可得到总的装配顺序。总的装配顺序见附录。
+
+
+# 5.1.4 装配连续循环图
+
+为保证每天24小时不间断作业，因此令七天为一个循环周期，然后形成一个连续生产的循环图，见图4。
+
+![](images/3dd9ac7031318f05b95036eb1df45953e503a6247c5f57e40a344a299fcbff98.jpg)  
+图4 生产循环流程图
+
+
+
+# 三、模型假设
+
+1. 假设题目里给的那些数据就是完全对的，不用再去核实。  
+2. 假设工人干活时状态都很好，不会出现任何意外情况。  
+3. 假设所有工人的工作分配特别均匀，每人干的一样多，按经验就这么定了。  
+4. 假设机器永远不坏，所以不用考虑维修或停机的事儿。  
+5. 假设原材料想用多少就有多少，随时都能供应得特别及时。
+
+# 5.2 问题二
+
+9月20日装配顺序在问题一中已经得出，具体装配顺序见附录。
+
+根据问题一中第一步、第二步排品牌、排喷涂线排出品牌和喷涂线，第三步，然后根据附件中的数据计算9月17日、9月18日、9月19日、9月21日、9
+
+月22日、9月23日，白班、夜班A1、A2的具体生产车辆数目，分别见下表。
+
+表 3 9 月 17 日生产车辆数目  
+
+<table><tr><td>班次</td><td>汽车型号</td><td>生产汽车数量</td></tr><tr><td rowspan="2">白班</td><td>A1</td><td>182</td></tr><tr><td>A2</td><td>48</td></tr><tr><td rowspan="2">夜班</td><td>A1</td><td>182</td></tr><tr><td>A2</td><td>48</td></tr></table>
+
+表 4 9 月 18 日生产车辆数目  
+
+<table><tr><td>班次</td><td>汽车型号</td><td>生产汽车数量</td></tr><tr><td rowspan="2">白班</td><td>A1</td><td>178</td></tr><tr><td>A2</td><td>52</td></tr><tr><td rowspan="2">夜班</td><td>A1</td><td>178</td></tr><tr><td>A2</td><td>52</td></tr></table>
+
+表 5 9 月 19 日生产车辆数目  
+
+<table><tr><td>班次</td><td>汽车型号</td><td>生产汽车数量</td></tr><tr><td rowspan="2">白班</td><td>A1</td><td>178</td></tr><tr><td>A2</td><td>52</td></tr><tr><td rowspan="2">夜班</td><td>A1</td><td>178</td></tr><tr><td>A2</td><td>52</td></tr></table>
+
+表6 9月21日生产车辆数目  
+
+<table><tr><td>班次</td><td>汽车型号</td><td>生产汽车数量</td></tr><tr><td rowspan="2">白班</td><td>A1</td><td>188</td></tr><tr><td>A2</td><td>42</td></tr><tr><td rowspan="2">夜班</td><td>A1</td><td>188</td></tr><tr><td>A2</td><td>42</td></tr></table>
+
+表 7 9 月 22 日生产车辆数目  
+
+<table><tr><td>班次</td><td>汽车型号</td><td>生产汽车数量</td></tr><tr><td rowspan="2">白班</td><td>A1</td><td>183</td></tr><tr><td>A2</td><td>47</td></tr><tr><td rowspan="2">夜班</td><td>A1</td><td>183</td></tr><tr><td>A2</td><td>47</td></tr></table>
+
+表 8 9 月 23 日生产车辆数目  
+
+<table><tr><td>班次</td><td>汽车型号</td><td>生产汽车数量</td></tr><tr><td rowspan="2">白班</td><td>A1</td><td>183</td></tr><tr><td>A2</td><td>47</td></tr><tr><td rowspan="2">夜班</td><td>A1</td><td>184</td></tr><tr><td>A2</td><td colspan="1">46</td></tr></table>
+
+根据问题一中排颜色的方法对 9 月 17 日、9 月 18 日、9 月 19 日、9 月 21 日、9 月 22 日、9 月 23 日的颜色进行统计，得到条形图如下：
+
+![](images/8743a76c9ac64be19d0ea416827820063e2d06c656417063797c27ea461d26d1.jpg)  
+9月17日各颜色汽车生产数量图  
+图5 9月17日各颜色汽车生产数量图
+
+![](images/4b63f5e1c512a8f038c0a94b5d333e165a861fb172b6df8e1b50c0c685b56d2e.jpg)  
+9月18日各颜色汽车生产数量图  
+图6 9月18日各颜色汽车生产数量图
+
+![](images/39f2e8a1de4dc4ad3eaa08a19c58ade617c2d140a1367975b72a2261eb7a4824.jpg)  
+9月19日各颜色汽车生产数量图  
+图79月19日各颜色汽车生产数量图
+
+![](images/e65e50e76db667511921e270f04faab111d55b91e0f1f22ae932498f1d84c7a3.jpg)  
+9月21日各颜色汽车生产数量图  
+图8 9月21日各颜色汽车生产数量图
+
+![](images/784f8028fd8a4b767e1428780c4c58aa8ace3fb54bf9090c4a0fdb599e4a7580.jpg)  
+9月22日各颜色汽车生产数量图  
+图9 9月22日各颜色汽车生产数量图
+
+![](images/04cf956bca2622f9c280dc32359e3f76375f7d4ec8536c3ecc249a9eea7ec96b.jpg)  
+9月23日各颜色汽车生产数量图  
+图109月23日各颜色汽车生产数量图
+
+# 第3步：排颜色
+
+按照与问题一相同的方法排出颜色，9月17日、9月18日、9月19日、9月21日、9月22日、9月23日排列如下。
+
+# 9月17日：
+
+54 黑  $\rightarrow 1$  蓝  $\rightarrow 1$  白  $\rightarrow 1$  蓝  $\rightarrow 1$  白  $\rightarrow 1$  蓝  $\rightarrow 1$  黄  $\rightarrow 1$  灰  $\rightarrow 1$  黄  $\rightarrow 1$  灰  $\rightarrow 1$  黄  $\rightarrow 1$  灰  $\rightarrow 1$  黄  $\rightarrow 1$  灰  $\rightarrow 1$  黄  $\rightarrow 7$  灰  $\rightarrow 54$  黑  $\rightarrow 38$  白  $\rightarrow 50$  黑  $\rightarrow 1$  红  $\rightarrow 1$  棕  $\rightarrow 1$  红  $\rightarrow 1$  棕  $\rightarrow 1$  绿  $\rightarrow 1$  棕  $\rightarrow 1$  红  $\rightarrow 1$  棕  $\rightarrow 1$  绿  $\rightarrow 1$  棕  $\rightarrow 1$  红  $\rightarrow 1$  棕  $\rightarrow 1$  绿  $\rightarrow 1$  棕  $\rightarrow 1$  红  $\rightarrow 1$  棕  $\to 52$  白  $\rightarrow 53$  黑  $\rightarrow 1$  银  $\rightarrow 1$  红  $\rightarrow 1$  银  $\rightarrow 1$  红  $\rightarrow 1$  银  $\rightarrow 1$  红  $\rightarrow 4$  银  $\rightarrow 52$  白  $\rightarrow 50$  黑  $\rightarrow 1$  蓝  $\rightarrow 1$  白  $\rightarrow 1$  蓝  $\rightarrow 4$  白  $\rightarrow 1$  银  $\rightarrow 1$  金  $\rightarrow 1$  银  $\rightarrow 1$  金  $\rightarrow 2$  银
+
+# 9月18日：
+
+20白  $\rightarrow 54$  黑  $\rightarrow 1$  蓝  $\rightarrow 1$  白  $\rightarrow 1$  蓝  $\rightarrow 1$  白  $\rightarrow 1$  蓝  $\rightarrow 15$  白  $\rightarrow 55$  黑  $\rightarrow 20$  白  $\rightarrow 50$  黑  $\rightarrow 1$  银  $\rightarrow 1$  红  $\rightarrow 1$  银  $\rightarrow 1$  红  $\rightarrow 1$  银  $\rightarrow 1$  红  $\rightarrow 1$  灰  $\rightarrow 1$  蓝  $\rightarrow 2$  白  $\rightarrow 1$  金  $\rightarrow 1$  红  $\rightarrow 1$  银  $\rightarrow 1$  红  $\rightarrow 1$  银  $\rightarrow 1$  黄  $\rightarrow 1$  灰  $\rightarrow 1$  黄  $\rightarrow 1$  灰  $\rightarrow 1$  黄  $\rightarrow 1$  灰  $\rightarrow 3$  银  $\rightarrow 9$  灰  $\rightarrow 54$  黑  $\rightarrow 88$  白  $\rightarrow 50$  黑  $\rightarrow 1$  白  $\rightarrow 1$  棕  $\rightarrow 1$  白  $\rightarrow 1$  棕  $\rightarrow 1$  白  $\rightarrow 1$  棕  $\rightarrow 1$  白  $\rightarrow 1$  棕  $\rightarrow 1$  白  $\rightarrow 1$  棕  $\rightarrow 2$  白
+
+# 9月19日：
+
+59 黑  $\rightarrow 5$  银  $\rightarrow 1$  黄  $\rightarrow 1$  灰  $\rightarrow 1$  黄  $\rightarrow 1$  灰  $\rightarrow 1$  黄  $\rightarrow 1$  灰  $\rightarrow 1$  灰  $\rightarrow 1$  红  $\rightarrow 1$  灰  $\rightarrow 1$  红  $\rightarrow 1$  灰  $\rightarrow 7$  灰  $\rightarrow 59$  黑  $\rightarrow 26$  白  $\rightarrow 50$  黑  $\rightarrow 2$  白  $\rightarrow 5$  棕  $\rightarrow 1$  蓝  $\rightarrow 2$  白  $\rightarrow 1$  银  $\rightarrow 52$  白  $\rightarrow 59$  黑  $\rightarrow 1$  白  $\rightarrow 1$  蓝  $\rightarrow 1$  白  $\rightarrow 1$  蓝  $\rightarrow 1$  白  $\rightarrow 1$  蓝  $\rightarrow 52$  白  $\rightarrow 50$  黑  $\rightarrow 2$  白  $\rightarrow 1$  银  $\rightarrow 1$  红  $\rightarrow 1$  银  $\rightarrow 1$  红  $\rightarrow 1$  银  $\rightarrow 1$  红  $\rightarrow 3$  白
+
+# 9月21日：
+
+60黑  $\rightarrow 16$  白  $\rightarrow 1$  蓝  $\rightarrow 1$  白  $\rightarrow 1$  蓝  $\rightarrow 1$  黑  $\rightarrow 1$  黄  $\rightarrow 1$  灰  $\rightarrow 1$  黄  $\rightarrow 1$  灰  $\rightarrow 1$  黄  $\rightarrow 1$  灰  $\rightarrow 1$  黄  $\rightarrow 1$  灰  $\rightarrow 1$  灰  $\rightarrow 1$  灰  $\rightarrow 1$  灰  $\rightarrow 1$  灰  $\rightarrow 1$  灰  $\rightarrow 34$  白  $\rightarrow 50$  黑  $\rightarrow 22$  白  $\rightarrow 60$  黑  $\rightarrow 6$  灰  $\rightarrow 10$  银  $\rightarrow 42$  白  $\rightarrow 50$  黑  $\rightarrow 2$  白  $\rightarrow 1$  蓝  $\rightarrow 1$  白  $\rightarrow 1$  蓝  $\rightarrow 1$  白  $\rightarrow 1$  蓝  $\rightarrow 1$  白  $\rightarrow 1$  蓝  $\rightarrow 2$  白  $\rightarrow 1$  金  $\rightarrow 1$  红  $\rightarrow 1$  金  $\rightarrow 1$  红  $\rightarrow 1$  金  $\rightarrow 1$  红  $\rightarrow 1$  金  $\rightarrow 1$  红  $\rightarrow 1$  金  $\rightarrow 1$  绿  $\rightarrow 4$  银  $\rightarrow 2$  灰
+
+9月22日：
+
+54 黑  $\rightarrow 1$  红  $\rightarrow 1$  银  $\rightarrow 1$  红  $\rightarrow 1$  银  $\rightarrow 1$  黄  $\rightarrow 1$  银  $\rightarrow 1$  黄  $\rightarrow 1$  银  $\rightarrow 1$  黄  $\rightarrow 3$  银  $\rightarrow 5$  白  $\rightarrow 53$  黑  $\rightarrow 42$  白  $\rightarrow 50$  黑  $\rightarrow 1$  蓝  $\rightarrow 1$  白  $\rightarrow 1$  蓝  $\rightarrow 1$  盐  $\rightarrow 1$  白  $\rightarrow 1$  蓝  $\rightarrow 23$  白  $\rightarrow 54$  黑  $\rightarrow 12$  灰  $\rightarrow 44$  白  $\rightarrow 53$  黑  $\rightarrow 2$  棕  $\rightarrow 1$  金  $\rightarrow 1$  棕  $\rightarrow 1$  金  $\rightarrow 1$  棕  $\rightarrow 1$  棕  $\rightarrow 1$  金  $\rightarrow 1$  棕  $\rightarrow 1$  棕  $\rightarrow 1$  棕  $\rightarrow 1$  棕  $\rightarrow 1$  棕  $\rightarrow 1$  棕  $\rightarrow 1$  棕  $\rightarrow 1$  棕  $\rightarrow 1$  棕  $\rightarrow 1$  棕  $\rightarrow 1$  棕  $\rightarrow 1$  棕  $3$  灰  $\rightarrow 1$  红  $\rightarrow 1$  棕  $\rightarrow 1$  红  $\rightarrow 1$  棕  $\rightarrow 1$  红  $\rightarrow 1$  棕  $\rightarrow 1$  红  $\rightarrow 1$  棕  $\rightarrow 1$  红  $\rightarrow 1$  棕  $\rightarrow 1$  红  $\rightarrow 1$  棕  $6$  银
+
+9月23日：
+
+52 黑  $\rightarrow 1$  红  $\rightarrow 1$  银  $\rightarrow 1$  红  $\rightarrow 1$  银  $\rightarrow 1$  灰  $\rightarrow 8$  银  $\rightarrow 8$  灰  $\rightarrow 52$  黑  $\rightarrow 1$  灰  $\rightarrow 1$  黄  $\rightarrow 1$  灰  $\rightarrow 1$  黄  $\rightarrow 1$  灰  $\rightarrow 1$  黄  $\rightarrow 34$  白  $\rightarrow 53$  黑  $\rightarrow 9$  棕  $\rightarrow 21$  白  $\rightarrow 53$  黑  $\rightarrow 58$  白  $\rightarrow 53$  黑  $\rightarrow 2$  白  $\rightarrow 2$  灰  $\rightarrow 3$  银  $\rightarrow 1$  棕  $\rightarrow 1$  红  $\rightarrow 1$  棕  $\rightarrow 1$  红  $\rightarrow 1$  棕  $\rightarrow 1$  红  $\rightarrow 1$  棕  $\rightarrow 1$  红  $\rightarrow 1$  棕  $\rightarrow 1$  红  $\rightarrow 1$  棕  $\rightarrow 1$  红  $\rightarrow 1$  棕  $2$  棕  $\rightarrow 1$  棕  $\rightarrow 1$  棕  $\rightarrow 1$  棕  $\rightarrow 1$  棕  $\rightarrow 1$  棕  $\rightarrow 1$  棕  $\rightarrow 1$  棕  $\rightarrow 1$  棕  $\rightarrow 1$  棕  $\rightarrow 1$  棕  $\rightarrow 1$  棕  $\rightarrow 1\mathrm{~金}$ $2$  棕  $2$  棕  $2$  棕  $2$  棕  $2$  棕  $2$  棕  $2$  棕  $2$  棕  $2$  棕  $2$  棕  $2$  棕  $2$  棕  $2$  棕  $2$  棕  $2$  棕  $2$  棕  $2$  棕  $2$
+
+第4步：排驱动
+
+按照与问题一相同的方法排出驱动，9月17日、9月18日、9月19日、9月21日、9月22日、9月23日的驱动排列如下，其中，方框代表2个四驱，菱形代表1个四驱，箭头上的数字表示两组四驱之间间隔的两驱车辆的个数。
+
+9月17日：
+
+![](images/ae174d2de2dcf59b329fc0c6fc021c2445b9645b4ef18980413a9d5bcf20eba2.jpg)
+
+9月18日：
+
+![](images/8e277553b0f0319a84930bda37fdd063a06101c9b703af51b6dde842dbed7905.jpg)
+
+9月19日：
+
+![](images/291b61c611fe34b968c20679371f8609a7b2a9d98cb2476250076681644b7d5c.jpg)
+
+9月21日：
+
+![](images/c4d56b134393ba524b882a30ec8775d75079b5479e1d99e56c681aa2854678c1.jpg)
+
+9月22日：
+
+![](images/e0e08495b638dc08705927185587887b22a9ac940ed8eca4ae987b0ff388d729.jpg)
+
+9月23日：
+
+![](images/541aaedf044b21e9b3d01a80ea8d0abdbd3e1e29b58d8e48eb5ad79fe4f8d8a5.jpg)
+
+第5步：排动力
+
+同理，9月17日、9月18日、9月19日、9月21日、9月22日、9月23日的动力排列如下.
+
+9月17日：
+
+184 汽油  $\rightarrow 2$  柴油  $\rightarrow 12$  汽油  $\rightarrow 2$  柴油  $\rightarrow 260$  汽油
+
+9月18日：
+
+20汽油  $\rightarrow 2$  柴油  $\rightarrow 156$  汽油  $\rightarrow 2$  柴油  $\rightarrow 12$  汽油  $\rightarrow 2$  柴油  $\rightarrow 10$  汽油  $\rightarrow 2$  柴油  $\rightarrow 13$  汽油  $\rightarrow 1$  柴油  $\rightarrow 7$  汽油  $\rightarrow 2$  柴油  $\rightarrow 219$  汽油  $\rightarrow 1$  柴油  $\rightarrow 9$  汽油  $\rightarrow 2$  柴油
+
+9月19日：
+
+145 汽油  $\rightarrow 2$  柴油  $\rightarrow 10$  汽油  $\rightarrow 2$  柴油  $\rightarrow 31$  汽油  $\rightarrow 1$  柴油  $\rightarrow 11$  汽油  $\rightarrow 2$  柴油  $\rightarrow 15$  汽油  $\rightarrow 2$  柴油  $\rightarrow 7$  汽油  $\rightarrow 2$  柴油  $\rightarrow 194$  汽油  $\rightarrow 1$  柴油  $\rightarrow 24$  汽油  $\rightarrow 2$  柴油  $\rightarrow 7$  汽油  $\rightarrow 2$  柴油
+
+9月21日：
+
+188汽油  $\rightarrow 2$  柴油  $\rightarrow 270$  汽油
+
+9月22日：
+
+185 汽油  $\rightarrow 2$  柴油  $\rightarrow 10$  汽油  $\rightarrow 2$  柴油  $\rightarrow 11$  汽油  $\rightarrow 1$  柴油  $\rightarrow 16$  汽油  $\rightarrow 2$  柴油  $\rightarrow 184$  汽油  $\rightarrow 2$  柴油  $\rightarrow 26$  汽油  $\rightarrow 1$  柴油  $\rightarrow 12$  汽油  $\rightarrow 2$  柴油  $\rightarrow 4$  汽油
+
+9月23日：
+
+183 汽油  $\rightarrow 2$  柴油  $\rightarrow 12$  汽油  $\rightarrow 2$  柴油  $\rightarrow 10$  汽油  $\rightarrow 2$  柴油  $\rightarrow 10$  汽油  $\rightarrow 1$  柴油  $\rightarrow 7$  汽油  $\rightarrow 1$  柴油  $\rightarrow 184$  汽油  $\rightarrow 2$  柴油  $\rightarrow 41$  汽油  $\rightarrow 2$  柴油  $\rightarrow 1$  汽油
+
+第6步：排配置
+
+9月17日、9月18日、9月19日、9月21日、9月22日、9月23日的部分装配排列见表9-表14。
+
+表 9 9 月 17 日部分装配顺序  
+
+<table><tr><td>装配顺序</td><td>品牌</td><td>配置</td><td>动力</td><td>驱动</td><td>颜色</td><td>喷涂线</td></tr><tr><td>1</td><td>A1</td><td>B1</td><td>汽油</td><td>四驱</td><td>黑</td><td>C1</td></tr><tr><td>2</td><td>A1</td><td>B1</td><td>汽油</td><td>四驱</td><td>黑</td><td>C2</td></tr><tr><td>3</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C1</td></tr><tr><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr><tr><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr><tr><td>460</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>银</td><td>C2</td></tr></table>
+
+表 10 9 月 18 日部分装配顺序  
+
+<table><tr><td>装配顺序</td><td>品牌</td><td>配置</td><td>动力</td><td>驱动</td><td>颜色</td><td>喷涂线</td></tr><tr><td>1</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>白</td><td>C1</td></tr><tr><td>2</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>白</td><td>C2</td></tr><tr><td>3</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>白</td><td>C1</td></tr><tr><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr><tr><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr><tr><td>460</td><td>A2</td><td>B1</td><td>柴油</td><td>四驱</td><td>白</td><td>C2</td></tr></table>
+
+表 11 9 月 19 日部分装配顺序  
+
+<table><tr><td>装配顺序</td><td>品牌</td><td>配置</td><td>动力</td><td>驱动</td><td>颜色</td><td>喷涂线</td></tr><tr><td>1</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C1</td></tr><tr><td>2</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C2</td></tr><tr><td>3</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C1</td></tr><tr><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr><tr><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr><tr><td>460</td><td>A2</td><td>B1</td><td>柴油</td><td>四驱</td><td>白</td><td>C2</td></tr></table>
+
+表 12 9 月 21 日部分装配顺序  
+
+<table><tr><td>装配顺序</td><td>品牌</td><td>配置</td><td>动力</td><td>驱动</td><td>颜色</td><td>喷涂线</td></tr><tr><td>1</td><td>A1</td><td>B5</td><td>汽油</td><td>四驱</td><td>黑</td><td>C1</td></tr><tr><td>2</td><td>A1</td><td>B5</td><td>汽油</td><td>四驱</td><td>黑</td><td>C2</td></tr><tr><td>3</td><td>A1</td><td>B3</td><td>汽油</td><td>两驱</td><td>黑</td><td>C1</td></tr><tr><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr><tr><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr><tr><td>460</td><td>A2</td><td>B1</td><td>汽油</td><td>两驱</td><td>灰</td><td>C2</td></tr></table>
+
+表 13 9 月 22 日部分装配顺序  
+
+<table><tr><td>装配顺序</td><td>品牌</td><td>配置</td><td>动力</td><td>驱动</td><td>颜色</td><td>喷涂线</td></tr><tr><td>1</td><td>A1</td><td>B1</td><td>汽油</td><td>四驱</td><td>黑</td><td>C1</td></tr><tr><td>2</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C2</td></tr><tr><td>3</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C1</td></tr><tr><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr><tr><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr><tr><td>460</td><td>A2</td><td>B4</td><td>汽油</td><td>两驱</td><td>银</td><td>C2</td></tr></table>
+
+表 14 9 月 23 日部分装配顺序  
+
+<table><tr><td>装配顺序</td><td>品牌</td><td>配置</td><td>动力</td><td>驱动</td><td>颜色</td><td>喷涂线</td></tr><tr><td>1</td><td>A1</td><td>B1</td><td>汽油</td><td>四驱</td><td>黑</td><td>C1</td></tr><tr><td>2</td><td>A1</td><td>B1</td><td>汽油</td><td>四驱</td><td>黑</td><td>C2</td></tr><tr><td>3</td><td>A1</td><td>B1</td><td>汽油</td><td>两驱</td><td>黑</td><td>C1</td></tr><tr><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr><tr><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr><tr><td>460</td><td>A2</td><td>B6</td><td>汽油</td><td>两驱</td><td>棕</td><td>C2</td></tr></table>
+
+最终得到9月17日9月23日每天的装配顺序，具体见支撑材料。
+
+
+
+最终得到9月17日9月23日每天的装配顺序，具体见支撑材料。
+
+
+
+# 六、评价及推广
+
+# 6.1算法的优点：
+
+(1)算法思想简单易懂，运算效率较高，数据易于整理且普及性广。  
+(2)采用从局部到整体到整体的思想，层次递进，条理分明，使得方案更加合理。  
+(3) 模型求解过程中，对模型进行逐步调整，增加的结果的准确性。
+
+# 6.2 模型的缺点：
+
+(1) 该模型只能对现有数据进行处理。  
+(2) 该模型有一定的局限性。
+
+# 七、参考文献
+
+[1]肖华勇.实用数学建模与软件应用[M].西安：西北工业大学出版社，2010.  
+[2] 袁新生. LINGO 和 EXCEL 在数学建模中的应用 [M]. 北京：科学出版社，2007.
