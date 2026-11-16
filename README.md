@@ -47,6 +47,10 @@
 
 **OPT-MCM**, a benchmark for evaluating end-to-end optimization agents through *near real-world optimization tasks*. Built from mathematical modeling problems spanning diverse real-world decision-making scenarios, **OPT-MCM** characterizes practical optimization projects by incomplete problem specifications, multiple valid solution paradigms, non-verifiable optimal solutions, and deliverable-oriented workflows. Instead of relying on reference solutions, we adopt an rubric evaluation protocol that inherits the assessment philosophy of mathematical modeling experts while refining it into problem-specific, fine-grained, and evidence-grounded criteria suitable for automated evaluation. To construct reliable rubrics, we further propose a collaborative framework that jointly explores diverse solution strategies and iteratively refines evaluation criteria through solution--rubric co-evolution.
 
+- OPT-MCM Question Dataset: A problem dataset used to evaluate Agents, [https://github.com/ZhaoKe1024/OPT-MCM/tree/main/dataset](https://github.com/ZhaoKe1024/OPT-MCM/tree/main/dataset)
+
+- OPT-MCM RubricBench: The evaluation dataset used to evaluate Rubrics, [https://huggingface.co/datasets/CullenZhao/OPT-MCM-RubricBench](https://huggingface.co/datasets/CullenZhao/OPT-MCM-RubricBench)
+
 
 # 🚀 Benchmark Overview
 
