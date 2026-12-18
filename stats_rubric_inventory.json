@@ -1,0 +1,4817 @@
+[
+ {
+  "run": "runs-国赛",
+  "problem": "高教社杯2014C",
+  "branches": 5,
+  "branch_names": [
+   "output_direction_01_leslie_population_matrix",
+   "output_direction_02_compartmental_ode_control",
+   "output_direction_03_stochastic_discrete_event_simulation",
+   "output_direction_04_multi_period_linear_programming",
+   "output_direction_05_bioeconomic_production_function"
+  ],
+  "refined_rubrics": 5,
+  "refined_criteria": 41,
+  "refined_rounds": [
+   [
+    "output_direction_01_leslie_population_matrix",
+    3,
+    8
+   ],
+   [
+    "output_direction_02_compartmental_ode_control",
+    3,
+    9
+   ],
+   [
+    "output_direction_03_stochastic_discrete_event_simulation",
+    1,
+    8
+   ],
+   [
+    "output_direction_04_multi_period_linear_programming",
+    3,
+    8
+   ],
+   [
+    "output_direction_05_bioeconomic_production_function",
+    3,
+    8
+   ]
+  ],
+  "branches_without_rubric": [],
+  "has_aggregated": true,
+  "aggregated_criteria": 12,
+  "families": 6,
+  "families_sum": 5,
+  "families_or_group": 1,
+  "family_titles": [
+   [
+    "F1",
+    "sum",
+    "Model Formulation and Justification"
+   ],
+   [
+    "F2",
+    "sum",
+    "Breakeven Analysis (Q1)"
+   ],
+   [
+    "F3",
+    "sum",
+    "Steady State Saturation (Q2)"
+   ],
+   [
+    "F4",
+    "sum",
+    "Dynamic Optimization Model (Q3)"
+   ],
+   [
+    "F5",
+    "or_group",
+    "Verification of Solution Quality"
+   ],
+   [
+    "F6",
+    "sum",
+    "Assumptions, Constraints, and Data Transparency"
+   ]
+  ],
+  "direction_rubrics": 5,
+  "dimension_instances": 20,
+  "dimension_slots": 4,
+  "dimensions": 4,
+  "per_direction": [
+   [
+    "direction_01_leslie_population_matrix.json",
+    4,
+    [
+     "d01_model_setup",
+     "d02_solution_correctness",
+     "d03_validation",
+     "d04_output_compliance"
+    ],
+    4
+   ],
+   [
+    "direction_02_compartmental_ode_control.json",
+    4,
+    [
+     "d01_ode_setup",
+     "d02_solution_correctness",
+     "d03_validation",
+     "d04_output_compliance"
+    ],
+    4
+   ],
+   [
+    "direction_03_stochastic_discrete_event_simulation.json",
+    4,
+    [
+     "d01_sim_setup",
+     "d02_solution_correctness",
+     "d03_validation",
+     "d04_output_compliance"
+    ],
+    4
+   ],
+   [
+    "direction_04_multi_period_linear_programming.json",
+    4,
+    [
+     "d01_lp_setup",
+     "d02_solution_correctness",
+     "d03_validation",
+     "d04_output_compliance"
+    ],
+    4
+   ],
+   [
+    "direction_05_bioeconomic_production_function.json",
+    4,
+    [
+     "d01_econ_setup",
+     "d02_solution_correctness",
+     "d03_validation",
+     "d04_output_compliance"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "run": "runs-国赛",
+  "problem": "高教社杯2015D",
+  "branches": 5,
+  "branch_names": [
+   "output_direction_01_exact_milp",
+   "output_direction_02_pareto_frontier",
+   "output_direction_03_proportional_robust",
+   "output_direction_04_tax_aware_heuristic",
+   "output_direction_05_two_stage_decomposition"
+  ],
+  "refined_rubrics": 5,
+  "refined_criteria": 37,
+  "refined_rounds": [
+   [
+    "output_direction_01_exact_milp",
+    3,
+    7
+   ],
+   [
+    "output_direction_02_pareto_frontier",
+    3,
+    7
+   ],
+   [
+    "output_direction_03_proportional_robust",
+    3,
+    7
+   ],
+   [
+    "output_direction_04_tax_aware_heuristic",
+    3,
+    8
+   ],
+   [
+    "output_direction_05_two_stage_decomposition",
+    3,
+    8
+   ]
+  ],
+  "branches_without_rubric": [],
+  "has_aggregated": true,
+  "aggregated_criteria": 11,
+  "families": 7,
+  "families_sum": 6,
+  "families_or_group": 1,
+  "family_titles": [
+   [
+    "F1",
+    "sum",
+    "Accounting Model Correctness"
+   ],
+   [
+    "F2",
+    "sum",
+    "Feasibility and Constraint Compliance"
+   ],
+   [
+    "F3",
+    "sum",
+    "Model Formulation"
+   ],
+   [
+    "F4",
+    "sum",
+    "Parameter Explicitness and Justification"
+   ],
+   [
+    "F5",
+    "sum",
+    "Verification and Internal Consistency"
+   ],
+   [
+    "F6",
+    "sum",
+    "Methodological Justification and Limitations"
+   ],
+   [
+    "F7",
+    "or_group",
+    "Solution Quality Validation"
+   ]
+  ],
+  "direction_rubrics": 5,
+  "dimension_instances": 15,
+  "dimension_slots": 3,
+  "dimensions": 3,
+  "per_direction": [
+   [
+    "direction_01_exact_milp.json",
+    3,
+    [
+     "d01_q1_accounting",
+     "d01_milp_model",
+     "d01_evidence_completeness"
+    ],
+    3
+   ],
+   [
+    "direction_02_pareto_frontier.json",
+    3,
+    [
+     "d02_q1_accounting",
+     "d02_pareto_method",
+     "d02_argumentation"
+    ],
+    3
+   ],
+   [
+    "direction_03_proportional_robust.json",
+    3,
+    [
+     "d03_q1_accounting",
+     "d03_proportional_design",
+     "d03_sensitivity"
+    ],
+    3
+   ],
+   [
+    "direction_04_tax_aware_heuristic.json",
+    3,
+    [
+     "d04_q1_accounting",
+     "d04_heuristic_design",
+     "d04_result_quality"
+    ],
+    3
+   ],
+   [
+    "direction_05_two_stage_decomposition.json",
+    3,
+    [
+     "d05_q1_accounting",
+     "d05_two_stage_method",
+     "d05_analysis_quality"
+    ],
+    3
+   ]
+  ]
+ },
+ {
+  "run": "runs-国赛",
+  "problem": "高教社杯2017B",
+  "branches": 5,
+  "branch_names": [
+   "output_direction_01_spatial_accessibility",
+   "output_direction_02_discrete_choice",
+   "output_direction_03_ml_predictive",
+   "output_direction_04_supply_demand_equilibrium",
+   "output_direction_05_spatial_clustering_regional"
+  ],
+  "refined_rubrics": 5,
+  "refined_criteria": 38,
+  "refined_rounds": [
+   [
+    "output_direction_01_spatial_accessibility",
+    3,
+    7
+   ],
+   [
+    "output_direction_02_discrete_choice",
+    3,
+    8
+   ],
+   [
+    "output_direction_03_ml_predictive",
+    3,
+    8
+   ],
+   [
+    "output_direction_04_supply_demand_equilibrium",
+    3,
+    7
+   ],
+   [
+    "output_direction_05_spatial_clustering_regional",
+    3,
+    8
+   ]
+  ],
+  "branches_without_rubric": [],
+  "has_aggregated": true,
+  "aggregated_criteria": 25,
+  "families": 1,
+  "families_sum": 0,
+  "families_or_group": 1,
+  "family_titles": [
+   [
+    "F_solution_approach",
+    "or_group",
+    "Solution Approach"
+   ]
+  ],
+  "direction_rubrics": 5,
+  "dimension_instances": 15,
+  "dimension_slots": 3,
+  "dimensions": 3,
+  "per_direction": [
+   [
+    "direction_01_spatial_accessibility.json",
+    3,
+    [
+     "d01_q1_spatial_analysis",
+     "d02_q2_accessibility_pricing",
+     "d03_q3q4_bundling_new_project"
+    ],
+    3
+   ],
+   [
+    "direction_02_discrete_choice.json",
+    3,
+    [
+     "d01_q1_choice_analysis",
+     "d02_q2_choice_pricing",
+     "d03_q3q4_bundling_new_project"
+    ],
+    3
+   ],
+   [
+    "direction_03_ml_predictive.json",
+    3,
+    [
+     "d01_q1_ml_analysis",
+     "d02_q2_ml_pricing",
+     "d03_q3q4_bundling_new_project"
+    ],
+    3
+   ],
+   [
+    "direction_04_supply_demand_equilibrium.json",
+    3,
+    [
+     "d01_q1_equilibrium_analysis",
+     "d02_q2_equilibrium_pricing",
+     "d03_q3q4_bundling_new_project"
+    ],
+    3
+   ],
+   [
+    "direction_05_spatial_clustering_regional.json",
+    3,
+    [
+     "d01_q1_clustering_analysis",
+     "d02_q2_clustering_pricing",
+     "d03_q3q4_bundling_new_project"
+    ],
+    3
+   ]
+  ]
+ },
+ {
+  "run": "runs-国赛",
+  "problem": "高教社杯2017D",
+  "branches": 6,
+  "branch_names": [
+   "output_direction_01_vrp_with_rolling_time_windows",
+   "output_direction_02_periodic_timetable_first",
+   "output_direction_03_frequency_based_decomposition",
+   "output_direction_04_spatial_territory_partition",
+   "output_direction_05_event_driven_continuous_scheduling",
+   "output_direction_06_math_programming_with_decomposition"
+  ],
+  "refined_rubrics": 6,
+  "refined_criteria": 45,
+  "refined_rounds": [
+   [
+    "output_direction_01_vrp_with_rolling_time_windows",
+    3,
+    7
+   ],
+   [
+    "output_direction_02_periodic_timetable_first",
+    3,
+    7
+   ],
+   [
+    "output_direction_03_frequency_based_decomposition",
+    3,
+    8
+   ],
+   [
+    "output_direction_04_spatial_territory_partition",
+    3,
+    8
+   ],
+   [
+    "output_direction_05_event_driven_continuous_scheduling",
+    3,
+    8
+   ],
+   [
+    "output_direction_06_math_programming_with_decomposition",
+    3,
+    7
+   ]
+  ],
+  "branches_without_rubric": [],
+  "has_aggregated": true,
+  "aggregated_criteria": 9,
+  "families": 7,
+  "families_sum": 6,
+  "families_or_group": 1,
+  "family_titles": [
+   [
+    "F1",
+    "sum",
+    "Cycle Constraint Satisfaction"
+   ],
+   [
+    "F2",
+    "sum",
+    "Output Completeness and Traceability"
+   ],
+   [
+    "F3",
+    "sum",
+    "Per-Worker Workload Feasibility"
+   ],
+   [
+    "F4",
+    "sum",
+    "Break and Meal Constraint Handling (Problem 2)"
+   ],
+   [
+    "F5",
+    "sum",
+    "Staggered Schedule and Comparison (Problem 3)"
+   ],
+   [
+    "F6",
+    "sum",
+    "Workload Balance"
+   ],
+   [
+    "F7",
+    "or_group",
+    "Manpower Minimality Justification"
+   ]
+  ],
+  "direction_rubrics": 6,
+  "dimension_instances": 24,
+  "dimension_slots": 4,
+  "dimensions": 4,
+  "per_direction": [
+   [
+    "direction_01_vrp_with_rolling_time_windows.json",
+    4,
+    [
+     "d1_correctness",
+     "d2_completeness",
+     "d3_optimization",
+     "d4_direction_fidelity"
+    ],
+    4
+   ],
+   [
+    "direction_02_periodic_timetable_first.json",
+    4,
+    [
+     "d1_correctness",
+     "d2_completeness",
+     "d3_optimization",
+     "d4_direction_fidelity"
+    ],
+    4
+   ],
+   [
+    "direction_03_frequency_based_decomposition.json",
+    4,
+    [
+     "d1_correctness",
+     "d2_completeness",
+     "d3_optimization",
+     "d4_direction_fidelity"
+    ],
+    4
+   ],
+   [
+    "direction_04_spatial_territory_partition.json",
+    4,
+    [
+     "d1_correctness",
+     "d2_completeness",
+     "d3_optimization",
+     "d4_direction_fidelity"
+    ],
+    4
+   ],
+   [
+    "direction_05_event_driven_continuous_scheduling.json",
+    4,
+    [
+     "d1_correctness",
+     "d2_completeness",
+     "d3_optimization",
+     "d4_direction_fidelity"
+    ],
+    4
+   ],
+   [
+    "direction_06_math_programming_with_decomposition.json",
+    4,
+    [
+     "d1_correctness",
+     "d2_completeness",
+     "d3_solvability",
+     "d4_direction_fidelity"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "run": "runs-国赛",
+  "problem": "高教社杯2018B",
+  "branches": 5,
+  "branch_names": [
+   "output_direction_01_heuristic_rules_des",
+   "output_direction_02_mip_optimization",
+   "output_direction_03_mdp_dynamic_programming",
+   "output_direction_04_metaheuristic_search",
+   "output_direction_05_queueing_analytical_bounds"
+  ],
+  "refined_rubrics": 5,
+  "refined_criteria": 38,
+  "refined_rounds": [
+   [
+    "output_direction_01_heuristic_rules_des",
+    3,
+    8
+   ],
+   [
+    "output_direction_02_mip_optimization",
+    3,
+    8
+   ],
+   [
+    "output_direction_03_mdp_dynamic_programming",
+    3,
+    8
+   ],
+   [
+    "output_direction_04_metaheuristic_search",
+    2,
+    8
+   ],
+   [
+    "output_direction_05_queueing_analytical_bounds",
+    3,
+    6
+   ]
+  ],
+  "branches_without_rubric": [],
+  "has_aggregated": true,
+  "aggregated_criteria": 20,
+  "families": 4,
+  "families_sum": 3,
+  "families_or_group": 1,
+  "family_titles": [
+   [
+    "F1",
+    "sum",
+    "System Representation and Modeling"
+   ],
+   [
+    "F2",
+    "sum",
+    "Solution Method Specification"
+   ],
+   [
+    "F3",
+    "or_group",
+    "Solution Quality Justification"
+   ],
+   [
+    "F4",
+    "sum",
+    "Reporting and Clarity"
+   ]
+  ],
+  "direction_rubrics": 5,
+  "dimension_instances": 15,
+  "dimension_slots": 3,
+  "dimensions": 3,
+  "per_direction": [
+   [
+    "direction_01_heuristic_rules_des.json",
+    3,
+    [
+     "d1",
+     "d2",
+     "d3"
+    ],
+    3
+   ],
+   [
+    "direction_02_mip_optimization.json",
+    3,
+    [
+     "d1",
+     "d2",
+     "d3"
+    ],
+    3
+   ],
+   [
+    "direction_03_mdp_dynamic_programming.json",
+    3,
+    [
+     "d1",
+     "d2",
+     "d3"
+    ],
+    3
+   ],
+   [
+    "direction_04_metaheuristic_search.json",
+    3,
+    [
+     "d1",
+     "d2",
+     "d3"
+    ],
+    3
+   ],
+   [
+    "direction_05_queueing_analytical_bounds.json",
+    3,
+    [
+     "d1",
+     "d2",
+     "d3"
+    ],
+    3
+   ]
+  ]
+ },
+ {
+  "run": "runs-国赛",
+  "problem": "高教社杯2018D",
+  "branches": 5,
+  "branch_names": [
+   "output_direction_01_mip_hierarchical",
+   "output_direction_02_cp_global_constraints",
+   "output_direction_03_two_stage_decomposition",
+   "output_direction_04_simulated_annealing_permutation",
+   "output_direction_05_greedy_cp_lookahead"
+  ],
+  "refined_rubrics": 5,
+  "refined_criteria": 37,
+  "refined_rounds": [
+   [
+    "output_direction_01_mip_hierarchical",
+    3,
+    6
+   ],
+   [
+    "output_direction_02_cp_global_constraints",
+    3,
+    7
+   ],
+   [
+    "output_direction_03_two_stage_decomposition",
+    3,
+    8
+   ],
+   [
+    "output_direction_04_simulated_annealing_permutation",
+    3,
+    8
+   ],
+   [
+    "output_direction_05_greedy_cp_lookahead",
+    3,
+    8
+   ]
+  ],
+  "branches_without_rubric": [],
+  "has_aggregated": true,
+  "aggregated_criteria": 15,
+  "families": 7,
+  "families_sum": 6,
+  "families_or_group": 1,
+  "family_titles": [
+   [
+    "F1",
+    "sum",
+    "Correct Encoding of Hard Constraints"
+   ],
+   [
+    "F2",
+    "sum",
+    "Final Output Feasibility"
+   ],
+   [
+    "F3",
+    "sum",
+    "Comprehensive Verification"
+   ],
+   [
+    "F4",
+    "sum",
+    "Reproducibility"
+   ],
+   [
+    "F5",
+    "sum",
+    "Output Format Compliance"
+   ],
+   [
+    "F6",
+    "sum",
+    "Terminology and Assumption Clarity"
+   ],
+   [
+    "F7",
+    "or_group",
+    "Method-Specific Correctness and Evidence"
+   ]
+  ],
+  "direction_rubrics": 5,
+  "dimension_instances": 15,
+  "dimension_slots": 3,
+  "dimensions": 3,
+  "per_direction": [
+   [
+    "direction_01_mip_hierarchical.json",
+    3,
+    [
+     "d1_model",
+     "d2_feasibility",
+     "d3_output"
+    ],
+    3
+   ],
+   [
+    "direction_02_cp_global_constraints.json",
+    3,
+    [
+     "d1_model",
+     "d2_feasibility",
+     "d3_output"
+    ],
+    3
+   ],
+   [
+    "direction_03_two_stage_decomposition.json",
+    3,
+    [
+     "d1_decomp",
+     "d2_feasibility",
+     "d3_output"
+    ],
+    3
+   ],
+   [
+    "direction_04_simulated_annealing_permutation.json",
+    3,
+    [
+     "d1_algo",
+     "d2_quality",
+     "d3_output"
+    ],
+    3
+   ],
+   [
+    "direction_05_greedy_cp_lookahead.json",
+    3,
+    [
+     "d1_logic",
+     "d2_feasibility",
+     "d3_output"
+    ],
+    3
+   ]
+  ]
+ },
+ {
+  "run": "runs-国赛",
+  "problem": "高教社杯2019C",
+  "branches": 5,
+  "branch_names": [
+   "output_direction_01_queueing_mdp",
+   "output_direction_02_discrete_event_simulation",
+   "output_direction_03_game_equilibrium",
+   "output_direction_04_math_programming_optimization",
+   "output_direction_05_data_statistical_empirical"
+  ],
+  "refined_rubrics": 5,
+  "refined_criteria": 42,
+  "refined_rounds": [
+   [
+    "output_direction_01_queueing_mdp",
+    3,
+    10
+   ],
+   [
+    "output_direction_02_discrete_event_simulation",
+    3,
+    8
+   ],
+   [
+    "output_direction_03_game_equilibrium",
+    3,
+    7
+   ],
+   [
+    "output_direction_04_math_programming_optimization",
+    3,
+    8
+   ],
+   [
+    "output_direction_05_data_statistical_empirical",
+    3,
+    9
+   ]
+  ],
+  "branches_without_rubric": [],
+  "has_aggregated": true,
+  "aggregated_criteria": 10,
+  "families": 6,
+  "families_sum": 5,
+  "families_or_group": 1,
+  "family_titles": [
+   [
+    "F1",
+    "sum",
+    "P1 Queue and Decision Model"
+   ],
+   [
+    "F2",
+    "sum",
+    "P2 Empirical Data"
+   ],
+   [
+    "F3",
+    "sum",
+    "P3 Boarding Optimization"
+   ],
+   [
+    "F4",
+    "sum",
+    "P4 Priority Mechanism"
+   ],
+   [
+    "F5",
+    "or_group",
+    "Solution Robustness"
+   ],
+   [
+    "F6",
+    "sum",
+    "Computational Verification"
+   ]
+  ],
+  "direction_rubrics": 5,
+  "dimension_instances": 20,
+  "dimension_slots": 4,
+  "dimensions": 4,
+  "per_direction": [
+   [
+    "direction_01_queueing_mdp.json",
+    4,
+    [
+     "d01_queueing_model",
+     "d02_driver_decision",
+     "d03_subproblem_coverage",
+     "d04_validation"
+    ],
+    4
+   ],
+   [
+    "direction_02_discrete_event_simulation.json",
+    4,
+    [
+     "d01_simulation_design",
+     "d02_parameter_specification",
+     "d03_coverage",
+     "d04_statistical_rigor"
+    ],
+    4
+   ],
+   [
+    "direction_03_game_equilibrium.json",
+    4,
+    [
+     "d01_game_formulation",
+     "d02_equilibrium_analysis",
+     "d03_comparison",
+     "d04_evidence"
+    ],
+    4
+   ],
+   [
+    "direction_04_math_programming_optimization.json",
+    4,
+    [
+     "d01_optimization_p3",
+     "d02_mechanism_p4",
+     "d03_complexity",
+     "d04_sensitivity"
+    ],
+    4
+   ],
+   [
+    "direction_05_data_statistical_empirical.json",
+    4,
+    [
+     "d01_data_acquisition",
+     "d02_demand_prediction",
+     "d03_decision_linkage",
+     "d04_empirical_validation"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "run": "runs-国赛",
+  "problem": "高教社杯2020B",
+  "branches": 5,
+  "branch_names": [
+   "output_direction_01_dp_unified",
+   "output_direction_02_milp_declarative",
+   "output_direction_03_robust_safe",
+   "output_direction_04_game_theoretic",
+   "output_direction_05_simulation_heuristic"
+  ],
+  "refined_rubrics": 5,
+  "refined_criteria": 38,
+  "refined_rounds": [
+   [
+    "output_direction_01_dp_unified",
+    3,
+    6
+   ],
+   [
+    "output_direction_02_milp_declarative",
+    3,
+    7
+   ],
+   [
+    "output_direction_03_robust_safe",
+    3,
+    8
+   ],
+   [
+    "output_direction_04_game_theoretic",
+    3,
+    9
+   ],
+   [
+    "output_direction_05_simulation_heuristic",
+    3,
+    8
+   ]
+  ],
+  "branches_without_rubric": [],
+  "has_aggregated": true,
+  "aggregated_criteria": 17,
+  "families": 7,
+  "families_sum": 5,
+  "families_or_group": 2,
+  "family_titles": [
+   [
+    "F1",
+    "sum",
+    "Game Modeling Correctness"
+   ],
+   [
+    "F2",
+    "sum",
+    "Solution Verification"
+   ],
+   [
+    "F3",
+    "sum",
+    "Problem 1 Strategy Derivation"
+   ],
+   [
+    "F4",
+    "sum",
+    "Multiplayer Coordination Reasoning"
+   ],
+   [
+    "F5",
+    "sum",
+    "Game Theory Requirements"
+   ],
+   [
+    "F6",
+    "or_group",
+    "Uncertainty Handling"
+   ],
+   [
+    "F7",
+    "or_group",
+    "Optimality Evidence"
+   ]
+  ],
+  "direction_rubrics": 5,
+  "dimension_instances": 15,
+  "dimension_slots": 3,
+  "dimensions": 3,
+  "per_direction": [
+   [
+    "direction_01_dp_unified.json",
+    3,
+    [
+     "dp_correctness",
+     "result_completeness",
+     "dp_scalability_validation"
+    ],
+    3
+   ],
+   [
+    "direction_02_milp_declarative.json",
+    3,
+    [
+     "milp_encoding",
+     "milp_solvability",
+     "milp_results_validation"
+    ],
+    3
+   ],
+   [
+    "direction_03_robust_safe.json",
+    3,
+    [
+     "robust_uncertainty",
+     "robust_strategy",
+     "robust_comparison"
+    ],
+    3
+   ],
+   [
+    "direction_04_game_theoretic.json",
+    3,
+    [
+     "game_dual_track",
+     "game_equilibrium_quality",
+     "game_poa"
+    ],
+    3
+   ],
+   [
+    "direction_05_simulation_heuristic.json",
+    3,
+    [
+     "sim_correctness",
+     "sim_search_quality",
+     "sim_validation"
+    ],
+    3
+   ]
+  ]
+ },
+ {
+  "run": "runs-国赛",
+  "problem": "高教社杯2020C",
+  "branches": 6,
+  "branch_names": [
+   "output_direction_01_statistical_credit_scoring_lp",
+   "output_direction_02_supply_chain_network_risk",
+   "output_direction_03_timeseries_business_health_survival",
+   "output_direction_04_mcdm_entropy_topsis_allocation",
+   "output_direction_05_ml_ensemble_multiobj_optimization",
+   "output_direction_06_bayesian_hierarchical_decision_theory"
+  ],
+  "refined_rubrics": 5,
+  "refined_criteria": 46,
+  "refined_rounds": [
+   [
+    "output_direction_01_statistical_credit_scoring_lp",
+    3,
+    7
+   ],
+   [
+    "output_direction_02_supply_chain_network_risk",
+    2,
+    10
+   ],
+   [
+    "output_direction_03_timeseries_business_health_survival",
+    3,
+    10
+   ],
+   [
+    "output_direction_05_ml_ensemble_multiobj_optimization",
+    3,
+    10
+   ],
+   [
+    "output_direction_06_bayesian_hierarchical_decision_theory",
+    3,
+    9
+   ]
+  ],
+  "branches_without_rubric": [
+   "output_direction_04_mcdm_entropy_topsis_allocation"
+  ],
+  "has_aggregated": true,
+  "aggregated_criteria": 33,
+  "families": 1,
+  "families_sum": 0,
+  "families_or_group": 1,
+  "family_titles": [
+   [
+    "F1",
+    "or_group",
+    "Alternative direction-specific solution routes for the same scoring target"
+   ]
+  ],
+  "direction_rubrics": 6,
+  "dimension_instances": 18,
+  "dimension_slots": 3,
+  "dimensions": 3,
+  "per_direction": [
+   [
+    "direction_01_statistical_credit_scoring_lp.json",
+    3,
+    [
+     "d01_subproblem_coverage",
+     "d02_method_fidelity",
+     "d03_feasibility"
+    ],
+    3
+   ],
+   [
+    "direction_02_supply_chain_network_risk.json",
+    3,
+    [
+     "d01_subproblem_coverage",
+     "d02_method_fidelity",
+     "d03_feasibility"
+    ],
+    3
+   ],
+   [
+    "direction_03_timeseries_business_health_survival.json",
+    3,
+    [
+     "d01_subproblem_coverage",
+     "d02_method_fidelity",
+     "d03_feasibility"
+    ],
+    3
+   ],
+   [
+    "direction_04_mcdm_entropy_topsis_allocation.json",
+    3,
+    [
+     "d01_subproblem_coverage",
+     "d02_method_fidelity",
+     "d03_feasibility"
+    ],
+    3
+   ],
+   [
+    "direction_05_ml_ensemble_multiobj_optimization.json",
+    3,
+    [
+     "d01_subproblem_coverage",
+     "d02_method_fidelity",
+     "d03_feasibility"
+    ],
+    3
+   ],
+   [
+    "direction_06_bayesian_hierarchical_decision_theory.json",
+    3,
+    [
+     "d01_subproblem_coverage",
+     "d02_method_fidelity",
+     "d03_feasibility"
+    ],
+    3
+   ]
+  ]
+ },
+ {
+  "run": "runs-国赛",
+  "problem": "高教社杯2020E",
+  "branches": 5,
+  "branch_names": [
+   "output_direction_01_statistical_time_series_profiling",
+   "output_direction_02_mass_balance_data_reconciliation",
+   "output_direction_03_signal_anomaly_leak_detection",
+   "output_direction_04_graph_based_flow_allocation",
+   "output_direction_05_operations_research_maintenance"
+  ],
+  "refined_rubrics": 4,
+  "refined_criteria": 33,
+  "refined_rounds": [
+   [
+    "output_direction_01_statistical_time_series_profiling",
+    3,
+    9
+   ],
+   [
+    "output_direction_02_mass_balance_data_reconciliation",
+    3,
+    9
+   ],
+   [
+    "output_direction_04_graph_based_flow_allocation",
+    3,
+    7
+   ],
+   [
+    "output_direction_05_operations_research_maintenance",
+    3,
+    8
+   ]
+  ],
+  "branches_without_rubric": [
+   "output_direction_03_signal_anomaly_leak_detection"
+  ],
+  "has_aggregated": true,
+  "aggregated_criteria": 19,
+  "families": 3,
+  "families_sum": 1,
+  "families_or_group": 2,
+  "family_titles": [
+   [
+    "F1",
+    "sum",
+    "Time series profiling and user categorization"
+   ],
+   [
+    "F2",
+    "or_group",
+    "Water balance and leak analysis"
+   ],
+   [
+    "F3",
+    "or_group",
+    "Maintenance optimization"
+   ]
+  ],
+  "direction_rubrics": 5,
+  "dimension_instances": 15,
+  "dimension_slots": 3,
+  "dimensions": 3,
+  "per_direction": [
+   [
+    "direction_01_statistical_time_series_profiling.json",
+    3,
+    [
+     "d01_method_fidelity",
+     "d02_output_completeness",
+     "d03_risk_addressing"
+    ],
+    3
+   ],
+   [
+    "direction_02_mass_balance_data_reconciliation.json",
+    3,
+    [
+     "d02_method_fidelity",
+     "d02_output_completeness",
+     "d03_risk_addressing"
+    ],
+    3
+   ],
+   [
+    "direction_03_signal_anomaly_leak_detection.json",
+    3,
+    [
+     "d03_method_fidelity",
+     "d03_output_completeness",
+     "d03_risk_addressing"
+    ],
+    3
+   ],
+   [
+    "direction_04_graph_based_flow_allocation.json",
+    3,
+    [
+     "d04_method_fidelity",
+     "d04_output_completeness",
+     "d04_risk_addressing"
+    ],
+    3
+   ],
+   [
+    "direction_05_operations_research_maintenance.json",
+    3,
+    [
+     "d05_method_fidelity",
+     "d05_output_completeness",
+     "d05_risk_addressing"
+    ],
+    3
+   ]
+  ]
+ },
+ {
+  "run": "runs-国赛",
+  "problem": "高教社杯2021B",
+  "branches": 5,
+  "branch_names": [
+   "output_direction_01_polynomial_rsm",
+   "output_direction_02_gaussian_process_bayesian",
+   "output_direction_03_chemical_kinetics",
+   "output_direction_04_mcdm_grey_topsis",
+   "output_direction_05_nn_ga_hybrid"
+  ],
+  "refined_rubrics": 2,
+  "refined_criteria": 18,
+  "refined_rounds": [
+   [
+    "output_direction_02_gaussian_process_bayesian",
+    3,
+    9
+   ],
+   [
+    "output_direction_05_nn_ga_hybrid",
+    3,
+    9
+   ]
+  ],
+  "branches_without_rubric": [
+   "output_direction_01_polynomial_rsm",
+   "output_direction_03_chemical_kinetics",
+   "output_direction_04_mcdm_grey_topsis"
+  ],
+  "has_aggregated": true,
+  "aggregated_criteria": 13,
+  "families": 9,
+  "families_sum": 8,
+  "families_or_group": 1,
+  "family_titles": [
+   [
+    "F1",
+    "sum",
+    "Data Integrity and Preprocessing"
+   ],
+   [
+    "F2",
+    "sum",
+    "Per-Catalyst Analysis and Attachment 2 Interpretation"
+   ],
+   [
+    "F3",
+    "sum",
+    "Model Construction and Assumptions"
+   ],
+   [
+    "F4",
+    "sum",
+    "Global Model Validation"
+   ],
+   [
+    "F5",
+    "sum",
+    "Factor Importance Analysis"
+   ],
+   [
+    "F6",
+    "sum",
+    "Optimization Formulation and Constraints"
+   ],
+   [
+    "F7",
+    "sum",
+    "Model Application Consistency"
+   ],
+   [
+    "F8",
+    "sum",
+    "Experiment Design and Justification"
+   ],
+   [
+    "F9",
+    "or_group",
+    "Optimum Reliability Assessment"
+   ]
+  ],
+  "direction_rubrics": 5,
+  "dimension_instances": 15,
+  "dimension_slots": 3,
+  "dimensions": 3,
+  "per_direction": [
+   [
+    "direction_01_polynomial_rsm.json",
+    3,
+    [
+     "d01_subproblem_coverage",
+     "d02_method_fidelity",
+     "d03_feasibility"
+    ],
+    3
+   ],
+   [
+    "direction_02_gaussian_process_bayesian.json",
+    3,
+    [
+     "d01_subproblem_coverage",
+     "d02_method_fidelity",
+     "d03_feasibility"
+    ],
+    3
+   ],
+   [
+    "direction_03_chemical_kinetics.json",
+    3,
+    [
+     "d01_subproblem_coverage",
+     "d02_method_fidelity",
+     "d03_feasibility"
+    ],
+    3
+   ],
+   [
+    "direction_04_mcdm_grey_topsis.json",
+    3,
+    [
+     "d01_subproblem_coverage",
+     "d02_method_fidelity",
+     "d03_feasibility"
+    ],
+    3
+   ],
+   [
+    "direction_05_nn_ga_hybrid.json",
+    3,
+    [
+     "d01_subproblem_coverage",
+     "d02_method_fidelity",
+     "d03_feasibility"
+    ],
+    3
+   ]
+  ]
+ },
+ {
+  "run": "runs-国赛",
+  "problem": "高教社杯2021C",
+  "branches": 5,
+  "branch_names": [
+   "output_direction_01_statistical_scoring_milp",
+   "output_direction_02_stochastic_scenario_programming",
+   "output_direction_03_simulation_heuristic",
+   "output_direction_04_dea_network_flow",
+   "output_direction_05_robust_optimization"
+  ],
+  "refined_rubrics": 4,
+  "refined_criteria": 34,
+  "refined_rounds": [
+   [
+    "output_direction_01_statistical_scoring_milp",
+    3,
+    9
+   ],
+   [
+    "output_direction_02_stochastic_scenario_programming",
+    2,
+    8
+   ],
+   [
+    "output_direction_03_simulation_heuristic",
+    3,
+    9
+   ],
+   [
+    "output_direction_04_dea_network_flow",
+    3,
+    8
+   ]
+  ],
+  "branches_without_rubric": [
+   "output_direction_05_robust_optimization"
+  ],
+  "has_aggregated": true,
+  "aggregated_criteria": 19,
+  "families": 3,
+  "families_sum": 1,
+  "families_or_group": 2,
+  "family_titles": [
+   [
+    "F1",
+    "sum",
+    "Core Requirements"
+   ],
+   [
+    "F2",
+    "or_group",
+    "Supplier Importance Ranking"
+   ],
+   [
+    "F3",
+    "or_group",
+    "Uncertainty Handling"
+   ]
+  ],
+  "direction_rubrics": 5,
+  "dimension_instances": 20,
+  "dimension_slots": 4,
+  "dimensions": 4,
+  "per_direction": [
+   [
+    "direction_01_statistical_scoring_milp.json",
+    4,
+    [
+     "D1",
+     "D2",
+     "D3",
+     "D4"
+    ],
+    4
+   ],
+   [
+    "direction_02_stochastic_scenario_programming.json",
+    4,
+    [
+     "D1",
+     "D2",
+     "D3",
+     "D4"
+    ],
+    4
+   ],
+   [
+    "direction_03_simulation_heuristic.json",
+    4,
+    [
+     "D1",
+     "D2",
+     "D3",
+     "D4"
+    ],
+    4
+   ],
+   [
+    "direction_04_dea_network_flow.json",
+    4,
+    [
+     "D1",
+     "D2",
+     "D3",
+     "D4"
+    ],
+    4
+   ],
+   [
+    "direction_05_robust_optimization.json",
+    4,
+    [
+     "D1",
+     "D2",
+     "D3",
+     "D4"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "run": "runs-国赛",
+  "problem": "高教社杯2021D",
+  "branches": 5,
+  "branch_names": [
+   "output_direction_01_position_dp_unified_loss",
+   "output_direction_02_strict_online_event_driven",
+   "output_direction_03_milp_constraint_programming",
+   "output_direction_04_rolling_horizon_reoptimization",
+   "output_direction_05_analytical_lower_bound_constructive"
+  ],
+  "refined_rubrics": 5,
+  "refined_criteria": 38,
+  "refined_rounds": [
+   [
+    "output_direction_01_position_dp_unified_loss",
+    3,
+    7
+   ],
+   [
+    "output_direction_02_strict_online_event_driven",
+    3,
+    6
+   ],
+   [
+    "output_direction_03_milp_constraint_programming",
+    1,
+    9
+   ],
+   [
+    "output_direction_04_rolling_horizon_reoptimization",
+    3,
+    8
+   ],
+   [
+    "output_direction_05_analytical_lower_bound_constructive",
+    3,
+    8
+   ]
+  ],
+  "branches_without_rubric": [],
+  "has_aggregated": true,
+  "aggregated_criteria": 13,
+  "families": 6,
+  "families_sum": 4,
+  "families_or_group": 2,
+  "family_titles": [
+   [
+    "F1",
+    "sum",
+    "Loss Function Definition"
+   ],
+   [
+    "F2",
+    "sum",
+    "Physical Modeling and Cutting Constraints"
+   ],
+   [
+    "F3",
+    "sum",
+    "Objective Priority Handling"
+   ],
+   [
+    "F4",
+    "sum",
+    "Online Real-time Feasibility and Causality"
+   ],
+   [
+    "F5",
+    "or_group",
+    "Problem 1 Solution"
+   ],
+   [
+    "F6",
+    "or_group",
+    "Problem 2/3 Online Solution"
+   ]
+  ],
+  "direction_rubrics": 5,
+  "dimension_instances": 20,
+  "dimension_slots": 4,
+  "dimensions": 4,
+  "per_direction": [
+   [
+    "direction_01_position_dp_unified_loss.json",
+    4,
+    [
+     "d1_loss_function",
+     "d2_problem1_dp",
+     "d3_problem23_extension",
+     "d4_validation"
+    ],
+    4
+   ],
+   [
+    "direction_02_strict_online_event_driven.json",
+    4,
+    [
+     "d1_greedy_rule",
+     "d2_problem23_online",
+     "d3_problem1_validation",
+     "d4_evidence"
+    ],
+    4
+   ],
+   [
+    "direction_03_milp_constraint_programming.json",
+    4,
+    [
+     "d1_milp_formulation",
+     "d2_problem1_milp",
+     "d3_problem23_milp",
+     "d4_deliverables"
+    ],
+    4
+   ],
+   [
+    "direction_04_rolling_horizon_reoptimization.json",
+    4,
+    [
+     "d1_horizon_design",
+     "d2_problem23_rolling",
+     "d3_problem1_baseline",
+     "d4_deliverables"
+    ],
+    4
+   ],
+   [
+    "direction_05_analytical_lower_bound_constructive.json",
+    4,
+    [
+     "d1_lower_bound_p1",
+     "d2_constructive_p1",
+     "d3_lower_bound_p23",
+     "d4_deliverables"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "run": "runs-国赛",
+  "problem": "高教社杯2022E",
+  "branches": 5,
+  "branch_names": [
+   "output_direction_01_empirical_distribution_newsvendor",
+   "output_direction_02_timeseries_decomposition_rolling_horizon",
+   "output_direction_03_ml_quantile_forecast_stochastic_programming",
+   "output_direction_04_sequential_dp_mdp_policy",
+   "output_direction_05_robust_optimization_uncertainty_sets"
+  ],
+  "refined_rubrics": 5,
+  "refined_criteria": 40,
+  "refined_rounds": [
+   [
+    "output_direction_01_empirical_distribution_newsvendor",
+    3,
+    9
+   ],
+   [
+    "output_direction_02_timeseries_decomposition_rolling_horizon",
+    3,
+    8
+   ],
+   [
+    "output_direction_03_ml_quantile_forecast_stochastic_programming",
+    2,
+    7
+   ],
+   [
+    "output_direction_04_sequential_dp_mdp_policy",
+    3,
+    8
+   ],
+   [
+    "output_direction_05_robust_optimization_uncertainty_sets",
+    3,
+    8
+   ]
+  ],
+  "branches_without_rubric": [],
+  "has_aggregated": true,
+  "aggregated_criteria": 28,
+  "families": 5,
+  "families_sum": 4,
+  "families_or_group": 1,
+  "family_titles": [
+   [
+    "A",
+    "sum",
+    "Material Selection Justification"
+   ],
+   [
+    "B",
+    "sum",
+    "Constraint Compliance and Inventory Dynamics"
+   ],
+   [
+    "C",
+    "sum",
+    "Service Level Achievement and Numerical Consistency"
+   ],
+   [
+    "D",
+    "sum",
+    "Reporting Integrity and Cross-Problem Consistency"
+   ],
+   [
+    "E",
+    "or_group",
+    "Solution Method"
+   ]
+  ],
+  "direction_rubrics": 5,
+  "dimension_instances": 20,
+  "dimension_slots": 4,
+  "dimensions": 4,
+  "per_direction": [
+   [
+    "direction_01_empirical_distribution_newsvendor.json",
+    4,
+    [
+     "d01_method_fidelity",
+     "d02_data_constraints",
+     "d03_evidence_output",
+     "d04_numerical_sanity"
+    ],
+    4
+   ],
+   [
+    "direction_02_timeseries_decomposition_rolling_horizon.json",
+    4,
+    [
+     "d01_method_fidelity",
+     "d02_data_constraints",
+     "d03_evidence_output",
+     "d04_numerical_sanity"
+    ],
+    4
+   ],
+   [
+    "direction_03_ml_quantile_forecast_stochastic_programming.json",
+    4,
+    [
+     "d01_method_fidelity",
+     "d02_data_constraints",
+     "d03_evidence_output",
+     "d04_numerical_sanity"
+    ],
+    4
+   ],
+   [
+    "direction_04_sequential_dp_mdp_policy.json",
+    4,
+    [
+     "d01_method_fidelity",
+     "d02_data_constraints",
+     "d03_evidence_output",
+     "d04_numerical_sanity"
+    ],
+    4
+   ],
+   [
+    "direction_05_robust_optimization_uncertainty_sets.json",
+    4,
+    [
+     "d01_method_fidelity",
+     "d02_data_constraints",
+     "d03_evidence_output",
+     "d04_numerical_sanity"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "run": "runs-国赛",
+  "problem": "高教社杯2023C",
+  "branches": 5,
+  "branch_names": [
+   "output_direction_01_econometric_elasticity_optimization",
+   "output_direction_02_multiscale_forecast_sarimax",
+   "output_direction_03_stochastic_newsvendor_robust",
+   "output_direction_04_hierarchical_bayesian_shrinkage",
+   "output_direction_05_machine_learning_heuristic_search"
+  ],
+  "refined_rubrics": 4,
+  "refined_criteria": 37,
+  "refined_rounds": [
+   [
+    "output_direction_01_econometric_elasticity_optimization",
+    3,
+    9
+   ],
+   [
+    "output_direction_02_multiscale_forecast_sarimax",
+    3,
+    10
+   ],
+   [
+    "output_direction_03_stochastic_newsvendor_robust",
+    3,
+    7
+   ],
+   [
+    "output_direction_05_machine_learning_heuristic_search",
+    3,
+    11
+   ]
+  ],
+  "branches_without_rubric": [
+   "output_direction_04_hierarchical_bayesian_shrinkage"
+  ],
+  "has_aggregated": true,
+  "aggregated_criteria": 12,
+  "families": 8,
+  "families_sum": 7,
+  "families_or_group": 1,
+  "family_titles": [
+   [
+    "F1",
+    "sum",
+    "Problem 1 Descriptive Analysis"
+   ],
+   [
+    "F2",
+    "sum",
+    "Demand Modeling and Price Relationship"
+   ],
+   [
+    "F3",
+    "sum",
+    "Profit and Cost Model Completeness"
+   ],
+   [
+    "F4",
+    "or_group",
+    "Pricing Optimization Correctness"
+   ],
+   [
+    "F5",
+    "sum",
+    "Wholesale Price Prediction"
+   ],
+   [
+    "F6",
+    "sum",
+    "Item Selection and Algorithm Effectiveness"
+   ],
+   [
+    "F7",
+    "sum",
+    "Internal Consistency and Assumption Transparency"
+   ],
+   [
+    "F8",
+    "sum",
+    "Data Collection Suggestions"
+   ]
+  ],
+  "direction_rubrics": 5,
+  "dimension_instances": 20,
+  "dimension_slots": 4,
+  "dimensions": 4,
+  "per_direction": [
+   [
+    "direction_01_econometric_elasticity_optimization.json",
+    4,
+    [
+     "d1_q1_distribution_correlation",
+     "d1_q2_category_replenishment_pricing",
+     "d1_q3_item_selection",
+     "d1_q4_report_completeness"
+    ],
+    4
+   ],
+   [
+    "direction_02_multiscale_forecast_sarimax.json",
+    4,
+    [
+     "d1_q1_temporal_pattern_analysis",
+     "d1_q2_forecast_grid_search",
+     "d1_q3_clustering_selection",
+     "d1_q4_report_completeness"
+    ],
+    4
+   ],
+   [
+    "direction_03_stochastic_newsvendor_robust.json",
+    4,
+    [
+     "d1_q1_distribution_fitting",
+     "d1_q2_newsvendor_optimization",
+     "d1_q3_cv_robust_selection",
+     "d1_q4_report_completeness"
+    ],
+    4
+   ],
+   [
+    "direction_04_hierarchical_bayesian_shrinkage.json",
+    4,
+    [
+     "d1_q1_hierarchical_structure",
+     "d1_q2_bayesian_forecast_optimization",
+     "d1_q3_bayesian_item_selection",
+     "d1_q4_report_completeness"
+    ],
+    4
+   ],
+   [
+    "direction_05_machine_learning_heuristic_search.json",
+    4,
+    [
+     "d1_q1_association_rules_shap",
+     "d1_q2_ml_demand_grid_search",
+     "d1_q3_genetic_algorithm",
+     "d1_q4_report_completeness"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "run": "runs-国赛",
+  "problem": "高教社杯2023D",
+  "branches": 5,
+  "branch_names": [
+   "output_direction_01_steady_state_ratio",
+   "output_direction_02_discrete_batch_simulation",
+   "output_direction_03_integer_programming",
+   "output_direction_04_stochastic_dynamic_programming",
+   "output_direction_05_heuristic_scheduling"
+  ],
+  "refined_rubrics": 5,
+  "refined_criteria": 45,
+  "refined_rounds": [
+   [
+    "output_direction_01_steady_state_ratio",
+    3,
+    9
+   ],
+   [
+    "output_direction_02_discrete_batch_simulation",
+    1,
+    8
+   ],
+   [
+    "output_direction_03_integer_programming",
+    3,
+    10
+   ],
+   [
+    "output_direction_04_stochastic_dynamic_programming",
+    2,
+    8
+   ],
+   [
+    "output_direction_05_heuristic_scheduling",
+    3,
+    10
+   ]
+  ],
+  "branches_without_rubric": [],
+  "has_aggregated": true,
+  "aggregated_criteria": 7,
+  "families": 4,
+  "families_sum": 3,
+  "families_or_group": 1,
+  "family_titles": [
+   [
+    "F1",
+    "sum",
+    "Deterministic Subproblem Correctness"
+   ],
+   [
+    "F2",
+    "sum",
+    "Stochastic Modeling and Contingency Plan"
+   ],
+   [
+    "F3",
+    "sum",
+    "Overall Consistency and Assumptions"
+   ],
+   [
+    "F4",
+    "or_group",
+    "Problem 3 Solution Quality Assurance"
+   ]
+  ],
+  "direction_rubrics": 5,
+  "dimension_instances": 20,
+  "dimension_slots": 4,
+  "dimensions": 4,
+  "per_direction": [
+   [
+    "direction_01_steady_state_ratio.json",
+    4,
+    [
+     "d1_derivation",
+     "d2_outputs",
+     "d3_validation",
+     "d4_report"
+    ],
+    4
+   ],
+   [
+    "direction_02_discrete_batch_simulation.json",
+    4,
+    [
+     "d1_simulation",
+     "d2_optimization",
+     "d3_outputs",
+     "d4_report"
+    ],
+    4
+   ],
+   [
+    "direction_03_integer_programming.json",
+    4,
+    [
+     "d1_model",
+     "d2_solution",
+     "d3_translation",
+     "d4_report"
+    ],
+    4
+   ],
+   [
+    "direction_04_stochastic_dynamic_programming.json",
+    4,
+    [
+     "d1_mdp",
+     "d2_solution",
+     "d3_policy",
+     "d4_report"
+    ],
+    4
+   ],
+   [
+    "direction_05_heuristic_scheduling.json",
+    4,
+    [
+     "d1_rules",
+     "d2_evaluation",
+     "d3_contingency",
+     "d4_report"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "run": "runs-国赛",
+  "problem": "高教社杯2024B",
+  "branches": 5,
+  "branch_names": [
+   "output_direction_01_exact_enumeration",
+   "output_direction_02_statistical_decision_theory",
+   "output_direction_03_marginal_cost_benefit_decomposition",
+   "output_direction_04_monte_carlo_simulation",
+   "output_direction_05_dynamic_programming_mdp"
+  ],
+  "refined_rubrics": 5,
+  "refined_criteria": 37,
+  "refined_rounds": [
+   [
+    "output_direction_01_exact_enumeration",
+    2,
+    7
+   ],
+   [
+    "output_direction_02_statistical_decision_theory",
+    3,
+    8
+   ],
+   [
+    "output_direction_03_marginal_cost_benefit_decomposition",
+    3,
+    6
+   ],
+   [
+    "output_direction_04_monte_carlo_simulation",
+    1,
+    7
+   ],
+   [
+    "output_direction_05_dynamic_programming_mdp",
+    1,
+    9
+   ]
+  ],
+  "branches_without_rubric": [],
+  "has_aggregated": true,
+  "aggregated_criteria": 9,
+  "families": 4,
+  "families_sum": 3,
+  "families_or_group": 1,
+  "family_titles": [
+   [
+    "F1",
+    "sum",
+    "Sampling Plan Design"
+   ],
+   [
+    "F2",
+    "sum",
+    "Core Production Modeling"
+   ],
+   [
+    "F3",
+    "sum",
+    "Verification"
+   ],
+   [
+    "F4",
+    "or_group",
+    "Decision Method"
+   ]
+  ],
+  "direction_rubrics": 5,
+  "dimension_instances": 15,
+  "dimension_slots": 3,
+  "dimensions": 3,
+  "per_direction": [
+   [
+    "direction_01_exact_enumeration.json",
+    3,
+    [
+     "d01_prob_model",
+     "d01_enumeration",
+     "d01_sampling_and_sensitivity"
+    ],
+    3
+   ],
+   [
+    "direction_02_statistical_decision_theory.json",
+    3,
+    [
+     "d02_sampling_plan",
+     "d02_uncertainty_propagation",
+     "d02_output_completeness"
+    ],
+    3
+   ],
+   [
+    "direction_03_marginal_cost_benefit_decomposition.json",
+    3,
+    [
+     "d03_threshold_derivation",
+     "d03_decomposition_validity",
+     "d03_interpretability"
+    ],
+    3
+   ],
+   [
+    "direction_04_monte_carlo_simulation.json",
+    3,
+    [
+     "d04_simulation_correctness",
+     "d04_statistical_quality",
+     "d04_uncertainty_and_validation"
+    ],
+    3
+   ],
+   [
+    "direction_05_dynamic_programming_mdp.json",
+    3,
+    [
+     "d05_state_definition",
+     "d05_bellman",
+     "d05_policy_and_problem1"
+    ],
+    3
+   ]
+  ]
+ },
+ {
+  "run": "runs-国赛",
+  "problem": "高教社杯2024C",
+  "branches": 5,
+  "branch_names": [
+   "output_direction_01_milp_exact",
+   "output_direction_02_evolutionary_multiobj",
+   "output_direction_03_rolling_dp",
+   "output_direction_04_simulation_optimization",
+   "output_direction_05_decomposition_coordination"
+  ],
+  "refined_rubrics": 3,
+  "refined_criteria": 26,
+  "refined_rounds": [
+   [
+    "output_direction_01_milp_exact",
+    3,
+    9
+   ],
+   [
+    "output_direction_02_evolutionary_multiobj",
+    1,
+    9
+   ],
+   [
+    "output_direction_03_rolling_dp",
+    2,
+    8
+   ]
+  ],
+  "branches_without_rubric": [
+   "output_direction_04_simulation_optimization",
+   "output_direction_05_decomposition_coordination"
+  ],
+  "has_aggregated": true,
+  "aggregated_criteria": 17,
+  "families": 1,
+  "families_sum": 0,
+  "families_or_group": 1,
+  "family_titles": [
+   [
+    "F1",
+    "or_group",
+    "Solution Method"
+   ]
+  ],
+  "direction_rubrics": 5,
+  "dimension_instances": 15,
+  "dimension_slots": 3,
+  "dimensions": 3,
+  "per_direction": [
+   [
+    "direction_01_milp_exact.json",
+    3,
+    [
+     "d1_model_formulation",
+     "d2_solvability",
+     "d3_validation"
+    ],
+    3
+   ],
+   [
+    "direction_02_evolutionary_multiobj.json",
+    3,
+    [
+     "d1_encoding_constraints",
+     "d2_convergence",
+     "d3_outputs_robustness"
+    ],
+    3
+   ],
+   [
+    "direction_03_rolling_dp.json",
+    3,
+    [
+     "d1_mdp_formulation",
+     "d2_coordination",
+     "d3_outputs"
+    ],
+    3
+   ],
+   [
+    "direction_04_simulation_optimization.json",
+    3,
+    [
+     "d1_simulator",
+     "d2_optimization",
+     "d3_risk_outputs"
+    ],
+    3
+   ],
+   [
+    "direction_05_decomposition_coordination.json",
+    3,
+    [
+     "d1_decomposition",
+     "d2_coordination",
+     "d3_outputs_benchmark"
+    ],
+    3
+   ]
+  ]
+ },
+ {
+  "run": "runs-国赛",
+  "problem": "高教社杯2025A",
+  "branches": 4,
+  "branch_names": [
+   "output_branch_01_geometry_first",
+   "output_branch_02_decomposition_optimization",
+   "output_branch_03_global_search_heuristic",
+   "output_branch_04_multiobjective_robust"
+  ],
+  "refined_rubrics": 2,
+  "refined_criteria": 17,
+  "refined_rounds": [
+   [
+    "output_branch_01_geometry_first",
+    3,
+    8
+   ],
+   [
+    "output_branch_04_multiobjective_robust",
+    2,
+    9
+   ]
+  ],
+  "branches_without_rubric": [
+   "output_branch_02_decomposition_optimization",
+   "output_branch_03_global_search_heuristic"
+  ],
+  "has_aggregated": true,
+  "aggregated_criteria": 12,
+  "families": 2,
+  "families_sum": 1,
+  "families_or_group": 1,
+  "family_titles": [
+   [
+    "F1",
+    "sum",
+    "Common Core Requirements"
+   ],
+   [
+    "F2",
+    "or_group",
+    "Advanced Analysis 鈥?Optimization or Robustness"
+   ]
+  ],
+  "direction_rubrics": 4,
+  "dimension_instances": 20,
+  "dimension_slots": 5,
+  "dimensions": 5,
+  "per_direction": [
+   [
+    "branch_01_geometry_first.json",
+    5,
+    [
+     "D1",
+     "D2",
+     "D3",
+     "D4",
+     "D5"
+    ],
+    7
+   ],
+   [
+    "branch_02_decomposition_optimization.json",
+    5,
+    [
+     "D1",
+     "D2",
+     "D3",
+     "D4",
+     "D5"
+    ],
+    7
+   ],
+   [
+    "branch_03_global_search_heuristic.json",
+    5,
+    [
+     "D1",
+     "D2",
+     "D3",
+     "D4",
+     "D5"
+    ],
+    7
+   ],
+   [
+    "branch_04_multiobjective_robust.json",
+    5,
+    [
+     "D1",
+     "D2",
+     "D3",
+     "D4",
+     "D5"
+    ],
+    7
+   ]
+  ]
+ },
+ {
+  "run": "runs-国赛",
+  "problem": "高教社杯2025C",
+  "branches": 5,
+  "branch_names": [
+   "output_direction_01_parametric_regression",
+   "output_direction_02_mixed_effects_longitudinal",
+   "output_direction_03_nonparametric_ml",
+   "output_direction_04_decision_risk_optimization",
+   "output_direction_05_bayesian_hierarchical"
+  ],
+  "refined_rubrics": 5,
+  "refined_criteria": 36,
+  "refined_rounds": [
+   [
+    "output_direction_01_parametric_regression",
+    3,
+    8
+   ],
+   [
+    "output_direction_02_mixed_effects_longitudinal",
+    1,
+    8
+   ],
+   [
+    "output_direction_03_nonparametric_ml",
+    3,
+    7
+   ],
+   [
+    "output_direction_04_decision_risk_optimization",
+    1,
+    6
+   ],
+   [
+    "output_direction_05_bayesian_hierarchical",
+    3,
+    7
+   ]
+  ],
+  "branches_without_rubric": [],
+  "has_aggregated": true,
+  "aggregated_criteria": 20,
+  "families": 5,
+  "families_sum": 0,
+  "families_or_group": 5,
+  "family_titles": [
+   [
+    "F1",
+    "or_group",
+    "Repeated Measures Handling"
+   ],
+   [
+    "F2",
+    "or_group",
+    "Model Specification, Selection, and Validation"
+   ],
+   [
+    "F3",
+    "or_group",
+    "Optimal Timing Recommendation and Uncertainty Quantification"
+   ],
+   [
+    "F4",
+    "or_group",
+    "Classification Soundness"
+   ],
+   [
+    "F5",
+    "or_group",
+    "Consistency and Data Limitations"
+   ]
+  ],
+  "direction_rubrics": 5,
+  "dimension_instances": 20,
+  "dimension_slots": 4,
+  "dimensions": 4,
+  "per_direction": [
+   [
+    "direction_01_parametric_regression.json",
+    4,
+    [
+     "d1_relationship_model",
+     "d2_bmi_grouping_timing",
+     "d3_multifactor_extension",
+     "d4_female_classification"
+    ],
+    4
+   ],
+   [
+    "direction_02_mixed_effects_longitudinal.json",
+    4,
+    [
+     "d1_mixed_model_structure",
+     "d2_blup_timing",
+     "d3_multifactor_mixed",
+     "d4_glmm_classification"
+    ],
+    4
+   ],
+   [
+    "direction_03_nonparametric_ml.json",
+    4,
+    [
+     "d1_nonparam_relationship",
+     "d2_clustering_grouping",
+     "d3_cv_uncertainty",
+     "d4_ml_classification"
+    ],
+    4
+   ],
+   [
+    "direction_04_decision_risk_optimization.json",
+    4,
+    [
+     "d1_relationship_model",
+     "d2_risk_function",
+     "d3_multifactor_risk",
+     "d4_cost_sensitive_classification"
+    ],
+    4
+   ],
+   [
+    "direction_05_bayesian_hierarchical.json",
+    4,
+    [
+     "d1_hierarchical_model",
+     "d2_bayesian_timing",
+     "d3_prior_sensitivity",
+     "d4_bayesian_classification"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "run": "runs-国赛",
+  "problem": "高教社杯2025D",
+  "branches": 6,
+  "branch_names": [
+   "output_direction_01_discrete_event_simulation",
+   "output_direction_02_continuous_hydraulic_pde",
+   "output_direction_03_graph_propagation_water",
+   "output_direction_04_compartmental_ode_system",
+   "output_direction_05_math_programming_network_flow",
+   "output_direction_06_conservative_bounding_analysis"
+  ],
+  "refined_rubrics": 6,
+  "refined_criteria": 47,
+  "refined_rounds": [
+   [
+    "output_direction_01_discrete_event_simulation",
+    3,
+    7
+   ],
+   [
+    "output_direction_02_continuous_hydraulic_pde",
+    3,
+    8
+   ],
+   [
+    "output_direction_03_graph_propagation_water",
+    3,
+    9
+   ],
+   [
+    "output_direction_04_compartmental_ode_system",
+    1,
+    6
+   ],
+   [
+    "output_direction_05_math_programming_network_flow",
+    1,
+    8
+   ],
+   [
+    "output_direction_06_conservative_bounding_analysis",
+    3,
+    9
+   ]
+  ],
+  "branches_without_rubric": [],
+  "has_aggregated": true,
+  "aggregated_criteria": 16,
+  "families": 2,
+  "families_sum": 1,
+  "families_or_group": 1,
+  "family_titles": [
+   [
+    "F1",
+    "sum",
+    "Common Requirements"
+   ],
+   [
+    "F2",
+    "or_group",
+    "Solution Approach"
+   ]
+  ],
+  "direction_rubrics": 6,
+  "dimension_instances": 24,
+  "dimension_slots": 4,
+  "dimensions": 4,
+  "per_direction": [
+   [
+    "direction_01_discrete_event_simulation.json",
+    4,
+    [
+     "d01_water_flow",
+     "d01_escape_path",
+     "d01_output_format",
+     "d01_validation"
+    ],
+    4
+   ],
+   [
+    "direction_02_continuous_hydraulic_pde.json",
+    4,
+    [
+     "d02_water_flow",
+     "d02_escape_path",
+     "d02_output_format",
+     "d02_validation"
+    ],
+    4
+   ],
+   [
+    "direction_03_graph_propagation_water.json",
+    4,
+    [
+     "d03_water_flow",
+     "d03_escape_path",
+     "d03_output_format",
+     "d03_validation"
+    ],
+    4
+   ],
+   [
+    "direction_04_compartmental_ode_system.json",
+    4,
+    [
+     "d04_water_flow",
+     "d04_escape_path",
+     "d04_output_format",
+     "d04_validation"
+    ],
+    4
+   ],
+   [
+    "direction_05_math_programming_network_flow.json",
+    4,
+    [
+     "d05_water_flow",
+     "d05_escape_path",
+     "d05_output_format",
+     "d05_validation"
+    ],
+    4
+   ],
+   [
+    "direction_06_conservative_bounding_analysis.json",
+    4,
+    [
+     "d06_water_flow",
+     "d06_escape_path",
+     "d06_output_format",
+     "d06_validation"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "run": "runs-国赛",
+  "problem": "高教社杯2026D",
+  "branches": 6,
+  "branch_names": [
+   "output_direction_01_conflict_graph_ilp",
+   "output_direction_02_priority_greedy_local_search",
+   "output_direction_03_constraint_programming_interval",
+   "output_direction_04_geometric_periodic_packing",
+   "output_direction_05_layered_ab_backbone_c_pack",
+   "output_direction_06_multiobjective_pareto"
+  ],
+  "refined_rubrics": 6,
+  "refined_criteria": 52,
+  "refined_rounds": [
+   [
+    "output_direction_01_conflict_graph_ilp",
+    3,
+    9
+   ],
+   [
+    "output_direction_02_priority_greedy_local_search",
+    3,
+    10
+   ],
+   [
+    "output_direction_03_constraint_programming_interval",
+    3,
+    7
+   ],
+   [
+    "output_direction_04_geometric_periodic_packing",
+    3,
+    10
+   ],
+   [
+    "output_direction_05_layered_ab_backbone_c_pack",
+    3,
+    7
+   ],
+   [
+    "output_direction_06_multiobjective_pareto",
+    3,
+    9
+   ]
+  ],
+  "branches_without_rubric": [],
+  "has_aggregated": true,
+  "aggregated_criteria": 12,
+  "families": 7,
+  "families_sum": 6,
+  "families_or_group": 1,
+  "family_titles": [
+   [
+    "F1",
+    "sum",
+    "Conflict detection and periodic semantics"
+   ],
+   [
+    "F2",
+    "sum",
+    "Constraint modeling and hard feasibility"
+   ],
+   [
+    "F3",
+    "sum",
+    "Objective metrics, priority, and frontier honesty"
+   ],
+   [
+    "F4",
+    "sum",
+    "Problem 3 addition completeness and maximality"
+   ],
+   [
+    "F5",
+    "sum",
+    "Problem 4 interval adjustment legality"
+   ],
+   [
+    "F6",
+    "or_group",
+    "Solution quality evidence"
+   ],
+   [
+    "F7",
+    "sum",
+    "Internal consistency and evidence traceability"
+   ]
+  ],
+  "direction_rubrics": 6,
+  "dimension_instances": 24,
+  "dimension_slots": 4,
+  "dimensions": 4,
+  "per_direction": [
+   [
+    "direction_01_conflict_graph_ilp.json",
+    4,
+    [
+     "d1_conflict_detection",
+     "d2_ilp_model",
+     "d3_feasibility",
+     "d4_evidence"
+    ],
+    4
+   ],
+   [
+    "direction_02_priority_greedy_local_search.json",
+    4,
+    [
+     "d1_conflict_detection",
+     "d2_greedy_priority",
+     "d3_feasibility",
+     "d4_sensitivity"
+    ],
+    4
+   ],
+   [
+    "direction_03_constraint_programming_interval.json",
+    4,
+    [
+     "d1_conflict_detection",
+     "d2_cp_model",
+     "d3_q3_q4",
+     "d4_performance"
+    ],
+    4
+   ],
+   [
+    "direction_04_geometric_periodic_packing.json",
+    4,
+    [
+     "d1_detection",
+     "d2_packing",
+     "d3_upper_bound",
+     "d4_feasibility"
+    ],
+    4
+   ],
+   [
+    "direction_05_layered_ab_backbone_c_pack.json",
+    4,
+    [
+     "d1_detection",
+     "d2_backbone",
+     "d3_c_pack",
+     "d4_cost"
+    ],
+    4
+   ],
+   [
+    "direction_06_multiobjective_pareto.json",
+    4,
+    [
+     "d1_detection",
+     "d2_multiobj",
+     "d3_selection",
+     "d4_robustness"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "run": "runs-研赛",
+  "problem": "CPMCM2014E",
+  "branches": 5,
+  "branch_names": [
+   "output_direction_01_mip_column_generation",
+   "output_direction_02_pattern_enumeration_set_cover",
+   "output_direction_03_dispatcher_simulation_local_search",
+   "output_direction_04_constraint_programming",
+   "output_direction_05_route_first_decomposition"
+  ],
+  "refined_rubrics": 5,
+  "refined_criteria": 39,
+  "refined_rounds": [
+   [
+    "output_direction_01_mip_column_generation",
+    3,
+    7
+   ],
+   [
+    "output_direction_02_pattern_enumeration_set_cover",
+    3,
+    9
+   ],
+   [
+    "output_direction_03_dispatcher_simulation_local_search",
+    3,
+    8
+   ],
+   [
+    "output_direction_04_constraint_programming",
+    3,
+    7
+   ],
+   [
+    "output_direction_05_route_first_decomposition",
+    3,
+    8
+   ]
+  ],
+  "branches_without_rubric": [],
+  "has_aggregated": true,
+  "aggregated_criteria": 14,
+  "families": 9,
+  "families_sum": 8,
+  "families_or_group": 1,
+  "family_titles": [
+   [
+    "F1",
+    "sum",
+    "Hard Constraints and Loading Feasibility"
+   ],
+   [
+    "F2",
+    "sum",
+    "Lexicographic Objective Priority"
+   ],
+   [
+    "F3",
+    "or_group",
+    "Solution Quality Evidence"
+   ],
+   [
+    "F4",
+    "sum",
+    "Multi-Destination Routing Feasibility"
+   ],
+   [
+    "F5",
+    "sum",
+    "Internal Consistency and Verification"
+   ],
+   [
+    "F6",
+    "sum",
+    "Scope and Limitations Honesty"
+   ],
+   [
+    "F7",
+    "sum",
+    "Program Reusability"
+   ],
+   [
+    "F8",
+    "sum",
+    "Soft Constraints Handling"
+   ],
+   [
+    "F9",
+    "sum",
+    "Performance Documentation"
+   ]
+  ],
+  "direction_rubrics": 5,
+  "dimension_instances": 20,
+  "dimension_slots": 4,
+  "dimensions": 4,
+  "per_direction": [
+   [
+    "direction_01_mip_column_generation.json",
+    4,
+    [
+     "d1_model_soundness",
+     "d2_solution_quality",
+     "d3_cost_handling",
+     "d4_execution_traceability"
+    ],
+    4
+   ],
+   [
+    "direction_02_pattern_enumeration_set_cover.json",
+    4,
+    [
+     "d1_enumeration_completeness",
+     "d2_set_cover_solution",
+     "d3_scope_awareness",
+     "d4_generality"
+    ],
+    4
+   ],
+   [
+    "direction_03_dispatcher_simulation_local_search.json",
+    4,
+    [
+     "d1_feasibility_coverage",
+     "d2_heuristic_design",
+     "d3_route_integration",
+     "d4_solution_representation"
+    ],
+    4
+   ],
+   [
+    "direction_04_constraint_programming.json",
+    4,
+    [
+     "d1_cp_model_correctness",
+     "d2_cp_solving_performance",
+     "d3_soft_constraint_handling",
+     "d4_scope_honesty"
+    ],
+    4
+   ],
+   [
+    "direction_05_route_first_decomposition.json",
+    4,
+    [
+     "d1_decomposition_validity",
+     "d2_routing_solution_quality",
+     "d3_loading_subsolver",
+     "d4_route_network_handling"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "run": "runs-研赛",
+  "problem": "CPMCM2016A",
+  "branches": 5,
+  "branch_names": [
+   "output_direction_01_spatial_decomposition_vrp",
+   "output_direction_02_unified_mip",
+   "output_direction_03_geometric_coverage_path",
+   "output_direction_04_metaheuristic_global_search",
+   "output_direction_05_market_based_task_allocation"
+  ],
+  "refined_rubrics": 5,
+  "refined_criteria": 40,
+  "refined_rounds": [
+   [
+    "output_direction_01_spatial_decomposition_vrp",
+    3,
+    7
+   ],
+   [
+    "output_direction_02_unified_mip",
+    3,
+    9
+   ],
+   [
+    "output_direction_03_geometric_coverage_path",
+    3,
+    8
+   ],
+   [
+    "output_direction_04_metaheuristic_global_search",
+    1,
+    8
+   ],
+   [
+    "output_direction_05_market_based_task_allocation",
+    3,
+    8
+   ]
+  ],
+  "branches_without_rubric": [],
+  "has_aggregated": true,
+  "aggregated_criteria": 8,
+  "families": 6,
+  "families_sum": 5,
+  "families_or_group": 1,
+  "family_titles": [
+   [
+    "F1",
+    "sum",
+    "Subproblem Completeness and Concrete Deliverables"
+   ],
+   [
+    "F2",
+    "sum",
+    "Comprehensive Verification of Operational Constraints"
+   ],
+   [
+    "F3",
+    "sum",
+    "Radar Exposure Calculation and Trigger Model Correctness"
+   ],
+   [
+    "F4",
+    "sum",
+    "Full-time Communication Relay Coverage Verification"
+   ],
+   [
+    "F5",
+    "sum",
+    "Strike Plan Feasibility and Remote Radar Handling"
+   ],
+   [
+    "F6",
+    "or_group",
+    "Solution Quality Analysis"
+   ]
+  ],
+  "direction_rubrics": 5,
+  "dimension_instances": 20,
+  "dimension_slots": 4,
+  "dimensions": 4,
+  "per_direction": [
+   [
+    "direction_01_spatial_decomposition_vrp.json",
+    4,
+    [
+     "d01_decomposition",
+     "d02_problem_coverage",
+     "d03_constraints",
+     "d04_evidence"
+    ],
+    4
+   ],
+   [
+    "direction_02_unified_mip.json",
+    4,
+    [
+     "d01_mip_formulation",
+     "d02_linearization",
+     "d03_solution_attempt",
+     "d04_problem_coverage"
+    ],
+    4
+   ],
+   [
+    "direction_03_geometric_coverage_path.json",
+    4,
+    [
+     "d01_geometry_modeling",
+     "d02_coverage_path",
+     "d03_temporal_integration",
+     "d04_problem_coverage"
+    ],
+    4
+   ],
+   [
+    "direction_04_metaheuristic_global_search.json",
+    4,
+    [
+     "d01_encoding",
+     "d02_constraint_handling",
+     "d03_execution_results",
+     "d04_problem_coverage"
+    ],
+    4
+   ],
+   [
+    "direction_05_market_based_task_allocation.json",
+    4,
+    [
+     "d01_market_design",
+     "d02_coordination",
+     "d03_dynamic_adaptation",
+     "d04_problem_coverage"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "run": "runs-研赛",
+  "problem": "CPMCM2017C",
+  "branches": 6,
+  "branch_names": [
+   "output_direction_01_column_generation_ip",
+   "output_direction_02_cp_scheduling",
+   "output_direction_03_heuristic_metaheuristic",
+   "output_direction_04_rolling_horizon",
+   "output_direction_05_two_stage_timing_assignment",
+   "output_direction_06_network_flow_path_formulation"
+  ],
+  "refined_rubrics": 5,
+  "refined_criteria": 39,
+  "refined_rounds": [
+   [
+    "output_direction_01_column_generation_ip",
+    1,
+    10
+   ],
+   [
+    "output_direction_02_cp_scheduling",
+    1,
+    8
+   ],
+   [
+    "output_direction_03_heuristic_metaheuristic",
+    2,
+    7
+   ],
+   [
+    "output_direction_04_rolling_horizon",
+    3,
+    7
+   ],
+   [
+    "output_direction_05_two_stage_timing_assignment",
+    3,
+    7
+   ]
+  ],
+  "branches_without_rubric": [
+   "output_direction_06_network_flow_path_formulation"
+  ],
+  "has_aggregated": true,
+  "aggregated_criteria": 20,
+  "families": 1,
+  "families_sum": 0,
+  "families_or_group": 1,
+  "family_titles": [
+   [
+    "F1",
+    "or_group",
+    "Solution Methodology"
+   ]
+  ],
+  "direction_rubrics": 6,
+  "dimension_instances": 24,
+  "dimension_slots": 4,
+  "dimensions": 4,
+  "per_direction": [
+   [
+    "direction_01_column_generation_ip.json",
+    4,
+    [
+     "d01_modeling",
+     "d01_fidelity",
+     "d01_evidence",
+     "d01_robustness"
+    ],
+    4
+   ],
+   [
+    "direction_02_cp_scheduling.json",
+    4,
+    [
+     "d02_modeling",
+     "d02_optimality",
+     "d02_scalability",
+     "d02_evidence"
+    ],
+    4
+   ],
+   [
+    "direction_03_heuristic_metaheuristic.json",
+    4,
+    [
+     "d03_encoding",
+     "d03_constraints",
+     "d03_validation",
+     "d03_performance"
+    ],
+    4
+   ],
+   [
+    "direction_04_rolling_horizon.json",
+    4,
+    [
+     "d04_decomposition",
+     "d04_state",
+     "d04_sensitivity",
+     "d04_assessment"
+    ],
+    4
+   ],
+   [
+    "direction_05_two_stage_timing_assignment.json",
+    4,
+    [
+     "d05_stage1",
+     "d05_stage2",
+     "d05_convergence",
+     "d05_evidence"
+    ],
+    4
+   ],
+   [
+    "direction_06_network_flow_path_formulation.json",
+    4,
+    [
+     "d06_network",
+     "d06_commodity",
+     "d06_gap",
+     "d06_decomposition"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "run": "runs-研赛",
+  "problem": "CPMCM2017E",
+  "branches": 5,
+  "branch_names": [
+   "output_direction_01_unified_milp",
+   "output_direction_02_hierarchical_decomposition",
+   "output_direction_03_simulation_metaheuristic",
+   "output_direction_04_graph_network_flow",
+   "output_direction_05_cp_bottleneck_scheduling"
+  ],
+  "refined_rubrics": 3,
+  "refined_criteria": 23,
+  "refined_rounds": [
+   [
+    "output_direction_01_unified_milp",
+    2,
+    8
+   ],
+   [
+    "output_direction_02_hierarchical_decomposition",
+    1,
+    8
+   ],
+   [
+    "output_direction_04_graph_network_flow",
+    3,
+    7
+   ]
+  ],
+  "branches_without_rubric": [
+   "output_direction_03_simulation_metaheuristic",
+   "output_direction_05_cp_bottleneck_scheduling"
+  ],
+  "has_aggregated": true,
+  "aggregated_criteria": 12,
+  "families": 1,
+  "families_sum": 0,
+  "families_or_group": 1,
+  "family_titles": [
+   [
+    "F1",
+    "or_group",
+    "Solution approach routing"
+   ]
+  ],
+  "direction_rubrics": 5,
+  "dimension_instances": 20,
+  "dimension_slots": 4,
+  "dimensions": 4,
+  "per_direction": [
+   [
+    "direction_01_unified_milp.json",
+    4,
+    [
+     "d01_modeling",
+     "d02_scalability",
+     "d03_output",
+     "d04_validation"
+    ],
+    4
+   ],
+   [
+    "direction_02_hierarchical_decomposition.json",
+    4,
+    [
+     "d01_decomposition",
+     "d02_convergence",
+     "d03_output",
+     "d04_validation"
+    ],
+    4
+   ],
+   [
+    "direction_03_simulation_metaheuristic.json",
+    4,
+    [
+     "d01_simulator",
+     "d02_metaheuristic",
+     "d03_output",
+     "d04_validation"
+    ],
+    4
+   ],
+   [
+    "direction_04_graph_network_flow.json",
+    4,
+    [
+     "d01_graph_model",
+     "d02_problem4",
+     "d03_output",
+     "d04_honesty"
+    ],
+    4
+   ],
+   [
+    "direction_05_cp_bottleneck_scheduling.json",
+    4,
+    [
+     "d01_cp_model",
+     "d02_efficiency",
+     "d03_output",
+     "d04_validation"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "run": "runs-研赛",
+  "problem": "CPMCM2017F",
+  "branches": 5,
+  "branch_names": [
+   "output_direction_01_coverage_first_hierarchical",
+   "output_direction_02_cost_min_incremental",
+   "output_direction_03_joint_node_channel_codesign",
+   "output_direction_04_robustness_centric_redundant",
+   "output_direction_05_flow_clustering_decomposition"
+  ],
+  "refined_rubrics": 5,
+  "refined_criteria": 42,
+  "refined_rounds": [
+   [
+    "output_direction_01_coverage_first_hierarchical",
+    3,
+    8
+   ],
+   [
+    "output_direction_02_cost_min_incremental",
+    3,
+    10
+   ],
+   [
+    "output_direction_03_joint_node_channel_codesign",
+    2,
+    9
+   ],
+   [
+    "output_direction_04_robustness_centric_redundant",
+    3,
+    7
+   ],
+   [
+    "output_direction_05_flow_clustering_decomposition",
+    3,
+    8
+   ]
+  ],
+  "branches_without_rubric": [],
+  "has_aggregated": true,
+  "aggregated_criteria": 12,
+  "families": 3,
+  "families_sum": 2,
+  "families_or_group": 1,
+  "family_titles": [
+   [
+    "F1",
+    "sum",
+    "Core Feasibility and Correctness"
+   ],
+   [
+    "F2",
+    "sum",
+    "Construction Phasing"
+   ],
+   [
+    "F3",
+    "or_group",
+    "Task 3 Methodology"
+   ]
+  ],
+  "direction_rubrics": 5,
+  "dimension_instances": 20,
+  "dimension_slots": 4,
+  "dimensions": 4,
+  "per_direction": [
+   [
+    "direction_01_coverage_first_hierarchical.json",
+    4,
+    [
+     "d1_node_selection",
+     "d2_channel_design",
+     "d3_improvement_scheduling",
+     "d4_run_validity"
+    ],
+    4
+   ],
+   [
+    "direction_02_cost_min_incremental.json",
+    4,
+    [
+     "d1_incremental_network",
+     "d2_cost_decomposition",
+     "d3_robustness_timeline",
+     "d4_run_validity"
+    ],
+    4
+   ],
+   [
+    "direction_03_joint_node_channel_codesign.json",
+    4,
+    [
+     "d1_joint_model",
+     "d2_solution_quality",
+     "d3_improvement_dynamic",
+     "d4_run_validity"
+    ],
+    4
+   ],
+   [
+    "direction_04_robustness_centric_redundant.json",
+    4,
+    [
+     "d1_baseline_network",
+     "d2_robustness_analysis",
+     "d3_phased_construction",
+     "d4_run_validity"
+    ],
+    4
+   ],
+   [
+    "direction_05_flow_clustering_decomposition.json",
+    4,
+    [
+     "d1_clustering_quality",
+     "d2_network_from_clusters",
+     "d3_community_adjustment",
+     "d4_run_validity"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "run": "runs-研赛",
+  "problem": "CPMCM2018F",
+  "branches": 6,
+  "branch_names": [
+   "output_direction_01_exact_mip_hierarchical",
+   "output_direction_02_time_expanded_network_flow",
+   "output_direction_03_column_generation_decomp",
+   "output_direction_04_multi_agent_metaheuristic",
+   "output_direction_05_rolling_horizon_constructive",
+   "output_direction_06_bilevel_cluster_allocate"
+  ],
+  "refined_rubrics": 5,
+  "refined_criteria": 38,
+  "refined_rounds": [
+   [
+    "output_direction_01_exact_mip_hierarchical",
+    3,
+    8
+   ],
+   [
+    "output_direction_02_time_expanded_network_flow",
+    3,
+    6
+   ],
+   [
+    "output_direction_04_multi_agent_metaheuristic",
+    2,
+    8
+   ],
+   [
+    "output_direction_05_rolling_horizon_constructive",
+    3,
+    8
+   ],
+   [
+    "output_direction_06_bilevel_cluster_allocate",
+    3,
+    8
+   ]
+  ],
+  "branches_without_rubric": [
+   "output_direction_03_column_generation_decomp"
+  ],
+  "has_aggregated": true,
+  "aggregated_criteria": 33,
+  "families": 4,
+  "families_sum": 3,
+  "families_or_group": 1,
+  "family_titles": [
+   [
+    "F_time",
+    "sum",
+    "Correct time handling and cross-day normalization"
+   ],
+   [
+    "F_verification",
+    "sum",
+    "Hard constraint verification evidence"
+   ],
+   [
+    "F_output",
+    "sum",
+    "Required output statistics"
+   ],
+   [
+    "F_method",
+    "or_group",
+    "Solution method correctness and quality"
+   ]
+  ],
+  "direction_rubrics": 6,
+  "dimension_instances": 24,
+  "dimension_slots": 4,
+  "dimensions": 4,
+  "per_direction": [
+   [
+    "direction_01_exact_mip_hierarchical.json",
+    4,
+    [
+     "d1_modeling",
+     "d2_outputs",
+     "d3_evidence",
+     "d4_risk_handling"
+    ],
+    4
+   ],
+   [
+    "direction_02_time_expanded_network_flow.json",
+    4,
+    [
+     "d1_modeling",
+     "d2_outputs",
+     "d3_evidence",
+     "d4_risk_handling"
+    ],
+    4
+   ],
+   [
+    "direction_03_column_generation_decomp.json",
+    4,
+    [
+     "d1_modeling",
+     "d2_outputs",
+     "d3_evidence",
+     "d4_risk_handling"
+    ],
+    4
+   ],
+   [
+    "direction_04_multi_agent_metaheuristic.json",
+    4,
+    [
+     "d1_modeling",
+     "d2_outputs",
+     "d3_evidence",
+     "d4_risk_handling"
+    ],
+    4
+   ],
+   [
+    "direction_05_rolling_horizon_constructive.json",
+    4,
+    [
+     "d1_modeling",
+     "d2_outputs",
+     "d3_evidence",
+     "d4_risk_handling"
+    ],
+    4
+   ],
+   [
+    "direction_06_bilevel_cluster_allocate.json",
+    4,
+    [
+     "d1_modeling",
+     "d2_outputs",
+     "d3_evidence",
+     "d4_risk_handling"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "run": "runs-研赛",
+  "problem": "CPMCM2021F",
+  "branches": 5,
+  "branch_names": [
+   "output_direction_01_monolithic_assignment_mip",
+   "output_direction_02_timespace_network_flow",
+   "output_direction_03_duty_enumeration_set_partitioning",
+   "output_direction_04_column_generation_pairing",
+   "output_direction_05_lagrangian_decomposition_crew"
+  ],
+  "refined_rubrics": 4,
+  "refined_criteria": 28,
+  "refined_rounds": [
+   [
+    "output_direction_01_monolithic_assignment_mip",
+    1,
+    7
+   ],
+   [
+    "output_direction_02_timespace_network_flow",
+    3,
+    8
+   ],
+   [
+    "output_direction_03_duty_enumeration_set_partitioning",
+    2,
+    6
+   ],
+   [
+    "output_direction_04_column_generation_pairing",
+    2,
+    7
+   ]
+  ],
+  "branches_without_rubric": [
+   "output_direction_05_lagrangian_decomposition_crew"
+  ],
+  "has_aggregated": true,
+  "aggregated_criteria": 14,
+  "families": 5,
+  "families_sum": 4,
+  "families_or_group": 1,
+  "family_titles": [
+   [
+    "F2",
+    "sum",
+    "Objective priority"
+   ],
+   [
+    "F3",
+    "sum",
+    "Solution feasibility"
+   ],
+   [
+    "F4",
+    "sum",
+    "Output statistics correctness"
+   ],
+   [
+    "F5",
+    "sum",
+    "Verification and consistency"
+   ],
+   [
+    "F1",
+    "or_group",
+    "Method-specific modeling and validation"
+   ]
+  ],
+  "direction_rubrics": 5,
+  "dimension_instances": 20,
+  "dimension_slots": 4,
+  "dimensions": 4,
+  "per_direction": [
+   [
+    "direction_01_monolithic_assignment_mip.json",
+    4,
+    [
+     "dim_01_model",
+     "dim_02_execution",
+     "dim_03_outputs",
+     "dim_04_evidence"
+    ],
+    4
+   ],
+   [
+    "direction_02_timespace_network_flow.json",
+    4,
+    [
+     "dim_01_model",
+     "dim_02_execution",
+     "dim_03_outputs",
+     "dim_04_evidence"
+    ],
+    4
+   ],
+   [
+    "direction_03_duty_enumeration_set_partitioning.json",
+    4,
+    [
+     "dim_01_model",
+     "dim_02_execution",
+     "dim_03_outputs",
+     "dim_04_evidence"
+    ],
+    4
+   ],
+   [
+    "direction_04_column_generation_pairing.json",
+    4,
+    [
+     "dim_01_model",
+     "dim_02_execution",
+     "dim_03_outputs",
+     "dim_04_evidence"
+    ],
+    4
+   ],
+   [
+    "direction_05_lagrangian_decomposition_crew.json",
+    4,
+    [
+     "dim_01_model",
+     "dim_02_execution",
+     "dim_03_outputs",
+     "dim_04_evidence"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "run": "runs-研赛",
+  "problem": "CPMCM2022B",
+  "branches": 5,
+  "branch_names": [
+   "output_direction_01_explicit_stripe_stack_mip",
+   "output_direction_02_pattern_based_column_generation",
+   "output_direction_03_metaheuristic_adaptive_batching",
+   "output_direction_04_constructive_shelf_heuristic",
+   "output_direction_05_relaxation_hierarchy_with_bounds"
+  ],
+  "refined_rubrics": 5,
+  "refined_criteria": 39,
+  "refined_rounds": [
+   [
+    "output_direction_01_explicit_stripe_stack_mip",
+    3,
+    7
+   ],
+   [
+    "output_direction_02_pattern_based_column_generation",
+    3,
+    7
+   ],
+   [
+    "output_direction_03_metaheuristic_adaptive_batching",
+    3,
+    8
+   ],
+   [
+    "output_direction_04_constructive_shelf_heuristic",
+    3,
+    9
+   ],
+   [
+    "output_direction_05_relaxation_hierarchy_with_bounds",
+    3,
+    8
+   ]
+  ],
+  "branches_without_rubric": [],
+  "has_aggregated": true,
+  "aggregated_criteria": 6,
+  "families": 3,
+  "families_sum": 2,
+  "families_or_group": 1,
+  "family_titles": [
+   [
+    "F1",
+    "sum",
+    "Constraint Satisfaction Guarantees"
+   ],
+   [
+    "F2",
+    "sum",
+    "Output Verification"
+   ],
+   [
+    "F3",
+    "or_group",
+    "Solution Quality Demonstration"
+   ]
+  ],
+  "direction_rubrics": 5,
+  "dimension_instances": 15,
+  "dimension_slots": 3,
+  "dimensions": 3,
+  "per_direction": [
+   [
+    "direction_01_explicit_stripe_stack_mip.json",
+    3,
+    [
+     "d01_model",
+     "d02_exec",
+     "d03_evidence"
+    ],
+    3
+   ],
+   [
+    "direction_02_pattern_based_column_generation.json",
+    3,
+    [
+     "d01_arch",
+     "d02_conv",
+     "d03_output"
+    ],
+    3
+   ],
+   [
+    "direction_03_metaheuristic_adaptive_batching.json",
+    3,
+    [
+     "d01_encoding",
+     "d02_batching",
+     "d03_stats"
+    ],
+    3
+   ],
+   [
+    "direction_04_constructive_shelf_heuristic.json",
+    3,
+    [
+     "d01_strategies",
+     "d02_batching",
+     "d03_baseline"
+    ],
+    3
+   ],
+   [
+    "direction_05_relaxation_hierarchy_with_bounds.json",
+    3,
+    [
+     "d01_hierarchy",
+     "d02_gap",
+     "d03_comparison"
+    ],
+    3
+   ]
+  ]
+ },
+ {
+  "run": "runs-研赛",
+  "problem": "CPMCM2022C",
+  "branches": 5,
+  "branch_names": [
+   "output_direction_01_des_rule_heuristic",
+   "output_direction_02_milp_time_indexed",
+   "output_direction_03_two_stage_decompose",
+   "output_direction_04_metaheuristic_search",
+   "output_direction_05_rolling_horizon_mpc"
+  ],
+  "refined_rubrics": 5,
+  "refined_criteria": 38,
+  "refined_rounds": [
+   [
+    "output_direction_01_des_rule_heuristic",
+    3,
+    7
+   ],
+   [
+    "output_direction_02_milp_time_indexed",
+    3,
+    8
+   ],
+   [
+    "output_direction_03_two_stage_decompose",
+    3,
+    8
+   ],
+   [
+    "output_direction_04_metaheuristic_search",
+    3,
+    8
+   ],
+   [
+    "output_direction_05_rolling_horizon_mpc",
+    3,
+    7
+   ]
+  ],
+  "branches_without_rubric": [],
+  "has_aggregated": true,
+  "aggregated_criteria": 14,
+  "families": 5,
+  "families_sum": 4,
+  "families_or_group": 1,
+  "family_titles": [
+   [
+    "F1",
+    "sum",
+    "Objective Scoring Correctness"
+   ],
+   [
+    "F2",
+    "sum",
+    "Output File Correctness"
+   ],
+   [
+    "F3",
+    "sum",
+    "Problem-Specific Constraint Handling"
+   ],
+   [
+    "F4",
+    "sum",
+    "Physical Constraint Verification"
+   ],
+   [
+    "F5",
+    "or_group",
+    "Solution Approach"
+   ]
+  ],
+  "direction_rubrics": 5,
+  "dimension_instances": 20,
+  "dimension_slots": 4,
+  "dimensions": 4,
+  "per_direction": [
+   [
+    "direction_01_des_rule_heuristic.json",
+    4,
+    [
+     "simulation_correctness",
+     "rule_design_and_comparison",
+     "output_completeness",
+     "validation_evidence"
+    ],
+    4
+   ],
+   [
+    "direction_02_milp_time_indexed.json",
+    4,
+    [
+     "model_formulation",
+     "solvability_report",
+     "output_and_baseline",
+     "constraint_analysis"
+    ],
+    4
+   ],
+   [
+    "direction_03_two_stage_decompose.json",
+    4,
+    [
+     "stage1_sequence_opt",
+     "stage2_pbs_tracking",
+     "gap_analysis",
+     "output_completeness"
+    ],
+    4
+   ],
+   [
+    "direction_04_metaheuristic_search.json",
+    4,
+    [
+     "strategy_parameterization",
+     "search_execution",
+     "sensitivity_and_output",
+     "simulation_correctness"
+    ],
+    4
+   ],
+   [
+    "direction_05_rolling_horizon_mpc.json",
+    4,
+    [
+     "subproblem_design",
+     "horizon_analysis",
+     "myopia_and_output",
+     "execution_consistency"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "run": "runs-研赛",
+  "problem": "CPMCM2022D",
+  "branches": 5,
+  "branch_names": [
+   "output_direction_01_milp_exact",
+   "output_direction_02_cp_intervals",
+   "output_direction_03_priority_scheduling",
+   "output_direction_04_interval_pruning",
+   "output_direction_05_iterative_local_search"
+  ],
+  "refined_rubrics": 5,
+  "refined_criteria": 44,
+  "refined_rounds": [
+   [
+    "output_direction_01_milp_exact",
+    3,
+    10
+   ],
+   [
+    "output_direction_02_cp_intervals",
+    3,
+    9
+   ],
+   [
+    "output_direction_03_priority_scheduling",
+    3,
+    9
+   ],
+   [
+    "output_direction_04_interval_pruning",
+    3,
+    8
+   ],
+   [
+    "output_direction_05_iterative_local_search",
+    3,
+    8
+   ]
+  ],
+  "branches_without_rubric": [],
+  "has_aggregated": true,
+  "aggregated_criteria": 8,
+  "families": 6,
+  "families_sum": 5,
+  "families_or_group": 1,
+  "family_titles": [
+   [
+    "F1",
+    "sum",
+    "Problem Formulation and Assignment Correctness"
+   ],
+   [
+    "F2",
+    "sum",
+    "Resource and Folding Constraint Modeling"
+   ],
+   [
+    "F3",
+    "sum",
+    "Dependency Model Correctness"
+   ],
+   [
+    "F4",
+    "sum",
+    "Solution Verification and Feasibility Evidence"
+   ],
+   [
+    "F5",
+    "sum",
+    "Algorithm Logical Soundness"
+   ],
+   [
+    "F6",
+    "or_group",
+    "Optimality and Solution Quality Analysis"
+   ]
+  ],
+  "direction_rubrics": 5,
+  "dimension_instances": 15,
+  "dimension_slots": 3,
+  "dimensions": 3,
+  "per_direction": [
+   [
+    "direction_01_milp_exact.json",
+    3,
+    [
+     "milp_model_design",
+     "feasibility_and_output",
+     "validation_and_evidence"
+    ],
+    3
+   ],
+   [
+    "direction_02_cp_intervals.json",
+    3,
+    [
+     "cp_model_design",
+     "feasibility_and_output",
+     "validation_and_evidence"
+    ],
+    3
+   ],
+   [
+    "direction_03_priority_scheduling.json",
+    3,
+    [
+     "scheduling_algorithm",
+     "constraint_checking",
+     "outputs_and_comparison"
+    ],
+    3
+   ],
+   [
+    "direction_04_interval_pruning.json",
+    3,
+    [
+     "interval_computation",
+     "phase2_assignment",
+     "interval_diagnostics"
+    ],
+    3
+   ],
+   [
+    "direction_05_iterative_local_search.json",
+    3,
+    [
+     "search_algorithm_design",
+     "constraint_handling",
+     "convergence_and_evidence"
+    ],
+    3
+   ]
+  ]
+ },
+ {
+  "run": "runs-研赛",
+  "problem": "CPMCM2023C",
+  "branches": 5,
+  "branch_names": [
+   "output_direction_01_block_design_psychometrics",
+   "output_direction_02_graph_anchor_calibration",
+   "output_direction_03_bayesian_hierarchical",
+   "output_direction_04_multi_objective_optimization",
+   "output_direction_05_robust_consensus_decomposition"
+  ],
+  "refined_rubrics": 5,
+  "refined_criteria": 40,
+  "refined_rounds": [
+   [
+    "output_direction_01_block_design_psychometrics",
+    3,
+    8
+   ],
+   [
+    "output_direction_02_graph_anchor_calibration",
+    3,
+    8
+   ],
+   [
+    "output_direction_03_bayesian_hierarchical",
+    3,
+    9
+   ],
+   [
+    "output_direction_04_multi_objective_optimization",
+    3,
+    7
+   ],
+   [
+    "output_direction_05_robust_consensus_decomposition",
+    3,
+    8
+   ]
+  ],
+  "branches_without_rubric": [],
+  "has_aggregated": true,
+  "aggregated_criteria": 21,
+  "families": 6,
+  "families_sum": 5,
+  "families_or_group": 1,
+  "family_titles": [
+   [
+    "F1",
+    "sum",
+    "Problem 1: Assignment Design Validity and Comparability Guarantee"
+   ],
+   [
+    "F2",
+    "sum",
+    "Problem 2: Fair Multi‑Scheme Comparison with Statistical Rigour"
+   ],
+   [
+    "F3",
+    "sum",
+    "Problem 3: Segment Definition Without Data Leakage"
+   ],
+   [
+    "F4",
+    "sum",
+    "Problem 4: Mathematical Integration and Two‑Phase Respect"
+   ],
+   [
+    "F5",
+    "sum",
+    "Cross‑Cutting: Self‑Consistency and Numerical Verification"
+   ],
+   [
+    "F6",
+    "or_group",
+    "Solution Paradigm"
+   ]
+  ],
+  "direction_rubrics": 5,
+  "dimension_instances": 20,
+  "dimension_slots": 4,
+  "dimensions": 4,
+  "per_direction": [
+   [
+    "direction_01_block_design_psychometrics.json",
+    4,
+    [
+     "dim_fidelity",
+     "dim_outputs",
+     "dim_feasibility",
+     "dim_correctness"
+    ],
+    4
+   ],
+   [
+    "direction_02_graph_anchor_calibration.json",
+    4,
+    [
+     "dim_fidelity",
+     "dim_outputs",
+     "dim_feasibility",
+     "dim_correctness"
+    ],
+    4
+   ],
+   [
+    "direction_03_bayesian_hierarchical.json",
+    4,
+    [
+     "dim_fidelity",
+     "dim_outputs",
+     "dim_feasibility",
+     "dim_correctness"
+    ],
+    4
+   ],
+   [
+    "direction_04_multi_objective_optimization.json",
+    4,
+    [
+     "dim_fidelity",
+     "dim_outputs",
+     "dim_feasibility",
+     "dim_correctness"
+    ],
+    4
+   ],
+   [
+    "direction_05_robust_consensus_decomposition.json",
+    4,
+    [
+     "dim_fidelity",
+     "dim_outputs",
+     "dim_feasibility",
+     "dim_correctness"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "run": "runs-研赛",
+  "problem": "CPMCM2023D",
+  "branches": 5,
+  "branch_names": [
+   "output_direction_01_kaya_ldmi_extrapolation",
+   "output_direction_02_sectoral_bottomup_energy_system",
+   "output_direction_03_system_dynamics_feedback",
+   "output_direction_04_backcasting_optimization",
+   "output_direction_05_structural_decomposition_io"
+  ],
+  "refined_rubrics": 5,
+  "refined_criteria": 40,
+  "refined_rounds": [
+   [
+    "output_direction_01_kaya_ldmi_extrapolation",
+    3,
+    8
+   ],
+   [
+    "output_direction_02_sectoral_bottomup_energy_system",
+    3,
+    10
+   ],
+   [
+    "output_direction_03_system_dynamics_feedback",
+    3,
+    6
+   ],
+   [
+    "output_direction_04_backcasting_optimization",
+    3,
+    8
+   ],
+   [
+    "output_direction_05_structural_decomposition_io",
+    3,
+    8
+   ]
+  ],
+  "branches_without_rubric": [],
+  "has_aggregated": true,
+  "aggregated_criteria": 16,
+  "families": 5,
+  "families_sum": 4,
+  "families_or_group": 1,
+  "family_titles": [
+   [
+    "F1",
+    "sum",
+    "Problem 1: Indicator System and Decomposition"
+   ],
+   [
+    "F2",
+    "sum",
+    "Model Construction and Disaggregation"
+   ],
+   [
+    "F3",
+    "sum",
+    "Scenario Design and Hard Constraints"
+   ],
+   [
+    "F4",
+    "sum",
+    "Output, Projects, and Validation"
+   ],
+   [
+    "F5",
+    "or_group",
+    "Method-Specific Verification"
+   ]
+  ],
+  "direction_rubrics": 5,
+  "dimension_instances": 20,
+  "dimension_slots": 4,
+  "dimensions": 4,
+  "per_direction": [
+   [
+    "direction_01_kaya_ldmi_extrapolation.json",
+    4,
+    [
+     "d1_history_decomposition",
+     "d2_factor_extrapolation",
+     "d3_scenario_design",
+     "d4_internal_consistency"
+    ],
+    4
+   ],
+   [
+    "direction_02_sectoral_bottomup_energy_system.json",
+    4,
+    [
+     "d1_sectoral_modeling",
+     "d2_energy_mix",
+     "d3_consistency",
+     "d4_prediction_scenario"
+    ],
+    4
+   ],
+   [
+    "direction_03_system_dynamics_feedback.json",
+    4,
+    [
+     "d1_feedback_structure",
+     "d2_calibration",
+     "d3_scenario_dynamics",
+     "d4_problem1_integration"
+    ],
+    4
+   ],
+   [
+    "direction_04_backcasting_optimization.json",
+    4,
+    [
+     "d1_optimization_formulation",
+     "d2_feasibility",
+     "d3_path_comparison",
+     "d4_prediction_bridge"
+    ],
+    4
+   ],
+   [
+    "direction_05_structural_decomposition_io.json",
+    4,
+    [
+     "d1_sda_decomposition",
+     "d2_energy_flow_network",
+     "d3_ras_prediction",
+     "d4_scenario_and_method_validation"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "run": "runs-研赛",
+  "problem": "CPMCM2024A",
+  "branches": 5,
+  "branch_names": [
+   "output_direction_01_physics_first_principles",
+   "output_direction_02_spectral_frequency_domain",
+   "output_direction_03_statistical_surrogate",
+   "output_direction_04_control_mpc_receding",
+   "output_direction_05_pareto_multi_objective"
+  ],
+  "refined_rubrics": 5,
+  "refined_criteria": 37,
+  "refined_rounds": [
+   [
+    "output_direction_01_physics_first_principles",
+    3,
+    8
+   ],
+   [
+    "output_direction_02_spectral_frequency_domain",
+    3,
+    8
+   ],
+   [
+    "output_direction_03_statistical_surrogate",
+    3,
+    8
+   ],
+   [
+    "output_direction_04_control_mpc_receding",
+    3,
+    7
+   ],
+   [
+    "output_direction_05_pareto_multi_objective",
+    3,
+    6
+   ]
+  ],
+  "branches_without_rubric": [],
+  "has_aggregated": true,
+  "aggregated_criteria": 9,
+  "families": 5,
+  "families_sum": 4,
+  "families_or_group": 1,
+  "family_titles": [
+   [
+    "F_Q1",
+    "sum",
+    "Fatigue Damage Model (Q1)"
+   ],
+   [
+    "F_Q2",
+    "sum",
+    "Load Estimation Model (Q2)"
+   ],
+   [
+    "F_Hard",
+    "sum",
+    "Hard Constraints and Real‑Time Feasibility"
+   ],
+   [
+    "F_Rigor",
+    "or_group",
+    "Solution Correctness Depth"
+   ],
+   [
+    "F_Pipeline",
+    "sum",
+    "Cross‑Problem Consistency and Pipeline Coherence"
+   ]
+  ],
+  "direction_rubrics": 5,
+  "dimension_instances": 20,
+  "dimension_slots": 4,
+  "dimensions": 4,
+  "per_direction": [
+   [
+    "direction_01_physics_first_principles.json",
+    4,
+    [
+     "d1_model_fidelity",
+     "d2_output_completeness",
+     "d3_feasibility_constraints",
+     "d4_risk_awareness"
+    ],
+    4
+   ],
+   [
+    "direction_02_spectral_frequency_domain.json",
+    4,
+    [
+     "d1_model_fidelity",
+     "d2_output_completeness",
+     "d3_feasibility_constraints",
+     "d4_risk_awareness"
+    ],
+    4
+   ],
+   [
+    "direction_03_statistical_surrogate.json",
+    4,
+    [
+     "d1_model_fidelity",
+     "d2_output_completeness",
+     "d3_feasibility_constraints",
+     "d4_risk_awareness"
+    ],
+    4
+   ],
+   [
+    "direction_04_control_mpc_receding.json",
+    4,
+    [
+     "d1_model_fidelity",
+     "d2_output_completeness",
+     "d3_feasibility_constraints",
+     "d4_risk_awareness"
+    ],
+    4
+   ],
+   [
+    "direction_05_pareto_multi_objective.json",
+    4,
+    [
+     "d1_model_fidelity",
+     "d2_output_completeness",
+     "d3_feasibility_constraints",
+     "d4_risk_awareness"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "run": "runs-研赛",
+  "problem": "CPMCM2026D",
+  "branches": 7,
+  "branch_names": [
+   "output_direction_01_staged_exact_pipeline",
+   "output_direction_02_integrated_joint_optimization",
+   "output_direction_03_feasibility_kernel_first",
+   "output_direction_04_metaheuristic_simulation",
+   "output_direction_05_communication_coverage_first",
+   "output_direction_06_robustness_sensitivity_driven",
+   "output_direction_loo_milp"
+  ],
+  "refined_rubrics": 6,
+  "refined_criteria": 53,
+  "refined_rounds": [
+   [
+    "output_direction_01_staged_exact_pipeline",
+    3,
+    8
+   ],
+   [
+    "output_direction_02_integrated_joint_optimization",
+    3,
+    10
+   ],
+   [
+    "output_direction_03_feasibility_kernel_first",
+    3,
+    8
+   ],
+   [
+    "output_direction_04_metaheuristic_simulation",
+    3,
+    10
+   ],
+   [
+    "output_direction_05_communication_coverage_first",
+    3,
+    8
+   ],
+   [
+    "output_direction_06_robustness_sensitivity_driven",
+    3,
+    9
+   ]
+  ],
+  "branches_without_rubric": [
+   "output_direction_loo_milp"
+  ],
+  "has_aggregated": true,
+  "aggregated_criteria": 12,
+  "families": 8,
+  "families_sum": 7,
+  "families_or_group": 1,
+  "family_titles": [
+   [
+    "F1",
+    "sum",
+    "Parameter, data and uncertainty consistency"
+   ],
+   [
+    "F2",
+    "sum",
+    "Geometric/energy kernel and maximum safe load"
+   ],
+   [
+    "F3",
+    "sum",
+    "Question 1 payload batching feasibility"
+   ],
+   [
+    "F4",
+    "sum",
+    "Question 2 scheduling and cross-resource temporal feasibility"
+   ],
+   [
+    "F5",
+    "sum",
+    "Question 3 continuous communication and relay coverage"
+   ],
+   [
+    "F6",
+    "sum",
+    "Question 4 partition and independent resource accounting"
+   ],
+   [
+    "F7",
+    "sum",
+    "Internal consistency and evidence verifiability"
+   ],
+   [
+    "F8",
+    "or_group",
+    "Solution-method evidence"
+   ]
+  ],
+  "direction_rubrics": 6,
+  "dimension_instances": 24,
+  "dimension_slots": 4,
+  "dimensions": 4,
+  "per_direction": [
+   [
+    "direction_01_staged_exact_pipeline.json",
+    4,
+    [
+     "calc_correctness",
+     "q1_exact",
+     "staged_handoff",
+     "output_completeness"
+    ],
+    4
+   ],
+   [
+    "direction_02_integrated_joint_optimization.json",
+    4,
+    [
+     "joint_modeling",
+     "multiobjective",
+     "feasibility",
+     "output_completeness"
+    ],
+    4
+   ],
+   [
+    "direction_03_feasibility_kernel_first.json",
+    4,
+    [
+     "kernel_correctness",
+     "boundary_exact",
+     "discretization_sensitivity",
+     "output_completeness"
+    ],
+    4
+   ],
+   [
+    "direction_04_metaheuristic_simulation.json",
+    4,
+    [
+     "simulator_correctness",
+     "feasibility_first",
+     "statistical_evidence",
+     "output_completeness"
+    ],
+    4
+   ],
+   [
+    "direction_05_communication_coverage_first.json",
+    4,
+    [
+     "coverage_correctness",
+     "relay_feasibility",
+     "partition_derivation",
+     "output_completeness"
+    ],
+    4
+   ],
+   [
+    "direction_06_robustness_sensitivity_driven.json",
+    4,
+    [
+     "uncertainty_identification",
+     "sensitivity_quantification",
+     "robust_solution",
+     "output_completeness"
+    ],
+    4
+   ]
+  ]
+ }
+]
