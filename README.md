@@ -8,7 +8,7 @@
     ·
     <a href="https://github.com/HQian-AI"><strong>Hong Qian</strong></a><sup>1,2,†</sup>
     ·
-    <a href="#"><strong>Xingyu Lu</strong></a><sup>3</sup>
+    <a href="#"><strong>Xingyu Lu</strong></a><sup>3,†</sup>
     ·
     <a href="https://github.com/YaolinWen"><strong>Yaolin Wen</strong></a><sup>1,3</sup>
     ·
@@ -437,3 +437,17 @@ Key services in pipeline order: `SubmissionNormalizer` → `AutoRubricScorer` �
 | `evaluate_aggregated_report` | Evaluate against a pre-merged rubric |
 | `evaluate_branch_reports` | Evaluate against branch-specific rubrics |
 
+
+# Reference
+
+If you find this repository useful, please consider citing:
+
+```bibtex
+@inproceedings{optmcm2027kdd,
+  title     = {OPT-MCM: A Near Real-World Benchmark for End-to-End Optimization Agents with Co-Evolving Rubrics},
+  author    = {Ke Zhao, Yangde Fu, Hong Qian, Xingyu Lu, Yaolin Wen, Mengyuan Ma, Kai Wu, Xiang Shu, Qitao Shi, Ke Tang, Aimin Zhou, Yang Yu},
+  booktitle = {Proceedings of the 33rd ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)},
+  year      = {2027},
+  address   = {San Jose, CA, USA}
+}
+```
