@@ -1,5 +1,6 @@
 # Byte-compiled / optimized / DLL files
-/dataset_zh/
+/dataset_en/
+# /dataset_zh/
 /test_history/
 /preprint_files/
 /private/

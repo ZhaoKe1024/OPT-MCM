@@ -4,52 +4,46 @@
 <p align="center">
     <a href="https://github.com/ZhaoKe1024"><strong>Ke Zhao</strong></a><sup>1,*</sup>
     ·
-    <a href="#"><strong>Yangde Fu</strong></a><sup>1,3,*</sup>
+    <a href="#"><strong>Yangde Fu</strong></a><sup>1,*</sup>
     ·
-    <a href="https://github.com/HQian-AI"><strong>Hong Qian</strong></a><sup>1,2,†</sup>
+    <a href="https://github.com/HQian-AI"><strong>Hong Qian</strong></a><sup>1,5,†</sup>
     ·
-    <a href="#"><strong>Xingyu Lu</strong></a><sup>3,†</sup>
+    <a href="#"><strong>Xingyu Lu</strong></a><sup>2,†</sup>
     ·
-    <a href="https://github.com/YaolinWen"><strong>Yaolin Wen</strong></a><sup>1,3</sup>
+    <a href="https://github.com/YaolinWen"><strong>Yaolin Wen</strong></a><sup>1</sup>
     ·
     <a href="#"><strong>Mengyuan Ma</strong></a><sup>1</sup>
     ·
     <br>
     <a href="#"><strong>Kai Wu</strong></a><sup>1</sup>
     ·
-    <a href="https://github.com/Hsiang-1"><strong>Xiang Shu</strong></a><sup>3</sup>
+    <a href="https://github.com/Hsiang-1"><strong>Xiang Shu</strong></a><sup>2</sup>
     ·
-    <a href="#"><strong>Qitao Shi</strong></a><sup>3</sup>
+    <a href="#"><strong>Qitao Shi</strong></a><sup>2</sup>
     ·
     <a href="#"><strong>Ke Tang</strong></a><sup>4</sup>
     ·
-    <a href="#"><strong>Aimin Zhou</strong></strong></a><sup>1,2</sup>
+    <a href="#"><strong>Aimin Zhou</strong></strong></a><sup>1,5</sup>
     ·
-    <a href="#"><strong>Yang Yu</strong></a><sup>5</sup>
+    <a href="#"><strong>Yang Yu</strong></a><sup>3</sup>
     <br>
     <div align='center'>
         <sup>*</sup>Equal Contribution, <sup>†</sup>Corresponding Authors.
     </div>
     <p align="center">
-        <b><sup>1</sup>East China Normal University    |   <sup>2</sup>Shanghai Innovation Institute |    <sup>3</sup>AntGroup   |  <sup>4</sup>Southern University of Science and Technology   |   <sup>5</sup>Nanjing University  </b></p> 
+        <b><sup>1</sup>East China Normal University |    <sup>2</sup>AntGroup   |   <sup>3</sup>Nanjing University   |  <sup>4</sup>Southern University of Science and Technology      |   <sup>5</sup>Shanghai Innovation Institute
+        </b></p> 
     <p align="center">
-        <a href="#"><img src='https://img.shields.io/badge/Paper-MiniOpt-red'></a>
+        <a href="#"><img src='https://img.shields.io/badge/Paper-OPTMCM-red'></a>
         <!-- <a href='https://huggingface.co/ant-opt/LLMOPT-Qwen2.5-14B'><img src='https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-Model-yellow'></a>
         <!-- <a href=''><img src='https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-Dataset-yellow'></a> -->
         <!-- <a href='https://github.com/antgroup/LLMOPT/tree/main/data/testset'><img src='https://img.shields.io/badge/Dataset-Testset-blue'></a> -->
         <a href='https://github.com/ZhaoKe1024/OPT-MCM'><img src='https://img.shields.io/badge/GitHub-Repo-blue'></a>
-        <a href='https://huggingface.co/spaces/CullenZhao/OPT-MCM-leaderboard'><img src='https://img.shields.io/badge/Huggingface-Leaderboard-yellow'></a>
+        <!-- <a href='https://huggingface.co/spaces/CullenZhao/OPT-MCM-leaderboard'><img src='https://img.shields.io/badge/Huggingface-Leaderboard-yellow'></a> -->
   </p>  
 </p>
-<p align="center">
-  <img src="./assets/optmcm-framework.jpg" alt="Framework" width="1000">
-</p>
 
-**OPT-MCM**, a benchmark for evaluating end-to-end optimization agents through *near real-world optimization tasks*. Built from mathematical modeling problems spanning diverse real-world decision-making scenarios, **OPT-MCM** characterizes practical optimization projects by incomplete problem specifications, multiple valid solution paradigms, non-verifiable optimal solutions, and deliverable-oriented workflows. Instead of relying on reference solutions, we adopt an rubric evaluation protocol that inherits the assessment philosophy of mathematical modeling experts while refining it into problem-specific, fine-grained, and evidence-grounded criteria suitable for automated evaluation. To construct reliable rubrics, we further propose a collaborative framework that jointly explores diverse solution strategies and iteratively refines evaluation criteria through solution--rubric co-evolution.
-
-- OPT-MCM Question Dataset: A problem dataset used to evaluate Agents, [https://github.com/ZhaoKe1024/OPT-MCM/tree/main/dataset](https://github.com/ZhaoKe1024/OPT-MCM/tree/main/dataset)
-
-- OPT-MCM RubricBench: The evaluation dataset used to evaluate Rubrics, [https://huggingface.co/datasets/CullenZhao/OPT-MCM-RubricBench](https://huggingface.co/datasets/CullenZhao/OPT-MCM-RubricBench)
+**OPT-MCM**, a benchmark for evaluating end-to-end optimization agents through *near real-world optimization tasks*. Built from mathematical modeling problems spanning diverse real-world decision-making scenarios, **OPT-MCM** characterizes practical optimization projects by incomplete problem specifications, multiple valid solution paradigms, non-verifiable optimal solutions, and deliverable-oriented workflows. Instead of relying on reference solutions, we adopt an rubric evaluation protocol that inherits the assessment philosophy of mathematical modeling experts while refining it into problem-specific, fine-grained, and evidence-grounded criteria suitable for automated evaluation. To construct reliable rubrics, we further propose a collaborative framework that jointly explores diverse solution strategies and iteratively refines evaluation criteria through **solution-rubric co-evolution (SRCE)**.
 
 
 # 🚀 Benchmark Overview
@@ -62,17 +56,28 @@
 | Evaluation Target | End-to-end optimization agents |
 | Output Format | Structured textual solution reports |
 | Evaluation Method | Task-specific Rubric-based evaluation |
-| Rubric Construction | Solution-Rubric Co-Evolution |
+| Rubric Construction | Solution-Rubric Co-Evolution (SRCE) |
 | Validation | Expert alignment + reliability analysis |
 
 
+## OPT-MCM Dataset:
+A comprehensive dataset of OPT-MCM that includes problem dataset, Rubrics dataset, and Rubrics validation dataset. [https://huggingface.co/datasets/CullenZhao/OPT-MCM-Datasets](https://huggingface.co/datasets/CullenZhao/OPT-MCM-Datasets)
+1. dataset_zh/dataset_en: Problem Dataset. A collection of 34 problems from CUMCM and CPMCM, accompanied by corresponding problem_analysis files (in Markdown format). The dataset is provided in both English (dataset_en) and Chinese (dataset_cn) versions; note that the experiments in the paper were conducted using dataset_cn.
+2. rubrics: Rubric Dataset. Rubrics generated for each problem via the Solution-Rubric Co-Evolution framework proposed in "OPT-MCM." These rubrics are designed to evaluate solution reports produced by agent systems.
+3. controlled-quality_validation_set: Validation Dataset. The "controlled-quality validation set" used in Experiment "5.1 Benchmark Reliability" of "OPT-MCM." This dataset is employed to assess rubrics based on three criteria: (1) quality discrimination, (2) evaluation stability, and (3) cross-sample consistency.
+
 
 ## Update Log
-
+- 2026.11: We have release the full dataset of OPT-MCM at [Zenodo](https://zenodo.org/records/25458587) and 😊[Huggingface](https://huggingface.co/datasets/CullenZhao/OPT-MCM-Datasets).
+- 2026.11.10 [Our paper](./paper/KDD2027_OPT-MCM_full.pdf) "OPT-MCM: A Near Real-World Benchmark for End-to-End Optimization Agents with Co-Evolving Rubrics" accepted by KDD2027! 🔥
 - 2026.10.07 `./experiments/summary_update1.md`: Added the supplementary experiment summary — records **the new experimental results added during the rebuttal phase**.
-
 - 2026.10.07 `./evaluation/official_rubrics/`: Added the official grading rubrics — Markdown files containing the official evaluation rubrics for the CUMCM tasks in the Dataset.
 - 2026.10.07 `./quality_controlled_generation/degraded_samples/`: Added the controlled-quality validation set — files used for the controlled-quality validation set in Experiment 5.1 of the paper.
+
+# Overview
+<p align="center">
+  <img src="./assets/optmcm-framework.jpg" alt="Framework" width="1000">
+</p>
 
 # Benchmarking the Performance of Agents
 
@@ -85,13 +90,15 @@ We evaluated the following baselines:
 **Coding Agent**
 - Codex
 - ClaudeCode
-- OpenCpde
+- OpenCode
 
 **Agent with Designed Workflow**
 - [MM-Agent](https://github.com/usail-hkust/LLM-MM-Agent)
 - [MathModelAgent](https://github.com/jihe520/MathModelAgent)
 
-For the results generated by these agents on the CUMCM2025 Task-D, the correlation coefficient statistics among OPTMCM, MMBench, and expert scores are summarized as follows:
+## Evaluation the Rubrics of OPT-MCM
+
+For the results generated by these agents on the CUMCM2025 Task-D, the correlation coefficient statistics among OPTMCM, MMBench, and expert scores are summarized as follows. Here, we also shared the official evaluation rubrics of CUMCM we found and used for evaluating rubrics of OPT-MCM, which can be found in [./evaluation/official_rubrics/](./evaluation/official_rubrics/).
 
 <table>
   <caption>
@@ -121,103 +128,12 @@ For the results generated by these agents on the CUMCM2025 Task-D, the correlati
 </table>
 
 
-## Benchmarking Agents (fixed base model API is Deepseek-V4-Pro (thinking))
-The scoring results assigned by OPTMCM to each group of baselines are presented in the table below:
-
-<table>
-  <caption>
-    Comparison of representative optimization agent frameworks under the same backbone model DeepSeek-V4-Pro (DSv4Pro).
-    Combining autonomous execution with domain-specific optimization methodologies yields the strongest performance.
-  </caption>
-
-  <thead>
-    <tr>
-      <th>Agent Category</th>
-      <th>Agent</th>
-      <th>Average Score</th>
-    </tr>
-  </thead>
-
-  <tbody>
-    <tr>
-      <td rowspan="2"><b>Manually Designed Workflow</b></td>
-      <td>MathModelAgent</td>
-      <td>44.3</td>
-    </tr>
-    <tr>
-      <td>MM-Agent</td>
-      <td>31.4</td>
-    </tr>
-    <tr>
-      <td rowspan="2"><b>Autonomous</b></td>
-      <td>OCL + DSv4Pro (base)</td>
-      <td>51.7</td>
-    </tr>
-    <tr>
-      <td>Hermes + DSv4Pro</td>
-      <td>47.8</td>
-    </tr>
-    <tr>
-      <td rowspan="3"><b>Coding Agent</b></td>
-      <td>Codex + DSv4Pro</td>
-      <td>55.8</td>
-    </tr>
-    <tr>
-      <td>Claude Code + DSv4Pro</td>
-      <td>51.0</td>
-    </tr>
-    <tr>
-      <td>OpenCode + DSv4Pro</td>
-      <td>43.4</td>
-    </tr>
-    <tr>
-      <td rowspan="2"><b>Autonomous + Method</b></td>
-      <td>OCL + DSv4Pro + MM-Agent</td>
-      <td><b>56.0</b></td>
-    </tr>
-    <tr>
-      <td>OCL + DSv4Pro + MMA</td>
-      <td>55.7</td>
-    </tr>
-  </tbody>
-</table>
-
-## Benchmarking LLMs API (fixed Agent System API is Openclaw)
-Comparison of backbone language models using the same autonomous agent framework (OpenClaw). Stronger foundation models generally achieve higher benchmark performance:
-<table><thead>
-    <tr>
-      <th>Metric</th>
-      <th>GPT-5.5</th>
-      <th>DeepSeek-V4-Pro</th>
-      <th>GLM-5.2</th>
-      <th>Kimi-2.7</th>
-      <th>Qwen3.7-Max</th>
-      <th>GPT-5.4</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><b>Avg.</b></td>
-      <td><b>59.0</b></td>
-      <td>51.7</td>
-      <td>49.8</td>
-      <td>45.9</td>
-      <td>44.6</td>
-      <td>43.3</td>
-    </tr>
-  </tbody>
-</table>
-
-
-
-# Reliability of OPT-MCM Evaluation Protocol (Quantitative Experiments)
 
 The data source used to construct the quality-controlled validation set is [https://dxs.moe.gov.cn/zx/hd/sxjm/sxjmlw/](https://dxs.moe.gov.cn/zx/hd/sxjm/sxjmlw/), 
 
 with the synthesis code provided in ./quality_controlled_generation/generate_paper_samples.py, 
 
 resulting in a total of 52(number of samples) × 5(the number of quality levels) samples. The evaluation results obtained using this validation set are summarized in the table below:
-
 
 <table>
   <caption>
@@ -279,12 +195,94 @@ resulting in a total of 52(number of samples) × 5(the number of quality levels)
 Reference: [MM-Bench / MM-Agent](https://github.com/usail-hkust/LLM-MM-Agent)
 
 
-## Reliability of OPT-MCM Evaluation Protocol (Align with experts)
-Based on these 260 samples, the density distributions of Spearman correlation coefficients between OPTMCM, MMBench, and expert evaluations are shown in the figure below:
-<p align="left">
-  <img src="./assets/heatmap_comparison_density.png" alt="Framework" width="400">
-</p>
 
+## Benchmarking Agents (fixed base model API is Deepseek-V4-Pro (thinking))
+The scoring results assigned by OPTMCM to each group of baselines are presented in the table below (These evaluatiion experiment are completed before 2026.06.01, reproducibility is guaranteed only when utilizing the identical versions specified in this study):
+
+<table>
+  <caption>
+    Comparison of representative optimization agent frameworks under the same backbone model DeepSeek-V4-Pro (DSv4Pro).
+    Combining autonomous execution with domain-specific optimization methodologies yields the strongest performance.
+  </caption>
+
+  <thead>
+    <tr>
+      <th>Agent Category</th>
+      <th>Agent</th>
+      <th>Average Score</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td rowspan="2"><b>Manually Designed Workflow</b></td>
+      <td>MathModelAgent</td>
+      <td>44.3</td>
+    </tr>
+    <tr>
+      <td>MM-Agent</td>
+      <td>31.4</td>
+    </tr>
+    <tr>
+      <td rowspan="2"><b>Autonomous</b></td>
+      <td>OCL + DSv4Pro (base)</td>
+      <td>51.7</td>
+    </tr>
+    <tr>
+      <td>Hermes + DSv4Pro</td>
+      <td>47.8</td>
+    </tr>
+    <tr>
+      <td rowspan="3"><b>Coding Agent</b></td>
+      <td>Codex + DSv4Pro</td>
+      <td>55.8</td>
+    </tr>
+    <tr>
+      <td>Claude Code + DSv4Pro</td>
+      <td>51.0</td>
+    </tr>
+    <tr>
+      <td>OpenCode + DSv4Pro</td>
+      <td>43.4</td>
+    </tr>
+    <tr>
+      <td rowspan="2"><b>Autonomous + Method</b></td>
+      <td>OCL + DSv4Pro + MM-Agent</td>
+      <td><b>56.0</b></td>
+    </tr>
+    <tr>
+      <td>OCL + DSv4Pro + MMA</td>
+      <td>55.7</td>
+    </tr>
+  </tbody>
+</table>
+
+## Benchmarking LLMs API (fixed Agent System API is Openclaw)
+Comparison of backbone language models using the same autonomous agent framework (OpenClaw). Stronger foundation models generally achieve higher benchmark performance (These evaluatiion experiment are completed before 2026.06.20, reproducibility is guaranteed only when utilizing the identical versions specified in this study):
+
+<table><thead>
+    <tr>
+      <th>Metric</th>
+      <th>GPT-5.5</th>
+      <th>DeepSeek-V4-Pro</th>
+      <th>GLM-5.2</th>
+      <th>Kimi-2.7</th>
+      <th>Qwen3.7-Max</th>
+      <th>GPT-5.4</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>Avg.</b></td>
+      <td><b>59.0</b></td>
+      <td>51.7</td>
+      <td>49.8</td>
+      <td>45.9</td>
+      <td>44.6</td>
+      <td>43.3</td>
+    </tr>
+  </tbody>
+</table>
 
 
 # Build and Run
@@ -293,6 +291,13 @@ Based on these 260 samples, the density distributions of Spearman correlation co
 pip install -e .                          # Install in editable mode
 python -m rubric_workflow.workflow.iterative --max-rounds 3  # Multi-round evolution
 ```
+
+
+## LLM Configuration
+
+Copy `.env.example` to `.env` and set `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`. If `.env` is missing, workflows fall back to deterministic baseline scoring (all items score 0). The `LLM_TEMPERATURE` default is 0.0; `LLM_MAX_RETRIES` defaults to 0. The LLM client (`OpenAICompatibleClient`) is pure stdlib — no external SDK dependencies.
+
+
 
 ## Problem Analysis + Rubric Pipeline (pure-Python API)
 
@@ -385,11 +390,6 @@ An LLM planner selects and organizes existing criteria from the six branch refin
 
 Use `--enable-audit` for an extra LLM audit pass, or `--results-dir` for auto-discovery.
 
-## LLM Configuration
-
-Copy `.env.example` to `.env` and set `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`. If `.env` is missing, workflows fall back to deterministic baseline scoring (all items score 0). The `LLM_TEMPERATURE` default is 0.0; `LLM_MAX_RETRIES` defaults to 0. The LLM client (`OpenAICompatibleClient`) is pure stdlib — no external SDK dependencies.
-
-
 ## Experiment Scoring Convention
 
 **All cross-agent score comparisons MUST use normalized scores** ("final score" from `scores/baseline_v1_score.md`), NOT raw scores from `baseline_v1_score.json`. The normalized score is computed by `evaluate_aggregated_report.py` via rubric family/route aggregation and is always on a 0-100 scale. Raw `raw_aggregated_score / raw_aggregated_full_score` varies per problem (different rubrics have different total points) and cannot be directly compared across problems.
@@ -448,6 +448,6 @@ If you find this repository useful, please consider citing:
   author    = {Ke Zhao, Yangde Fu, Hong Qian, Xingyu Lu, Yaolin Wen, Mengyuan Ma, Kai Wu, Xiang Shu, Qitao Shi, Ke Tang, Aimin Zhou, Yang Yu},
   booktitle = {Proceedings of the 33rd ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)},
   year      = {2027},
-  address   = {San Jose, CA, USA}
+  address   = {San Jose, CA}
 }
 ```
